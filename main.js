@@ -959,8 +959,8 @@
       abilityDialog?.showModal();
     });
   });
-  document.getElementById('ability-to-resume-btn')?.addEventListener('click', async () => {
-    await closeTopLayer(abilityDialog);
+  document.getElementById('ability-to-resume-btn')?.addEventListener('click', () => {
+    abilityDialog?.close();
     resumeDialog?.showModal();
   });
 
@@ -969,17 +969,17 @@
     document.getElementById(id)?.addEventListener('click', () => conciergeDialog?.showModal());
   });
   document.getElementById('cta-skills-btn')?.addEventListener('click', () => {
-    abilityDialog?.showModal();
     setIcardFlip(true);
+    abilityDialog?.showModal();
   });
-  document.getElementById('concierge-skills-btn')?.addEventListener('click', async () => {
-    await closeTopLayer(conciergeDialog);
-    abilityDialog?.showModal();
+  document.getElementById('concierge-skills-btn')?.addEventListener('click', () => {
+    conciergeDialog?.close();
     setIcardFlip(true);
+    abilityDialog?.showModal();
   });
   document.getElementById('cta-contact-btn')?.addEventListener('click', () => contactDialog?.showModal());
-  document.getElementById('concierge-contact-btn')?.addEventListener('click', async () => {
-    await closeTopLayer(conciergeDialog);
+  document.getElementById('concierge-contact-btn')?.addEventListener('click', () => {
+    conciergeDialog?.close();
     contactDialog?.showModal();
   });
 
