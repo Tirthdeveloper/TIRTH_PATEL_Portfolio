@@ -1,1145 +1,1387 @@
-/**
- * TIRTH PATEL — DATA ANALYST & MACHINE LEARNING PORTFOLIO
- * High-performance interactive client scripts
- */
+(() => {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  initAudioSystem();
-  initCustomCursor();
-  initHeroCanvas();
-  initScrollSpy();
-  initKineticCycler();
-  initContributionMatrix();
-  initTerminal();
-  initHandshakeConnection();
-  initTransmissionForm();
-  initClipboardButtons();
-  initResumeModal();
-  initScrollReveal();
-  initCardSpotlightAndTilt();
-  initTextDecrypt();
-  initSubsystemsBootSequence();
-  initGitSvgAnimation();
-  initMetricCounters();
-});
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rootEl = document.documentElement;
 
-/* ==========================================================================
-   1. NATIVE WEB AUDIO SYNTHESIZER (ZERO ASSET DEPENDENCIES)
-   ========================================================================== */
-let audioCtx = null;
-let audioEnabled = false;
+  /* --------------------------------------------------------------------------
+     1. Toast Live Region
+  -------------------------------------------------------------------------- */
+  const toastRegion = document.getElementById('toast-region');
+  let toastTimer = null;
 
-function initAudioSystem() {
-  const toggleBtn = document.getElementById('audio-toggle-btn');
-  const iconMuted = document.getElementById('audio-icon-muted');
-  const iconUnmuted = document.getElementById('audio-icon-unmuted');
+  function showToast(msg) {
+    if (!toastRegion) return;
+    toastRegion.textContent = '';
+    const item = document.createElement('div');
+    item.className = 'toast-item';
+    item.textContent = msg;
+    toastRegion.appendChild(item);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastRegion.textContent = '';
+    }, 3000);
+  }
 
-  if (!toggleBtn) return;
+  /* --------------------------------------------------------------------------
+     2. Hanging Pull-Cord Lamp: Pendulum Swing + Radial Theme Spread
+  -------------------------------------------------------------------------- */
+  const hangingLamp = document.getElementById('hanging-lamp');
+  const lampWireBulb = document.getElementById('lamp-wire-bulb');
+  const lampBulb = document.getElementById('lamp-bulb');
+  const pullCordBtn = document.getElementById('pull-cord-btn');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-  toggleBtn.addEventListener('click', () => {
-    if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    rootEl.setAttribute('data-theme', theme);
+    if (pullCordBtn) {
+      pullCordBtn.setAttribute('aria-pressed', String(isLight));
+      pullCordBtn.setAttribute(
+        'aria-label',
+        isLight ? 'Pull cord to switch to dark mode' : 'Pull cord to switch to light mode'
+      );
     }
-
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isLight ? '#f5f2eb' : '#121211');
     }
+  }
 
-    audioEnabled = !audioEnabled;
-
-    if (audioEnabled) {
-      iconMuted.classList.add('hidden');
-      iconUnmuted.classList.remove('hidden');
-      playTone(880, 'sine', 0.08, 0.05);
-      showToast('SFX Enabled: Cyber audio feedback active');
-    } else {
-      iconMuted.classList.remove('hidden');
-      iconUnmuted.classList.add('hidden');
-      showToast('SFX Muted');
-    }
-  });
-}
-
-function playTone(freq = 440, type = 'sine', duration = 0.05, gainLevel = 0.04) {
-  if (!audioEnabled || !audioCtx) return;
+  let savedTheme = 'dark';
   try {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-    gain.gain.setValueAtTime(gainLevel, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (e) {
-    // Audio context safe fallback
+    const stored = localStorage.getItem('tp-ref-theme');
+    if (stored === 'light' || stored === 'dark') savedTheme = stored;
+  } catch {
+    savedTheme = 'dark';
   }
-}
+  applyTheme(savedTheme);
 
-function playConnectChime() {
-  if (!audioEnabled || !audioCtx) return;
-  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-  notes.forEach((freq, idx) => {
-    setTimeout(() => {
-      playTone(freq, 'triangle', 0.15, 0.06);
-    }, idx * 90);
-  });
-}
+  /* Smooth Delta-Time Pendulum Physics (zero high-refresh jitter) */
+  let bulbAngle = 0;
+  let bulbVel = 0;
+  let displayBulb = 0;
+  let cordAngle = 0;
+  let cordVel = 0;
+  let displayCord = 0;
+  let cordPull = 0;
+  let cordPullTarget = 0;
+  let lampRaf = null;
+  let lastLampTs = null;
+  let lastPointerX = null;
+  let smoothDx = 0;
 
-/* ==========================================================================
-   2. CUSTOM CURSOR FOLLOWER
-   ========================================================================== */
-function initCustomCursor() {
-  const dot = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  if (!dot || !ring) return;
+  function stepLampPhysics(ts) {
+    if (lastLampTs === null) lastLampTs = ts;
+    const dt = Math.min(0.032, Math.max(0.004, (ts - lastLampTs) / 1000));
+    lastLampTs = ts;
 
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
+    // Slow, weighty pendulum: ~2s natural period, gentle viscous damping
+    const k = 10.24;
+    const c = 1.45;
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-  });
+    const bulbAcc = -k * bulbAngle - c * bulbVel;
+    bulbVel += bulbAcc * dt;
+    bulbAngle = Math.max(-16, Math.min(16, bulbAngle + bulbVel * dt));
 
-  function renderRing() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-    requestAnimationFrame(renderRing);
-  }
-  renderRing();
+    const cordAcc = -(k * 1.15) * cordAngle - (c * 1.1) * cordVel;
+    cordVel += cordAcc * dt;
+    cordAngle = Math.max(-18, Math.min(18, cordAngle + cordVel * dt));
 
-  const interactiveElements = document.querySelectorAll('a, button, input, textarea, .git-node, .matrix-cell, .tech-badge');
-  interactiveElements.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      document.body.classList.add('cursor-hover');
-      playTone(1200, 'sine', 0.02, 0.015);
-    });
-    el.addEventListener('mouseleave', () => {
-      document.body.classList.remove('cursor-hover');
-    });
-  });
-}
+    const follow = 1 - Math.exp(-18 * dt);
+    displayBulb += (bulbAngle - displayBulb) * follow;
+    displayCord += (cordAngle - displayCord) * follow;
+    cordPull += (cordPullTarget - cordPull) * (1 - Math.exp(-14 * dt));
 
-/* ==========================================================================
-   3. HERO CONSTELLATION / PARTICLE WEB CANVAS
-   ========================================================================== */
-function initHeroCanvas() {
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = canvas.parentElement.offsetWidth);
-  let height = (canvas.height = canvas.parentElement.offsetHeight);
-
-  const particles = [];
-  const particleCount = Math.min(Math.floor((width * height) / 12000), 85);
-  let mouse = { x: null, y: null, radius: 140 };
-
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.65;
-      this.vy = (Math.random() - 0.5) * 0.65;
-      this.radius = Math.random() * 1.6 + 0.8;
-      this.baseAlpha = Math.random() * 0.4 + 0.2;
+    if (lampWireBulb) {
+      lampWireBulb.style.setProperty('--bulb-angle', `${displayBulb.toFixed(2)}deg`);
+    }
+    if (pullCordBtn) {
+      pullCordBtn.style.setProperty('--cord-angle', `${displayCord.toFixed(2)}deg`);
+      pullCordBtn.style.setProperty('--cord-pull', `${cordPull.toFixed(2)}px`);
     }
 
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
+    const settled =
+      Math.abs(bulbAngle) < 0.04 &&
+      Math.abs(bulbVel) < 0.08 &&
+      Math.abs(cordAngle) < 0.04 &&
+      Math.abs(cordVel) < 0.08 &&
+      Math.abs(cordPull - cordPullTarget) < 0.08;
 
-      if (this.x < 0 || this.x > width) this.vx *= -1;
-      if (this.y < 0 || this.y > height) this.vy *= -1;
+    if (settled) {
+      bulbAngle = 0;
+      bulbVel = 0;
+      displayBulb = 0;
+      cordAngle = 0;
+      cordVel = 0;
+      displayCord = 0;
+      lastLampTs = null;
+      lampRaf = null;
+      return;
+    }
+    lampRaf = requestAnimationFrame(stepLampPhysics);
+  }
 
-      // Mouse proximity interaction
-      if (mouse.x !== null && mouse.y !== null) {
-        const dx = mouse.x - this.x;
-        const dy = mouse.y - this.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          const force = (mouse.radius - dist) / mouse.radius;
-          this.x -= (dx / dist) * force * 1.5;
-          this.y -= (dy / dist) * force * 1.5;
+  function startLampRaf() {
+    if (!lampRaf) {
+      lastLampTs = null;
+      lampRaf = requestAnimationFrame(stepLampPhysics);
+    }
+  }
+
+  function kickLamp(impulseDegPerSec) {
+    if (prefersReducedMotion) return;
+    bulbVel = Math.max(-34, Math.min(34, bulbVel + impulseDegPerSec));
+    cordVel = Math.max(-40, Math.min(40, cordVel + impulseDegPerSec * 1.15));
+    startLampRaf();
+  }
+
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches && hangingLamp) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        const dx = lastPointerX === null ? 0 : e.clientX - lastPointerX;
+        lastPointerX = e.clientX;
+        smoothDx = smoothDx * 0.78 + dx * 0.22;
+
+        const rect = hangingLamp.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+
+        if (dist < 220 && Math.abs(smoothDx) > 1.2) {
+          const factor = 1 - dist / 220;
+          kickLamp(Math.max(-9, Math.min(9, smoothDx * 0.65 * factor)));
         }
-      }
-    }
+      },
+      { passive: true }
+    );
 
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(10, 132, 255, ${this.baseAlpha})`;
-      ctx.fill();
-    }
-  }
-
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-
-  function connectParticles() {
-    const maxDist = 120;
-    for (let a = 0; a < particles.length; a++) {
-      for (let b = a + 1; b < particles.length; b++) {
-        const dx = particles[a].x - particles[b].x;
-        const dy = particles[a].y - particles[b].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.18;
-          ctx.strokeStyle = `rgba(10, 132, 255, ${alpha})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(particles[a].x, particles[a].y);
-          ctx.lineTo(particles[b].x, particles[b].y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-    for (let p of particles) {
-      p.update();
-      p.draw();
-    }
-    connectParticles();
-    requestAnimationFrame(animate);
-  }
-  animate();
-
-  canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-
-  canvas.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  window.addEventListener('resize', () => {
-    width = canvas.width = canvas.parentElement.offsetWidth;
-    height = canvas.height = canvas.parentElement.offsetHeight;
-  });
-}
-
-/* ==========================================================================
-   4. SCROLL PROGRESS & HUD SECTION SPY
-   ========================================================================== */
-function initScrollSpy() {
-  const progressBar = document.getElementById('scroll-progress');
-  const sectionNum = document.getElementById('hud-section-number');
-  const sectionLabel = document.getElementById('hud-section-label');
-  const sections = document.querySelectorAll('section[data-section-index]');
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-    if (progressBar) {
-      progressBar.style.width = `${scrollPercent}%`;
-    }
-
-    // Determine current section in viewport
-    let currentSection = sections[0];
-    const triggerOffset = window.innerHeight * 0.35;
-
-    sections.forEach((sec) => {
-      const top = sec.getBoundingClientRect().top;
-      if (top <= triggerOffset) {
-        currentSection = sec;
-      }
+    pullCordBtn?.addEventListener('pointerenter', () => {
+      cordPullTarget = 5;
+      kickLamp(14);
     });
 
-    if (currentSection && sectionNum && sectionLabel) {
-      const idx = currentSection.getAttribute('data-section-index') || '01';
-      const name = currentSection.getAttribute('data-section-name') || 'HERO';
-      sectionNum.textContent = idx;
-      sectionLabel.textContent = name;
-    }
-  }, { passive: true });
-}
-
-/* ==========================================================================
-   5. KINETIC TEXT CYCLER
-   ========================================================================== */
-function initKineticCycler() {
-  const items = document.querySelectorAll('.kinetic-item');
-  const dots = document.querySelectorAll('.kinetic-dot');
-  const prevBtn = document.getElementById('kinetic-prev');
-  const nextBtn = document.getElementById('kinetic-next');
-
-  if (items.length === 0) return;
-
-  let currentIndex = 0;
-  let cycleTimer = null;
-
-  function setIndex(index) {
-    items[currentIndex].classList.remove('active');
-    dots[currentIndex]?.classList.remove('active');
-
-    currentIndex = (index + items.length) % items.length;
-    items[currentIndex].classList.add('active');
-    dots[currentIndex]?.classList.add('active');
-    playTone(600 + currentIndex * 60, 'sine', 0.04, 0.02);
-  }
-
-  function startAutoCycle() {
-    stopAutoCycle();
-    cycleTimer = setInterval(() => {
-      setIndex(currentIndex + 1);
-    }, 3800);
-  }
-
-  function stopAutoCycle() {
-    if (cycleTimer) clearInterval(cycleTimer);
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      setIndex(currentIndex - 1);
-      startAutoCycle();
+    pullCordBtn?.addEventListener('pointerleave', () => {
+      cordPullTarget = 0;
+      startLampRaf();
     });
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      setIndex(currentIndex + 1);
-      startAutoCycle();
+  pullCordBtn?.addEventListener('click', () => {
+    if (!prefersReducedMotion) {
+      cordPullTarget = 16;
+      kickLamp(-18);
+      window.setTimeout(() => {
+        cordPullTarget = 0;
+        startLampRaf();
+      }, 180);
+    }
+
+    const nextTheme = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem('tp-ref-theme', nextTheme);
+    } catch {
+      // Ignore restricted storage
+    }
+
+    const bulbTarget = lampBulb || pullCordBtn;
+    const rect = bulbTarget.getBoundingClientRect();
+    const ox = rect.left + rect.width / 2;
+    const oy = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(ox, window.innerWidth - ox),
+      Math.max(oy, window.innerHeight - oy)
+    );
+
+    if (!document.startViewTransition || prefersReducedMotion) {
+      applyTheme(nextTheme);
+      showToast(nextTheme === 'light' ? 'Lights ON — Warm Paper Mode' : 'Lights OFF — Charcoal Mode');
+      return;
+    }
+
+    rootEl.classList.add('is-vt');
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextTheme);
     });
-  }
 
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const target = parseInt(dot.getAttribute('data-target') || '0', 10);
-      setIndex(target);
-      startAutoCycle();
-    });
-  });
-
-  const cyclerElem = document.getElementById('kinetic-cycler');
-  if (cyclerElem) {
-    cyclerElem.addEventListener('mouseenter', stopAutoCycle);
-    cyclerElem.addEventListener('mouseleave', startAutoCycle);
-  }
-
-  startAutoCycle();
-}
-
-/* ==========================================================================
-   6. GITHUB CONTRIBUTION ACTIVITY MATRIX
-   ========================================================================== */
-function initContributionMatrix() {
-  const container = document.getElementById('matrix-container');
-  if (!container) return;
-
-  container.classList.add('matrix-container-anim');
-
-  // 52 weeks x 7 days
-  const totalWeeks = 52;
-  const daysPerWeek = 7;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-  const fragment = document.createDocumentFragment();
-
-  for (let w = 0; w < totalWeeks; w++) {
-    const col = document.createElement('div');
-    col.className = 'matrix-week-col';
-    col.style.transitionDelay = `${w * 14}ms`;
-
-    for (let d = 0; d < daysPerWeek; d++) {
-      const cell = document.createElement('div');
-      cell.className = 'matrix-cell';
-
-      // Generate realistic distribution of commit activity
-      const seed = (w * 7 + d * 13) % 100;
-      let level = 0;
-      let commits = 0;
-
-      if (seed > 80) {
-        level = 4;
-        commits = Math.floor(Math.random() * 8) + 9;
-      } else if (seed > 60) {
-        level = 3;
-        commits = Math.floor(Math.random() * 4) + 5;
-      } else if (seed > 38) {
-        level = 2;
-        commits = Math.floor(Math.random() * 3) + 2;
-      } else if (seed > 18) {
-        level = 1;
-        commits = 1;
-      } else {
-        level = 0;
-        commits = 0;
-      }
-
-      cell.classList.add(`lvl-${level}`);
-
-      // Calculate approximate month/day
-      const monthName = months[Math.floor((w / totalWeeks) * 12)];
-      const dayNum = ((w * 7 + d) % 28) + 1;
-      const tooltip = commits === 0 ? `No commits on ${monthName} ${dayNum}` : `${commits} commits on ${monthName} ${dayNum}`;
-      cell.setAttribute('title', tooltip);
-
-      cell.addEventListener('click', () => {
-        playTone(700 + level * 100, 'sine', 0.05, 0.03);
-        showToast(tooltip);
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${ox}px ${oy}px)`,
+              `circle(${endRadius}px at ${ox}px ${oy}px)`
+            ]
+          },
+          {
+            duration: 680,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      })
+      .catch(() => {
+        // Ignore aborted view transitions
       });
 
-      col.appendChild(cell);
-    }
-    fragment.appendChild(col);
+    transition.finished.finally(() => {
+      rootEl.classList.remove('is-vt');
+    });
+
+    showToast(nextTheme === 'light' ? 'Lights ON — Warm Paper Mode' : 'Lights OFF — Charcoal Mode');
+  });
+
+  /* --------------------------------------------------------------------------
+     2b. Portrait Cursor-Spread Color Reveal (keeps base photo dark/monochrome)
+  -------------------------------------------------------------------------- */
+  const portraitStage = document.getElementById('portrait-stage');
+  if (portraitStage && !prefersReducedMotion) {
+    let targetX = 50;
+    let targetY = 50;
+    let currX = 50;
+    let currY = 50;
+    let activeColor = false;
+    let colorRaf = null;
+
+    const tickColorMask = () => {
+      currX += (targetX - currX) * 0.22;
+      currY += (targetY - currY) * 0.22;
+      portraitStage.style.setProperty('--px', `${currX.toFixed(2)}%`);
+      portraitStage.style.setProperty('--py', `${currY.toFixed(2)}%`);
+
+      if (!activeColor && Math.abs(targetX - currX) < 0.1 && Math.abs(targetY - currY) < 0.1) {
+        colorRaf = null;
+        return;
+      }
+      if (activeColor || Math.abs(targetX - currX) >= 0.1 || Math.abs(targetY - currY) >= 0.1) {
+        colorRaf = requestAnimationFrame(tickColorMask);
+      } else {
+        colorRaf = null;
+      }
+    };
+
+    const updateTargetFromEvent = (e) => {
+      const rect = portraitStage.getBoundingClientRect();
+      targetX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    };
+
+    portraitStage.addEventListener('pointerenter', (e) => {
+      updateTargetFromEvent(e);
+      currX = targetX;
+      currY = targetY;
+      activeColor = true;
+      portraitStage.classList.add('is-coloring');
+      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
+    });
+
+    portraitStage.addEventListener('pointermove', (e) => {
+      updateTargetFromEvent(e);
+      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
+    });
+
+    portraitStage.addEventListener('pointerleave', () => {
+      activeColor = false;
+      portraitStage.classList.remove('is-coloring');
+    });
   }
 
-  container.appendChild(fragment);
+  /* --------------------------------------------------------------------------
+     3. Mobile Navigation Drawer & Scroll Progress Fallback
+  -------------------------------------------------------------------------- */
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
 
-  // Trigger wave reveal on scroll
-  const matrixObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        container.classList.add('revealed');
-        matrixObserver.unobserve(container);
-      }
-    });
-  }, { threshold: 0.15 });
+  function setMobileMenu(open) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    mobileDrawer.hidden = !open;
+  }
 
-  matrixObserver.observe(container);
-}
+  mobileMenuBtn?.addEventListener('click', () => {
+    const open = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+    setMobileMenu(!open);
+  });
 
-/* ==========================================================================
-   7. INTERACTIVE OPERATING SYSTEM TERMINAL
-   ========================================================================== */
-function initTerminal() {
-  const form = document.getElementById('terminal-form');
-  const input = document.getElementById('terminal-input');
-  const output = document.getElementById('terminal-output');
-  const terminalBody = document.getElementById('terminal-body');
-  const clearBtn = document.getElementById('term-clear-btn');
-  const quickCmdBtns = document.querySelectorAll('.quick-cmd-btn');
+  mobileDrawer?.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', () => setMobileMenu(false));
+  });
 
-  if (!form || !input || !output) return;
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const updateScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      rootEl.style.setProperty('--scroll-ratio', ratio.toFixed(4));
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+  }
 
-  const commandHistory = [];
-  let historyIndex = -1;
+  /* Active Nav Tracking */
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a.nav-link'));
+  const sections = Array.from(document.querySelectorAll('main > section[id]'));
+  if (navLinks.length && sections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((sec) => navObserver.observe(sec));
+  }
 
-  const commandRegistry = {
-    help: () => `TP-ANALYTICS CLI - Recognized commands:
-  about       View developer background and systems profile
-  projects    List key Machine Learning & Data Analytics case studies
-  skills      Display verified Python, ML/AI, SQL & BI stack
-  timeline    Print career milestones & education history
-  contact     Open direct transmission channel & contact links
-  matrix      Toggle digital rain animation mode
-  date        Display system hardware clock
-  whoami      Display current terminal caller permissions
-  echo [text] Print input back to screen
-  theme       Toggle terminal visual theme
-  clear       Clear terminal screen history`,
+  /* --------------------------------------------------------------------------
+     4. Spiral Notebook Role Switcher
+  -------------------------------------------------------------------------- */
+  const notebookBtn = document.getElementById('notebook-cycle-btn');
+  const notebookText = document.getElementById('notebook-role-text');
+  const notebookRoles = [
+    'AI / ML & Data Engineer',
+    'Python & XGBoost Builder',
+    'Computer Vision (YOLOv8)',
+    'Power BI & SQL Analyst'
+  ];
+  let roleIdx = 0;
 
-    about: () => `Tirth Patel — Data Analyst & Machine Learning Engineer
-Focus: Predictive ML pipelines, disaster risk AI modeling, SQL database design & Power BI dashboards.
-Location: Gandhinagar / Ahmedabad, Gujarat, India.
-Passionate about transforming messy real-world datasets into life-saving & high-impact decisions.`,
+  function cycleNotebookRole() {
+    if (!notebookText) return;
+    notebookText.classList.add('is-swapping');
+    window.setTimeout(() => {
+      roleIdx = (roleIdx + 1) % notebookRoles.length;
+      notebookText.textContent = notebookRoles[roleIdx];
+      notebookText.classList.remove('is-swapping');
+    }, 180);
+  }
 
-    projects: () => `FEATURED CASE STUDIES & PRODUCTION PIPELINES:
-1. NER LANDSLIDE EARLY WARNING & RISK MONITORING SYSTEM (SIH 2026 PS 26001) [FEATURED BEST PROJECT]
-   Stack: Python, XGBoost, Scikit-learn, Computer Vision (YOLO), Folium & Leaflet.js, FastAPI, Twilio SMS
-   Key: Multi-source geospatial risk pipeline across 8 North Eastern states, 94.6% ML accuracy, <3s alert latency.
+  notebookBtn?.addEventListener('click', cycleNotebookRole);
 
-2. AIR QUALITY INDEX (AQI) ANALYSIS & POLLUTANT CORRELATION
-   Stack: Python, Pandas, NumPy, Matplotlib, Seaborn, EDA
-   Key: 9,000+ environmental records analyzed across 12 chemical telemetry metrics.
-
-3. HOSPITAL CLINICAL MANAGEMENT RELATIONAL ARCHITECTURE
-   Stack: SQL, MySQL, Relational Schema Design, Normalization (3NF)
-   Key: 5+ normalized tables, advanced window functions & joins, <40ms query execution.
-
-4. AGRICULTURAL CROP RECOMMENDATION BI SYSTEM
-   Stack: Power BI, Machine Learning, Data Analytics, DAX
-   Key: Multi-parameter soil (N-P-K) & climate analysis dashboard for farming optimization.`,
-
-    skills: () => `VERIFIED TECHNICAL SUBSYSTEMS:
-[PROGRAMMING & APIS]     Python · SQL (MySQL) · FastAPI · JavaScript · HTML5 · CSS3
-[DATA SCIENCE & EDA]     Pandas · NumPy · Data Cleaning · Wrangling · Feature Engineering · Excel
-[MACHINE LEARNING & AI]  Scikit-learn · XGBoost · Supervised Learning · YOLO (CV) · Model Evaluation
-[VISUALIZATION & BI]     Power BI · Matplotlib · Seaborn · Folium / Leaflet.js GIS · MySQL`,
-
-    timeline: () => `CAREER & ACADEMIC TIMELINE:
-2024      Higher Secondary — Science (Narayan Vidhyalay)
-2024-2028 B.Tech Computer Science (Gandhinagar Institute Of Technology)
-2025      Data Science Certification (Acmegrade & IIT Delhi Rendezvous)
-2025-2026 Advanced Training in Data Science & AI/ML (Red & White Skill Education)
-2026      Smart India Hackathon 2026 — Team UI WIZARDS (NER Landslide AI System)
-2026      Analytical Pipelines (AQI Analysis & Indian Economy Modeling)
-NOW       Open to Opportunities (Data Analyst / Machine Learning Engineer)`,
-
-    contact: () => {
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      return `Targeting #contact channel.
-Email: tirthpatel622@gmail.com
-GitHub: https://github.com/Tirthdeveloper
-LinkedIn: http://www.linkedin.com/in/patel-tirth-421b9a34a
-Twitter / X: https://x.com/PatelTirth12822
-Instagram: https://www.instagram.com/tirth_patel_2407?stkn=MzNubXlhcGc5eDUy
-Phone: +91 96386 36364`;
+  /* --------------------------------------------------------------------------
+     5. Systems Workbench (Interactive 4-Stage Pipeline + Telemetry Simulator)
+  -------------------------------------------------------------------------- */
+  const STAGES = {
+    bi: {
+      title: 'Power BI & Excel Analytics',
+      subtitle: 'SALES KPIS · CROP BI · 250K+ DIABETES RECORDS',
+      projectKey: 'sales-dashboard',
+      steps: [
+        'Data Cleaning & Wrangling (250K+ Healthcare & Sales Rows)',
+        'Excel Pivot Tables, VLOOKUP & Stakeholder Charts',
+        'Power BI Interactive Dashboards (10+ Business KPIs)',
+        'Agricultural Crop Recommendation Environmental BI'
+      ],
+      metrics: [
+        { val: '250K+', key: 'PATIENT RECORDS', accent: true },
+        { val: '10+ KPIs', key: 'SALES TRACKED', accent: false },
+        { val: '3 Suites', key: 'BI DASHBOARDS', accent: false }
+      ],
+      telTitle: 'BI TELEMETRY // POWER BI + EXCEL',
+      telMeta: 'RETAIL · HEALTH · AGRI',
+      scenarios: [
+        {
+          label: 'SALES · 10+ KPIS',
+          input: 'Regional revenue · Category margin · YoY growth',
+          verdict: '→ TRACKED (98%)',
+          bars: [
+            { name: 'KPI Coverage', pct: 95 },
+            { name: 'Data Cleanliness', pct: 98 },
+            { name: 'Regional Slice', pct: 88 },
+            { name: 'Refresh Ready', pct: 94 }
+          ]
+        },
+        {
+          label: 'DIABETES · 250K+',
+          input: '250,000+ patient records · Excel Pivot & Slicers',
+          verdict: '→ RISK PROFILED',
+          bars: [
+            { name: 'Row Integrity', pct: 97 },
+            { name: 'Pivot Accuracy', pct: 96 },
+            { name: 'Risk Segments', pct: 89 },
+            { name: 'Report Clarity', pct: 92 }
+          ]
+        },
+        {
+          label: 'CROP BI · SOIL',
+          input: 'N-P-K soil levels · Rainfall · pH recommendations',
+          verdict: '→ OPTIMAL CROP',
+          bars: [
+            { name: 'Soil Factors', pct: 91 },
+            { name: 'Climate Match', pct: 87 },
+            { name: 'Crop Fit Score', pct: 93 },
+            { name: 'Decision Yield', pct: 90 }
+          ]
+        }
+      ]
     },
-
-    whoami: () => `guest@tp-analytics.internal (Role: Guest Explorer, Status: Verified)`,
-
-    date: () => new Date().toUTCString(),
-
-    sudo: () => `sudo: Permission denied. User 'guest' is not in the sudoers file. This incident has been logged.`,
-
-    theme: () => {
-      document.body.classList.toggle('neon-theme');
-      return `Terminal theme toggled.`;
+    sql: {
+      title: 'Relational SQL & Python EDA',
+      subtitle: 'HOSPITAL MYSQL SCHEMA · AQI 9K+ · INDIA ECONOMY 12-YR',
+      projectKey: 'hospital-sql',
+      steps: [
+        'Relational MySQL Schema Across 5+ Linked Clinical Tables',
+        'Advanced Multi-Table SQL Joins, Subqueries & Aggregations',
+        '9,000+ AQI Sensor Records Cleaned & Correlated (Python)',
+        '12-Year India Economy EDA (2011–2023 GDP & Inflation)'
+      ],
+      metrics: [
+        { val: '5+ Tables', key: 'MYSQL SCHEMA', accent: true },
+        { val: '9,000+', key: 'AQI RECORDS', accent: false },
+        { val: '12 Years', key: 'MACRO DATA', accent: false }
+      ],
+      telTitle: 'DATA & SQL ENGINE // MYSQL + PANDAS',
+      telMeta: '3NF JOINS · STATISTICAL EDA',
+      scenarios: [
+        {
+          label: 'HOSPITAL · SQL',
+          input: 'Patients · Doctors · Visits · Billing (5+ tables)',
+          verdict: '→ 3NF VERIFIED',
+          bars: [
+            { name: 'Join Coverage', pct: 96 },
+            { name: 'Subquery Depth', pct: 91 },
+            { name: 'Normalization', pct: 100 },
+            { name: 'Query Speed', pct: 94 }
+          ]
+        },
+        {
+          label: 'AQI · 9K+ ROWS',
+          input: '2004–2005 pollutants · PM2.5, PM10, NO2, CO',
+          verdict: '→ SEASONAL TREND',
+          bars: [
+            { name: 'Cleaning Rate', pct: 97 },
+            { name: 'Outlier Guard', pct: 89 },
+            { name: 'Correlation R', pct: 86 },
+            { name: 'Visual Clarity', pct: 93 }
+          ]
+        },
+        {
+          label: 'INDIA · 2011–23',
+          input: '12-year GDP growth, inflation & sector variance',
+          verdict: '→ MACRO KPI READY',
+          bars: [
+            { name: '12-Yr Coverage', pct: 100 },
+            { name: 'Sector Split', pct: 90 },
+            { name: 'Inflation Fit', pct: 85 },
+            { name: 'Policy Insights', pct: 92 }
+          ]
+        }
+      ]
     },
-
-    matrix: () => {
-      runMatrixRainInTerminal(output, terminalBody);
-      return `Matrix digital stream initialized. Press any key or scroll to stop.`;
+    ml: {
+      title: 'Machine Learning & Early Warning',
+      subtitle: 'NER LANDSLIDE FASTAPI · 8 NORTH EASTERN STATES',
+      projectKey: 'ner-landslide',
+      steps: [
+        'Rainfall, Soil Moisture & Terrain Feature Engineering',
+        'Supervised Classification (Scikit-learn & XGBoost)',
+        'Interactive Leaflet GIS Risk Map Across 8 NE States',
+        'Deployed on Vercel with Models Hosted on Hugging Face'
+      ],
+      metrics: [
+        { val: '94.6%', key: 'MODEL ACCURACY', accent: true },
+        { val: '8 NER', key: 'STATES MONITORED', accent: false },
+        { val: '<3s', key: 'ALERT DISPATCH', accent: false }
+      ],
+      telTitle: 'LANDSLIDE RISK SCORING // XGBOOST + ML',
+      telMeta: '8 STATES · LEAFLET GIS',
+      scenarios: [
+        {
+          label: 'LOW · 18%',
+          input: '42mm rain · Guwahati slope · stable moisture',
+          verdict: '→ MONITOR (18%)',
+          bars: [
+            { name: 'Rainfall Load', pct: 24 },
+            { name: 'Soil Moisture', pct: 31 },
+            { name: 'Slope Gradient', pct: 38 },
+            { name: 'Safety Score', pct: 88 }
+          ]
+        },
+        {
+          label: 'HIGH · 76%',
+          input: '148mm rain · Meghalaya ridge · saturated soil',
+          verdict: '→ WARN + SMS (76%)',
+          bars: [
+            { name: 'Rainfall Load', pct: 79 },
+            { name: 'Soil Moisture', pct: 82 },
+            { name: 'Slope Gradient', pct: 74 },
+            { name: 'Alert Readiness', pct: 95 }
+          ]
+        },
+        {
+          label: 'CRITICAL · 94%',
+          input: '220mm cloudburst · Sikkim corridor · debris detected',
+          verdict: '→ EVACUATE (94%)',
+          bars: [
+            { name: 'Rainfall Load', pct: 96 },
+            { name: 'Soil Moisture', pct: 93 },
+            { name: 'Slope Gradient', pct: 91 },
+            { name: 'Twilio Dispatch', pct: 99 }
+          ]
+        }
+      ]
     },
-
-    clear: () => {
-      output.innerHTML = '';
-      return '';
+    genai: {
+      title: 'Computer Vision & GenAI Alerts',
+      subtitle: 'YOLOV8 HAZARD VISION · GROQ LLM · TWILIO AUTOMATION',
+      projectKey: 'ner-landslide',
+      steps: [
+        'YOLOv8 + OpenCV Real-Time Field Hazard Detection',
+        'Live Weather Telemetry Fusion via FastAPI REST API',
+        'Groq LLM & LangChain Multilingual Alert Generation',
+        'Automated Email & Twilio SMS Alert Routing'
+      ],
+      metrics: [
+        { val: 'YOLOv8', key: 'VISION MODEL', accent: true },
+        { val: 'Groq', key: 'MULTILINGUAL LLM', accent: false },
+        { val: 'Twilio', key: 'SMS & EMAIL', accent: false }
+      ],
+      telTitle: 'VISION & GENAI PIPELINE // YOLOV8 + GROQ',
+      telMeta: 'OPENCV · FASTAPI · TWILIO',
+      scenarios: [
+        {
+          label: 'CLEAR ROAD',
+          input: 'Field camera frame · no crack/debris bbox',
+          verdict: '→ CLEAR (0.04)',
+          bars: [
+            { name: 'YOLO Conf', pct: 12 },
+            { name: 'Frame FPS', pct: 94 },
+            { name: 'Groq Latency', pct: 96 },
+            { name: 'System Ready', pct: 99 }
+          ]
+        },
+        {
+          label: 'CRACK DETECTED',
+          input: 'YOLOv8 road fissure · moderate hazard advisory',
+          verdict: '→ GROQ BRIEFING',
+          bars: [
+            { name: 'YOLO Conf', pct: 84 },
+            { name: 'Geo Tagging', pct: 92 },
+            { name: 'Groq Summary', pct: 95 },
+            { name: 'Email Alert', pct: 97 }
+          ]
+        },
+        {
+          label: 'DEBRIS BLOCK',
+          input: 'Slope slide on highway · multilingual SMS dispatched',
+          verdict: '→ TWILIO SENT',
+          bars: [
+            { name: 'YOLO Conf', pct: 95 },
+            { name: 'Risk Fusion', pct: 97 },
+            { name: 'Multilingual', pct: 98 },
+            { name: 'SMS Delivery', pct: 100 }
+          ]
+        }
+      ]
     }
   };
 
-  function executeCommand(rawCmd) {
-    const trimmed = rawCmd.trim();
-    if (!trimmed) return;
+  let activeStageKey = 'ml';
+  let activeScenarioIdx = 0;
 
-    commandHistory.push(trimmed);
-    historyIndex = commandHistory.length;
+  const stageTabs = Array.from(document.querySelectorAll('.stage-tab'));
+  const wbTitle = document.getElementById('wb-title');
+  const wbSubtitle = document.getElementById('wb-subtitle');
+  const wbSteps = document.getElementById('wb-steps');
+  const wbMetrics = document.getElementById('wb-metrics');
+  const wbRoomBtn = document.getElementById('wb-room-btn');
+  const telTitle = document.getElementById('tel-title');
+  const telMeta = document.getElementById('tel-meta');
+  const scenarioTabs = document.getElementById('scenario-tabs');
+  const telInput = document.getElementById('tel-status-input');
+  const telVerdict = document.getElementById('tel-status-verdict');
+  const telBars = document.getElementById('tel-bars');
 
-    // Render user command line
-    const cmdLine = document.createElement('div');
-    cmdLine.className = 'term-line-cmd';
-    cmdLine.innerHTML = `<span class="prompt">guest@tp-analytics:~$</span> <span>${escapeHtml(trimmed)}</span>`;
-    output.appendChild(cmdLine);
+  function renderScenario(stage, idx) {
+    activeScenarioIdx = idx;
+    const sc = stage.scenarios[idx] || stage.scenarios[0];
 
-    playTone(900, 'sine', 0.03, 0.02);
+    scenarioTabs?.querySelectorAll('.scenario-btn').forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === idx);
+    });
 
-    // Parse command
-    const parts = trimmed.split(' ');
-    const cmdName = parts[0].toLowerCase();
-    const args = parts.slice(1).join(' ');
+    if (telInput) telInput.textContent = sc.input;
+    if (telVerdict) telVerdict.textContent = sc.verdict;
 
-    let responseText = '';
+    if (telBars) {
+      telBars.replaceChildren(
+        ...sc.bars.map((bar) => {
+          const row = document.createElement('div');
+          row.className = 'tel-bar-row';
 
-    if (cmdName === 'clear') {
-      commandRegistry.clear();
-      return;
-    } else if (cmdName === 'echo') {
-      responseText = args || '';
-    } else if (commandRegistry[cmdName]) {
-      responseText = commandRegistry[cmdName]();
-    } else {
-      responseText = `command not found: ${escapeHtml(cmdName)}. Type 'help' to see recognized commands.`;
+          const label = document.createElement('span');
+          label.className = 'tel-bar-label';
+          label.textContent = bar.name;
+
+          const track = document.createElement('div');
+          track.className = 'tel-bar-track';
+
+          const fill = document.createElement('div');
+          fill.className = 'tel-bar-fill';
+          fill.style.setProperty('--w', `${bar.pct}%`);
+          track.appendChild(fill);
+
+          const pct = document.createElement('span');
+          pct.className = 'tel-bar-pct';
+          pct.textContent = `${bar.pct}%`;
+
+          row.append(label, track, pct);
+          return row;
+        })
+      );
     }
-
-    if (responseText) {
-      const respLine = document.createElement('div');
-      respLine.className = 'term-line-resp';
-      respLine.textContent = responseText;
-      output.appendChild(respLine);
-    }
-
-    terminalBody.scrollTop = terminalBody.scrollHeight;
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    executeCommand(input.value);
-    input.value = '';
-  });
+  function renderStage(key) {
+    const stage = STAGES[key];
+    if (!stage) return;
+    activeStageKey = key;
 
-  // History cycling (Arrow Up / Arrow Down)
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (historyIndex > 0) {
-        historyIndex--;
-        input.value = commandHistory[historyIndex] || '';
-      }
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (historyIndex < commandHistory.length - 1) {
-        historyIndex++;
-        input.value = commandHistory[historyIndex] || '';
-      } else {
-        historyIndex = commandHistory.length;
-        input.value = '';
-      }
-    }
-  });
-
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      output.innerHTML = '';
-      playTone(400, 'sine', 0.05, 0.02);
+    stageTabs.forEach((tab) => {
+      const isSelected = tab.getAttribute('data-stage') === key;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
     });
+
+    if (wbTitle) wbTitle.textContent = stage.title;
+    if (wbSubtitle) wbSubtitle.textContent = stage.subtitle;
+    if (telTitle) telTitle.textContent = stage.telTitle;
+    if (telMeta) telMeta.textContent = stage.telMeta;
+
+    if (wbSteps) {
+      wbSteps.replaceChildren(
+        ...stage.steps.map((text, idx) => {
+          const li = document.createElement('li');
+          const num = document.createElement('span');
+          num.className = 'step-num';
+          num.textContent = `0${idx + 1}`;
+          const span = document.createElement('span');
+          span.textContent = text;
+          li.append(num, span);
+          return li;
+        })
+      );
+    }
+
+    if (wbMetrics) {
+      wbMetrics.replaceChildren(
+        ...stage.metrics.map((m) => {
+          const box = document.createElement('div');
+          box.className = `wb-metric-cell${m.accent ? ' is-accent' : ''}`;
+          const val = document.createElement('span');
+          val.className = 'wb-metric-val';
+          val.textContent = m.val;
+          const k = document.createElement('span');
+          k.className = 'wb-metric-key';
+          k.textContent = m.key;
+          box.append(val, k);
+          return box;
+        })
+      );
+    }
+
+    if (scenarioTabs) {
+      scenarioTabs.replaceChildren(
+        ...stage.scenarios.map((sc, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `scenario-btn${idx === 0 ? ' is-active' : ''}`;
+          btn.textContent = sc.label;
+          btn.addEventListener('click', () => renderScenario(stage, idx));
+          return btn;
+        })
+      );
+    }
+
+    renderScenario(stage, 0);
   }
 
-    quickCmdBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cmd = btn.getAttribute('data-cmd');
-      if (cmd) {
-        input.value = cmd;
-        executeCommand(cmd);
-        input.value = '';
-      }
+  stageTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      renderStage(tab.getAttribute('data-stage'));
     });
   });
 
-  // Ghost typing simulation on first reveal
-  let hasAutoTyped = false;
-  const terminalObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !hasAutoTyped) {
-        hasAutoTyped = true;
-        terminalObserver.unobserve(entry.target);
+  renderStage('ml');
 
-        setTimeout(() => {
-          if (output.children.length === 0 && input.value === '') {
-            const cmd = 'skills';
-            let charIndex = 0;
-            const typingInterval = setInterval(() => {
-              input.value += cmd[charIndex];
-              charIndex++;
-              playTone(850 + charIndex * 40, 'sine', 0.02, 0.01);
-              if (charIndex >= cmd.length) {
-                clearInterval(typingInterval);
-                setTimeout(() => {
-                  executeCommand(cmd);
-                  input.value = '';
-                }, 350);
-              }
-            }, 85);
-          }
-        }, 500);
+  wbRoomBtn?.addEventListener('click', () => {
+    const stage = STAGES[activeStageKey];
+    if (stage) openProjectModal(stage.projectKey);
+  });
+
+  /* Run Pipeline Trace Sequence */
+  const runTraceBtn = document.getElementById('run-trace-btn');
+  let traceTimer = null;
+  runTraceBtn?.addEventListener('click', () => {
+    const order = ['bi', 'sql', 'ml', 'genai'];
+    let step = 0;
+    window.clearInterval(traceTimer);
+    renderStage(order[0]);
+    showToast('Running live pipeline trace...');
+    traceTimer = window.setInterval(() => {
+      step += 1;
+      if (step >= order.length) {
+        window.clearInterval(traceTimer);
+        showToast('Pipeline trace complete (4/4 stages operational).');
+        return;
       }
-    });
-  }, { threshold: 0.35 });
+      renderStage(order[step]);
+    }, 1050);
+  });
 
-  const terminalSection = document.getElementById('terminal');
-  if (terminalSection) {
-    terminalObserver.observe(terminalSection);
-  }
-}
+  /* --------------------------------------------------------------------------
+     6. My Story Scroll-Linked Sticky Year Indicator
+  -------------------------------------------------------------------------- */
+  const storyItems = Array.from(document.querySelectorAll('.story-item'));
+  const storyYear = document.getElementById('story-year');
+  const storyRange = document.getElementById('story-range');
+  const storyIndex = document.getElementById('story-index');
+  const storyLineFill = document.getElementById('story-line-fill');
 
-function runMatrixRainInTerminal(outputElem, containerElem) {
-  const pre = document.createElement('pre');
-  pre.style.color = '#30d158';
-  pre.style.fontFamily = 'monospace';
-  pre.style.fontSize = '10px';
-  pre.style.lineHeight = '1.2';
-  pre.textContent = 'CONNECTING TO MATRIX STREAM...\n';
-  outputElem.appendChild(pre);
-
-  let step = 0;
-  const chars = '0123456789ABCDEF@#$%&*+-/<>~ΞΨΩ';
-  const interval = setInterval(() => {
-    let line = '';
-    for (let i = 0; i < 48; i++) {
-      line += chars[Math.floor(Math.random() * chars.length)] + ' ';
-    }
-    pre.textContent += line + '\n';
-    containerElem.scrollTop = containerElem.scrollHeight;
-    step++;
-    if (step > 15) {
-      clearInterval(interval);
-      pre.textContent += '\n[STREAM COMPLETE: Telemetry synchronized]\n';
-      containerElem.scrollTop = containerElem.scrollHeight;
-    }
-  }, 90);
-}
-
-/* ==========================================================================
-   8. SECURE CHANNEL CONTACT HANDSHAKE SIMULATOR
-   ========================================================================== */
-function initHandshakeConnection() {
-  const triggerBtn = document.getElementById('establish-connection-btn');
-  const triggerWrap = document.getElementById('connection-trigger-wrap');
-  const simWrap = document.getElementById('handshake-simulation-wrap');
-  const runner = document.getElementById('packet-runner');
-  const logsContainer = document.getElementById('handshake-logs');
-  const revealedWrap = document.getElementById('revealed-channels-wrap');
-
-  if (!triggerBtn || !simWrap || !logsContainer) return;
-
-  triggerBtn.addEventListener('click', () => {
-    playTone(750, 'sine', 0.1, 0.06);
-
-    // Hide trigger button, reveal simulation
-    triggerWrap.classList.add('hidden');
-    simWrap.classList.remove('hidden');
-
-    if (runner) runner.classList.add('active');
-
-    const steps = [
-      { text: 'Initializing secure telemetry channel via wss://gateway.tp-analytics.internal...', delay: 350 },
-      { text: 'Resolving endpoint DNS & establishing TLS 1.3 cryptographic session...', delay: 800 },
-      { text: 'Verifying origin credentials: [Curve25519-AES-256-GCM authenticated]...', delay: 1300 },
-      { text: 'Connection established: 200 OK — Direct channels unlocked.', delay: 1800 }
-    ];
-
-    logsContainer.innerHTML = '';
-
-    steps.forEach((step, idx) => {
-      setTimeout(() => {
-        const logLine = document.createElement('div');
-        logLine.className = 'log-entry';
-        logLine.innerHTML = `<span class="check">✓</span> <span>${step.text}</span>`;
-        logsContainer.appendChild(logLine);
-        playTone(650 + idx * 120, 'sine', 0.06, 0.04);
-
-        if (idx === steps.length - 1) {
-          setTimeout(() => {
-            if (runner) runner.classList.remove('active');
-            revealedWrap.classList.remove('hidden');
-            playConnectChime();
-            showToast('Secure Connection Established: Channels Unlocked');
-          }, 400);
+  if (storyItems.length) {
+    const storyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          storyItems.forEach((item) => item.classList.toggle('is-active', item === el));
+          if (storyYear) storyYear.textContent = el.getAttribute('data-year') || '2026';
+          if (storyRange) storyRange.textContent = el.getAttribute('data-range') || '';
+          if (storyIndex) storyIndex.textContent = el.getAttribute('data-idx') || '01 / 04';
+          if (storyLineFill) storyLineFill.style.inlineSize = el.getAttribute('data-pct') || '25%';
         }
-      }, step.delay);
+      },
+      { rootMargin: '-38% 0px -45% 0px', threshold: 0 }
+    );
+    storyItems.forEach((item) => storyObserver.observe(item));
+  }
+
+  /* --------------------------------------------------------------------------
+     7. Scroll Reveal & Category Filters
+  -------------------------------------------------------------------------- */
+  const revealItems = Array.from(document.querySelectorAll('.reveal'));
+  if (prefersReducedMotion) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else if (revealItems.length) {
+    document.querySelectorAll('.cards-grid-4').forEach((grid) => {
+      grid.querySelectorAll('.reveal').forEach((card, i) => {
+        card.style.setProperty('--reveal-delay', `${Math.min(i * 60, 300)}ms`);
+      });
     });
-  });
-}
 
-/* ==========================================================================
-   9. DIRECT PACKET TRANSMISSION FORM
-   ========================================================================== */
-function initTransmissionForm() {
-  const form = document.getElementById('transmission-form');
-  const sendBtn = document.getElementById('tx-send-btn');
-  const feedback = document.getElementById('tx-feedback-msg');
+    const revealObs = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealItems.forEach((el) => revealObs.observe(el));
+  }
 
-  if (!form || !sendBtn) return;
+  function setupFilter(btnSelector, itemSelector, filterAttr, itemAttr) {
+    const buttons = Array.from(document.querySelectorAll(btnSelector));
+    const items = Array.from(document.querySelectorAll(itemSelector));
+    if (!buttons.length || !items.length) return;
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const sender = document.getElementById('tx-sender-name')?.value || 'Guest';
-    const email = document.getElementById('tx-sender-email')?.value || '';
-    const subject = document.getElementById('tx-subject')?.value || '';
-    const message = document.getElementById('tx-message')?.value || '';
-
-    sendBtn.disabled = true;
-    sendBtn.innerHTML = `<span>TRANSMITTING...</span>`;
-    playTone(1000, 'sine', 0.1, 0.05);
-
-    setTimeout(() => {
-      sendBtn.disabled = false;
-      sendBtn.innerHTML = `<span>TRANSMIT PACKET</span>`;
-      if (feedback) {
-        feedback.textContent = `✓ Packet delivered to gateway for ${escapeHtml(sender)}!`;
-      }
-      form.reset();
-      playTone(1200, 'triangle', 0.15, 0.06);
-      showToast(`Transmission received from ${sender}. Thank you!`);
-
-      // Fallback mailto trigger for genuine contact
-      const mailtoLink = `mailto:tirthpatel622@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${sender} (${email})\n\n${message}`)}`;
-      window.open(mailtoLink, '_blank');
-    }, 1200);
-  });
-}
-
-/* ==========================================================================
-   10. CLIPBOARD COPY BUTTONS
-   ========================================================================== */
-function initClipboardButtons() {
-  const copyButtons = document.querySelectorAll('.copy-val-btn');
-  copyButtons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const textToCopy = btn.getAttribute('data-copy');
-      if (textToCopy) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          playTone(1350, 'sine', 0.08, 0.04);
-          showToast(`Copied to clipboard: ${textToCopy}`);
-        }).catch(() => {
-          showToast(`Address: ${textToCopy}`);
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute(filterAttr);
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
-      }
+
+        items.forEach((item) => {
+          const show = target === 'all' || item.getAttribute(itemAttr) === target;
+          item.classList.toggle('is-filtered-out', !show);
+          if (show && !prefersReducedMotion) {
+            item.classList.remove('filter-pop');
+            void item.offsetWidth;
+            item.classList.add('filter-pop');
+          }
+        });
+      });
     });
-  });
-}
-
-/* ==========================================================================
-   11. RESUME MODAL & PRINT HANDLER
-   ========================================================================== */
-function initResumeModal() {
-  const modal = document.getElementById('resume-modal');
-  const openBtn = document.getElementById('open-resume-btn');
-  const mobileBtn = document.getElementById('mobile-resume-btn');
-  const footerBtn = document.getElementById('footer-resume-btn');
-  const closeBtn = document.getElementById('close-resume-modal');
-  const downloadBtn = document.getElementById('download-cv-btn');
-
-  if (!modal) return;
-
-  function openModal() {
-    modal.classList.remove('hidden');
-    playTone(800, 'sine', 0.06, 0.03);
-    document.body.style.overflow = 'hidden';
   }
 
-  function closeModal() {
-    modal.classList.add('hidden');
-    playTone(500, 'sine', 0.05, 0.03);
-    document.body.style.overflow = '';
-  }
+  setupFilter('[data-project-filter]', '[data-project-cat]', 'data-project-filter', 'data-project-cat');
+  setupFilter('[data-cred-filter]', '[data-cred-cat]', 'data-cred-filter', 'data-cred-cat');
 
-  if (openBtn) openBtn.addEventListener('click', openModal);
-  if (mobileBtn) mobileBtn.addEventListener('click', openModal);
-  if (footerBtn) footerBtn.addEventListener('click', openModal);
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-      closeModal();
+  /* --------------------------------------------------------------------------
+     8. Native Top-Layer Dialog Pop-Ups (Entry/Exit + Fallbacks)
+  -------------------------------------------------------------------------- */
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
     }
-  });
-
-  const downloadPdfBtn = document.getElementById('download-pdf-btn');
-  const downloadDocxBtn = document.getElementById('download-docx-btn');
-
-  if (downloadPdfBtn) {
-    downloadPdfBtn.addEventListener('click', () => {
-      playTone(1200, 'sine', 0.1, 0.05);
-      showToast('Downloading Tirth_Patel_Resume_AIML.pdf...');
-    });
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
   }
 
-  if (downloadDocxBtn) {
-    downloadDocxBtn.addEventListener('click', () => {
-      playTone(1050, 'triangle', 0.1, 0.05);
-      showToast('Downloading Tirth_Patel_Resume_AIML.docx...');
-    });
+  function supportsTopLayerExit() {
+    return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
   }
 
-  if (downloadBtn) {
-    downloadBtn.addEventListener('click', () => {
-      playTone(1100, 'sine', 0.08, 0.04);
-      window.print();
-    });
+  async function closeTopLayer(dialog) {
+    if (!dialog || !dialog.open) return;
+    if (!supportsTopLayerExit() && !prefersReducedMotion) {
+      dialog.setAttribute('data-closing', '');
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 450))
+        ]);
+      }
+      if (!dialog.hasAttribute('data-closing')) return;
+      dialog.removeAttribute('data-closing');
+    }
+    dialog.close();
   }
-}
 
-/* ==========================================================================
-   12. TOAST NOTIFICATIONS
-   ========================================================================== */
-function showToast(message, duration = 3200) {
-  const container = document.getElementById('toast-container');
-  if (!container) return;
+  function wireDialog(dialog) {
+    if (!dialog) return;
 
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `<span>⚡</span> <span>${escapeHtml(message)}</span>`;
-  container.appendChild(toast);
+    dialog.addEventListener('close', () => {
+      dialog.removeAttribute('data-closing');
+      dialog.returnValue = '';
+    });
 
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    toast.style.transition = 'all 0.3s ease';
-    setTimeout(() => toast.remove(), 300);
-  }, duration);
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-/* ==========================================================================
-   13. ADVANCED SCROLL REVEAL SYSTEM
-   ========================================================================== */
-function initScrollReveal() {
-  const revealItems = document.querySelectorAll('.reveal-item');
-  if (revealItems.length === 0) return;
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        obs.unobserve(entry.target);
+    dialog.addEventListener('cancel', (e) => {
+      if (!supportsTopLayerExit() && !prefersReducedMotion) {
+        e.preventDefault();
+        closeTopLayer(dialog);
       }
     });
-  }, {
-    rootMargin: '0px 0px -50px 0px',
-    threshold: 0.08
-  });
 
-  revealItems.forEach((item) => observer.observe(item));
-
-  // Timeline track draw observer
-  const timelineTrack = document.querySelector('.timeline-track-wrap');
-  if (timelineTrack) {
-    const timelineObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          timelineTrack.classList.add('timeline-active');
+    dialog.querySelectorAll('form[method="dialog"]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        if (!supportsTopLayerExit() && !prefersReducedMotion) {
+          e.preventDefault();
+          closeTopLayer(dialog);
         }
       });
-    }, { threshold: 0.15 });
-    timelineObserver.observe(timelineTrack);
-  }
-}
-
-/* ==========================================================================
-   14. 3D TILT & MOUSE SPOTLIGHT ENGINE
-   ========================================================================== */
-function initCardSpotlightAndTilt() {
-  const cards = document.querySelectorAll('.card-spotlight');
-
-  cards.forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      // Update CSS spotlight coordinates
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-
-      // 3D Tilt calculation with smooth dampening
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -6;
-      const rotateY = ((x - centerX) / centerX) * 6;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
     });
 
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.setProperty('--mouse-x', `50%`);
-      card.style.setProperty('--mouse-y', `50%`);
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let downOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { downOutside = outside(e); });
+      dialog.addEventListener('pointerup', (e) => {
+        if (downOutside && outside(e)) closeTopLayer(dialog);
+      });
+    }
+  }
+
+  const projectDialog = document.getElementById('project-dialog');
+  const abilityDialog = document.getElementById('ability-dialog');
+  const conciergeDialog = document.getElementById('concierge-dialog');
+  const contactDialog = document.getElementById('contact-dialog');
+  const resumeDialog = document.getElementById('resume-dialog');
+
+  [projectDialog, abilityDialog, conciergeDialog, contactDialog, resumeDialog].forEach(wireDialog);
+
+  /* Resume triggers */
+  ['nav-resume-btn', 'mobile-resume-btn', 'hero-resume-btn', 'cta-resume-btn', 'footer-resume-btn'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => resumeDialog?.showModal());
+  });
+  document.getElementById('print-resume-btn')?.addEventListener('click', () => window.print());
+
+  /* Ability I-Card triggers, 3D Flip & Holographic Tilt */
+  const icardStage = document.getElementById('icard-stage');
+  const icardCard = document.getElementById('icard-card');
+  const icardFront = document.getElementById('icard-front');
+  const icardBack = document.getElementById('icard-back');
+  const icardFlipBtn = document.getElementById('icard-flip-btn');
+
+  function setIcardFlip(flipped) {
+    if (!icardCard) return;
+    icardCard.classList.toggle('is-flipped', flipped);
+    icardFront?.setAttribute('aria-hidden', String(flipped));
+    icardBack?.setAttribute('aria-hidden', String(!flipped));
+    if (icardFlipBtn) {
+      icardFlipBtn.setAttribute('aria-pressed', String(flipped));
+      icardFlipBtn.textContent = flipped ? 'Flip to Front ↻' : 'Flip to Back ↻';
+    }
+  }
+
+  icardFlipBtn?.addEventListener('click', () => {
+    const isFlipped = icardCard?.classList.contains('is-flipped') ?? false;
+    setIcardFlip(!isFlipped);
+  });
+
+  abilityDialog?.addEventListener('close', () => {
+    setIcardFlip(false);
+    if (icardStage) icardStage.style.transform = '';
+  });
+
+  if (icardStage && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    icardStage.addEventListener('pointermove', (e) => {
+      const rect = icardStage.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      icardStage.style.setProperty('--hx', `${(px * 100).toFixed(1)}%`);
+      icardStage.style.setProperty('--hy', `${(py * 100).toFixed(1)}%`);
+      icardStage.style.transform = `perspective(1200px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 7).toFixed(2)}deg)`;
+    });
+    icardStage.addEventListener('pointerleave', () => {
+      icardStage.style.transform = '';
+    });
+  }
+
+  ['ability-card-btn', 'open-ability-from-stack', 'open-ability-from-bi'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => {
+      setIcardFlip(false);
+      abilityDialog?.showModal();
     });
   });
-}
+  document.getElementById('ability-to-resume-btn')?.addEventListener('click', async () => {
+    await closeTopLayer(abilityDialog);
+    resumeDialog?.showModal();
+  });
 
-/* ==========================================================================
-   15. CYBER TEXT SCRAMBLE / DECRYPT ANIMATION
-   ========================================================================== */
-function initTextDecrypt() {
-  const decryptElements = document.querySelectorAll('.decrypt-text');
-  const glyphs = '01#$%/\\<>_~X*&+-=!@';
+  /* Concierge & Contact triggers */
+  ['concierge-fab', 'cta-ai-btn'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => conciergeDialog?.showModal());
+  });
+  document.getElementById('cta-contact-btn')?.addEventListener('click', () => contactDialog?.showModal());
+  document.getElementById('concierge-contact-btn')?.addEventListener('click', async () => {
+    await closeTopLayer(conciergeDialog);
+    contactDialog?.showModal();
+  });
 
-  function scramble(element) {
-    const targetText = element.getAttribute('data-value') || element.textContent.trim();
-    const length = targetText.length;
-    let iteration = 0;
-    const maxIterations = length;
+  /* --------------------------------------------------------------------------
+     9. Project & Credential Case Study Pop-Up Data
+  -------------------------------------------------------------------------- */
+  const CASES = {
+    'ner-landslide': {
+      eyebrow: '01 / FEATURED DISASTER AI · SIH 2026',
+      title: 'NER AI Landslide Early Warning System',
+      summary:
+        'AI early-warning platform predicting landslide risk across 8 North Eastern Indian states from rainfall, soil moisture, terrain, and land-cover features; served via FastAPI with interactive Leaflet GIS, YOLOv8 hazard detection, Groq LLM multilingual alerts, and Twilio SMS/Email automation.',
+      metrics: [
+        { val: '94.6%', key: 'XGBOOST ACCURACY', accent: true },
+        { val: '8 NER', key: 'STATES COVERED', accent: false },
+        { val: '< 3 sec', key: 'TWILIO DISPATCH', accent: false }
+      ],
+      pipeline: ['Rainfall & Terrain', 'Feature Engineering', 'XGBoost + YOLOv8', 'FastAPI + Leaflet', 'Groq & Twilio'],
+      highlights: [
+        'Predicts landslide risk across 8 North Eastern Indian states.',
+        'Integrates YOLOv8 hazard detection on field images + live weather data.',
+        'Sends multilingual Groq LLM advisories and automated Email/SMS alerts for HIGH/CRITICAL risk.',
+        'Deployed on Vercel with ML models hosted on Hugging Face.'
+      ],
+      tags: ['Python', 'FastAPI', 'XGBoost', 'YOLOv8', 'Groq GenAI', 'Leaflet', 'Twilio'],
+      github: 'https://github.com/Tirthdeveloper/NER-Landslide-Early-Warning-System'
+    },
+    'aqi-analysis': {
+      eyebrow: '02 / ENVIRONMENTAL EDA',
+      title: 'AQI Analysis',
+      summary: 'Analysed 9,000+ air quality records (2004–2005) to uncover seasonal AQI patterns and pollutant correlations.',
+      metrics: [
+        { val: '9,000+', key: 'RECORDS', accent: true },
+        { val: '2004–05', key: 'TIMEFRAME', accent: false },
+        { val: 'Seaborn', key: 'CORRELATIONS', accent: false }
+      ],
+      pipeline: ['Sensor CSV', 'Pandas Cleaning', 'Outlier Check', 'Heatmaps', 'Insights'],
+      highlights: [
+        'Cleaned 9,000+ air quality logs and mapped seasonal pollution shifts.',
+        'Visualized key pollutant correlations with Matplotlib and Seaborn.'
+      ],
+      tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
+      github: 'https://github.com/Tirthdeveloper/AQI_Analysis'
+    },
+    'india-economy': {
+      eyebrow: '03 / MACROECONOMIC EDA',
+      title: 'India Economy Analysis (2011–2023)',
+      summary: 'Statistical analysis on 12 years of Indian economic data covering GDP growth, inflation, and sector-wise trends.',
+      metrics: [
+        { val: '12 Years', key: 'COVERAGE', accent: true },
+        { val: 'GDP & CPI', key: 'METRICS', accent: false },
+        { val: 'KPIs', key: 'POLICY VIEWS', accent: false }
+      ],
+      pipeline: ['Macro Data', 'Statistical EDA', 'Sector Trends', 'KPI Reporting'],
+      highlights: [
+        'Analyzed 12 years (2011–2023) of GDP, inflation, and sector performance.',
+        'Built clear KPI summaries for business and policy decision-making.'
+      ],
+      tags: ['Python', 'EDA', 'Statistical Analysis'],
+      github: 'https://github.com/Tirthdeveloper/India-economy_analysis_project'
+    },
+    'diabetes-trend': {
+      eyebrow: '04 / HEALTHCARE EXCEL BI',
+      title: 'Diabetes Trend Analysis',
+      summary: 'Cleaned and analysed 250,000+ patient records in Excel to identify diabetes risk patterns with Pivot dashboards.',
+      metrics: [
+        { val: '250,000+', key: 'PATIENTS', accent: true },
+        { val: 'Excel', key: 'PIVOT TABLES', accent: false },
+        { val: 'Slicers', key: 'INTERACTIVE', accent: false }
+      ],
+      pipeline: ['250K+ Rows', 'Data Cleaning', 'Pivot Aggregation', 'Charts & Slicers'],
+      highlights: [
+        'Cleaned 250,000+ healthcare records and identified key risk trends.',
+        'Created Pivot Table dashboards and charts for stakeholder health reporting.'
+      ],
+      tags: ['Excel', 'Pivot Tables', 'Dashboards'],
+      github: 'https://github.com/Tirthdeveloper/diabetes_trend_analysis_excel'
+    },
+    'sales-dashboard': {
+      eyebrow: '05 / POWER BI',
+      title: 'Sales Analysis Dashboard',
+      summary: 'End-to-end interactive Power BI dashboard tracking 10+ KPIs across categories, regions, and time periods.',
+      metrics: [
+        { val: '10+ KPIs', key: 'TRACKED', accent: true },
+        { val: 'Power BI', key: 'INTERACTIVE', accent: false },
+        { val: 'Regions', key: 'DRILLDOWNS', accent: false }
+      ],
+      pipeline: ['Raw Sales', 'Data Wrangling', 'Data Model', 'Power BI KPIs'],
+      highlights: [
+        'Applied data cleaning and wrangling before building 10+ executive KPI visuals.',
+        'Enabled category, regional, and time-period filtering for stakeholders.'
+      ],
+      tags: ['Power BI', 'KPI Tracking', 'BI'],
+      github: 'https://github.com/Tirthdeveloper/sales-project'
+    },
+    'crop-recommendation': {
+      eyebrow: '06 / AGRICULTURAL POWER BI',
+      title: 'Crop Recommendation Dashboard',
+      summary: 'Data-driven Power BI dashboard recommending optimal crops based on environmental and soil variables.',
+      metrics: [
+        { val: 'Soil + Rain', key: 'VARIABLES', accent: true },
+        { val: 'Power BI', key: 'DASHBOARD', accent: false },
+        { val: 'Agri BI', key: 'DECISION SUPPORT', accent: false }
+      ],
+      pipeline: ['Soil & Weather', 'Modeling', 'Visual Profiling', 'Crop Advisory'],
+      highlights: [
+        'Visualized key soil nutrients and climate variables to support data-driven farming decisions.'
+      ],
+      tags: ['Power BI', 'Agricultural Data', 'BI'],
+      github: 'https://github.com/Tirthdeveloper/crop_recommendation_powerbi'
+    },
+    'hospital-sql': {
+      eyebrow: '07 / RELATIONAL MYSQL',
+      title: 'Hospital Management System',
+      summary: 'Extracted, aggregated, and analysed relational hospital data across 5+ linked tables using MySQL.',
+      metrics: [
+        { val: '5+ Tables', key: 'LINKED SCHEMA', accent: true },
+        { val: 'MySQL', key: 'JOINS & SUBQUERIES', accent: false },
+        { val: '3NF', key: 'NORMALIZED', accent: false }
+      ],
+      pipeline: ['5+ Tables', '3NF Schema', 'SQL Joins', 'Aggregations'],
+      highlights: [
+        'Connected patients, doctors, appointments, and clinical records across 5+ linked tables.',
+        'Solved operational queries using SQL joins, subqueries, and aggregations.'
+      ],
+      tags: ['SQL', 'MySQL', 'Relational Databases'],
+      github: 'https://github.com/Tirthdeveloper/SQL_FINAL_EXAM'
+    },
+    'world-happiness': {
+      eyebrow: '08 / PYTHON EDA',
+      title: 'World Happiness Analysis',
+      summary: 'Exploratory analysis on how GDP, social support, life expectancy, freedom, and corruption drive happiness.',
+      metrics: [
+        { val: '6 Drivers', key: 'FACTORS ANALYZED', accent: true },
+        { val: 'Jupyter', key: 'EDA NOTEBOOK', accent: false },
+        { val: 'Visuals', key: 'INSIGHTS', accent: false }
+      ],
+      pipeline: ['Report Data', 'EDA Cleaning', 'Factor Analysis', 'Visual Storytelling'],
+      highlights: [
+        'Measured how economic and social indicators correlate with global happiness scores.'
+      ],
+      tags: ['Python', 'Jupyter', 'EDA', 'Visualization'],
+      github: 'https://github.com/Tirthdeveloper/World-Happiness-Analysis'
+    },
+    'rw-training': {
+      eyebrow: 'CREDENTIAL · JUL 2025 – SEP 2026',
+      title: 'Advanced Training in Data Science & AI/ML',
+      summary: 'Comprehensive hands-on program at Red & White Skill Education, Ahmedabad covering 20+ real-world projects.',
+      metrics: [
+        { val: '20+ Builds', key: 'HANDS-ON PROJECTS', accent: true },
+        { val: 'Jul 2025', key: 'START', accent: false },
+        { val: 'Sep 2026', key: 'COMPLETION', accent: false }
+      ],
+      pipeline: ['Python', 'SQL & MySQL', 'EDA & Stats', 'Power BI', 'Supervised ML'],
+      highlights: [
+        'Completed 20+ projects spanning Python, SQL, Exploratory Data Analysis, Statistical Analysis, Power BI, and Supervised ML.'
+      ],
+      tags: ['Python', 'SQL', 'EDA', 'Power BI', 'Scikit-learn'],
+      github: 'https://github.com/Tirthdeveloper'
+    },
+    'iitd-cert': {
+      eyebrow: 'CERTIFICATION · SEP – OCT 2025',
+      title: 'Data Science Training Completion',
+      summary: 'Certificate of Training Completion in Data Science with Acmegrade & IIT Delhi Rendezvous.',
+      metrics: [
+        { val: 'IIT Delhi', key: 'RENDEZVOUS', accent: true },
+        { val: 'Acmegrade', key: 'TRAINING', accent: false },
+        { val: 'Oct 2025', key: 'COMPLETED', accent: false }
+      ],
+      pipeline: ['Data Wrangling', 'EDA', 'Feature Engineering', 'ML Evaluation'],
+      highlights: [
+        'Completed intensive Data Science training program with Acmegrade & IIT Delhi Rendezvous.'
+      ],
+      tags: ['Data Science', 'Python', 'EDA', 'ML'],
+      github: 'https://github.com/Tirthdeveloper'
+    },
+    'btech-edu': {
+      eyebrow: 'EDUCATION · 2024 – 2028',
+      title: 'B.Tech in Computer Science & Engineering',
+      summary: 'Pursuing Bachelor of Technology in CSE at Gandhinagar Institute Of Technology, Gandhinagar, Gujarat.',
+      metrics: [
+        { val: '2024–2028', key: 'EXPECTED', accent: true },
+        { val: 'B.Tech CSE', key: 'DEGREE', accent: false },
+        { val: 'GIT', key: 'GANDHINAGAR', accent: false }
+      ],
+      pipeline: ['CS Core', 'Python & SQL', 'Data Analytics', 'AI & ML Systems'],
+      highlights: [
+        'Specializing in AI/ML, Data Science, Python, Relational Databases, and BI systems.'
+      ],
+      tags: ['B.Tech CSE', 'Gandhinagar', 'AI/ML'],
+      github: 'https://github.com/Tirthdeveloper'
+    },
+    'hsc-edu': {
+      eyebrow: 'EDUCATION · 2024',
+      title: 'Higher Secondary Certificate — Science',
+      summary: 'Completed Higher Secondary Certificate in Science stream at Narayan Vidhyalay in 2024.',
+      metrics: [
+        { val: '2024', key: 'COMPLETED', accent: true },
+        { val: 'Science', key: 'STREAM', accent: false },
+        { val: 'HSC', key: 'BOARD', accent: false }
+      ],
+      pipeline: ['Mathematics', 'Science', 'Analytical Reasoning'],
+      highlights: [
+        'Strong foundational background in Science and Mathematics leading into B.Tech CSE.'
+      ],
+      tags: ['HSC Science', 'Narayan Vidhyalay'],
+      github: 'https://github.com/Tirthdeveloper'
+    }
+  };
 
-    element.classList.add('scrambling');
+  function openProjectModal(key) {
+    const data = CASES[key];
+    if (!data || !projectDialog) return;
 
-    const interval = setInterval(() => {
-      element.textContent = targetText
-        .split('')
-        .map((char, index) => {
-          if (char === ' ') return ' ';
-          if (index < iteration) {
-            return targetText[index];
-          }
-          return glyphs[Math.floor(Math.random() * glyphs.length)];
-        })
-        .join('');
+    document.getElementById('project-dialog-eyebrow').textContent = data.eyebrow;
+    document.getElementById('project-dialog-title').textContent = data.title;
+    document.getElementById('project-dialog-summary').textContent = data.summary;
 
-      iteration += 1 / 2.2;
-
-      if (iteration >= maxIterations) {
-        clearInterval(interval);
-        element.textContent = targetText;
-        element.classList.remove('scrambling');
-      }
-    }, 28);
-  }
-
-  // Scramble Hero Title on load
-  const heroTitle = document.getElementById('hero-title');
-  if (heroTitle) {
-    setTimeout(() => scramble(heroTitle), 320);
-  }
-
-  // Scramble other decrypt elements when scrolled into view
-  const decryptObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        if (el !== heroTitle) {
-          scramble(el);
-          playTone(920, 'sine', 0.03, 0.015);
-        }
-        decryptObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  decryptElements.forEach((el) => {
-    if (el !== heroTitle) {
-      decryptObserver.observe(el);
+    const ghLink = document.getElementById('project-dialog-github');
+    if (ghLink) {
+      ghLink.setAttribute('href', data.github);
     }
 
-    // Scramble on hover
-    el.addEventListener('mouseenter', () => {
-      scramble(el);
-      playTone(1100, 'sine', 0.04, 0.02);
+    const metricsEl = document.getElementById('project-dialog-metrics');
+    metricsEl?.replaceChildren(
+      ...data.metrics.map((m) => {
+        const box = document.createElement('div');
+        box.className = `wb-metric-cell${m.accent ? ' is-accent' : ''}`;
+        const v = document.createElement('span');
+        v.className = 'wb-metric-val';
+        v.textContent = m.val;
+        const k = document.createElement('span');
+        k.className = 'wb-metric-key';
+        k.textContent = m.key;
+        box.append(v, k);
+        return box;
+      })
+    );
+
+    const pipeEl = document.getElementById('project-dialog-pipeline');
+    if (pipeEl) {
+      const nodes = [];
+      data.pipeline.forEach((step, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'pipeline-step';
+        chip.style.animationDelay = `${80 + idx * 45}ms`;
+        chip.textContent = step;
+        nodes.push(chip);
+        if (idx < data.pipeline.length - 1) {
+          const arr = document.createElement('span');
+          arr.className = 'pipeline-arrow';
+          arr.setAttribute('aria-hidden', 'true');
+          arr.textContent = '→';
+          nodes.push(arr);
+        }
+      });
+      pipeEl.replaceChildren(...nodes);
+    }
+
+    const hlEl = document.getElementById('project-dialog-highlights');
+    hlEl?.replaceChildren(
+      ...data.highlights.map((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        return li;
+      })
+    );
+
+    const tagsEl = document.getElementById('project-dialog-tags');
+    tagsEl?.replaceChildren(
+      ...data.tags.map((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        return li;
+      })
+    );
+
+    projectDialog.showModal();
+  }
+
+  document.querySelectorAll('[data-project-open], [data-cred-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-project-open') || btn.getAttribute('data-cred-open');
+      if (key) openProjectModal(key);
     });
   });
-}
 
-/* ==========================================================================
-   16. TECH STACK SUBSYSTEMS SEQUENTIAL BOOT
-   ========================================================================== */
-function initSubsystemsBootSequence() {
-  const techSection = document.getElementById('tech-stack');
-  const rows = document.querySelectorAll('.subsystem-row');
-  if (!techSection || rows.length === 0) return;
+  /* --------------------------------------------------------------------------
+     10. Tirth-AI Concierge Quick Answers
+  -------------------------------------------------------------------------- */
+  const conciergeChat = document.getElementById('concierge-chat');
+  const AI_ANSWERS = {
+    'top-project': {
+      q: 'Tell me about NER Landslide AI.',
+      a: 'Tirth built the NER AI Landslide Early Warning System predicting landslide risk across 8 North Eastern Indian states using rainfall, soil moisture, terrain, and land-cover features. It runs on FastAPI with an interactive Leaflet GIS map, YOLOv8 hazard detection, Groq LLM multilingual alerts, and Twilio Email/SMS dispatch (deployed on Vercel & Hugging Face).'
+    },
+    skills: {
+      q: 'What is Tirth’s full tech stack?',
+      a: 'Python, SQL (MySQL), Pandas, NumPy, Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq LLM APIs, LangChain, Rasterio, Power BI, Matplotlib, Seaborn, Leaflet GIS, FastAPI, Docker, Vercel, Hugging Face, and Git/GitHub.'
+    },
+    'bi-sql': {
+      q: 'Show Power BI, Excel & SQL work.',
+      a: 'He built a 10+ KPI Sales Analysis Power BI dashboard, a Crop Recommendation Power BI dashboard, a 250,000+ record Diabetes Trend Excel Pivot dashboard, and a 5+ table MySQL Hospital Management System using advanced joins and subqueries.'
+    },
+    contact: {
+      q: 'How can I contact Tirth?',
+      a: 'Email: tirthpatel622@gmail.com | Phone: +91 96386 36364 | Location: Ahmedabad / Gandhinagar, Gujarat. Click "Open Contact Modal" below to send a message right away.'
+    }
+  };
 
-  let hasBooted = false;
+  document.querySelectorAll('[data-ask]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-ask');
+      const item = AI_ANSWERS[key];
+      if (!item || !conciergeChat) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !hasBooted) {
-        hasBooted = true;
+      const u = document.createElement('div');
+      u.className = 'chat-msg user';
+      u.textContent = item.q;
+      conciergeChat.append(u);
+      conciergeChat.scrollTop = conciergeChat.scrollHeight;
 
-        rows.forEach((row, idx) => {
-          setTimeout(() => {
-            row.classList.add('booted');
-            playTone(550 + idx * 100, 'sine', 0.05, 0.03);
-          }, idx * 220);
-        });
+      window.setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = 'chat-msg bot';
+        b.textContent = item.a;
+        conciergeChat.append(b);
+        conciergeChat.scrollTop = conciergeChat.scrollHeight;
+      }, prefersReducedMotion ? 0 : 180);
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     11. Copy Buttons & Accessible Contact Form
+  -------------------------------------------------------------------------- */
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy');
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        showToast(`Copied ${val}`);
+      } catch {
+        showToast(`Copy manually: ${val}`);
       }
     });
-  }, { threshold: 0.15 });
+  });
 
-  observer.observe(techSection);
-}
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const errMap = new Map([
+    ['contact-name', 'name-error'],
+    ['contact-email', 'email-error'],
+    ['contact-subject', 'subject-error'],
+    ['contact-message', 'message-error']
+  ]);
 
-/* ==========================================================================
-   17. SVG GIT COMMIT GRAPH DRAWING & TRAVELING PACKET ANIMATION
-   ========================================================================== */
-function initGitSvgAnimation() {
-  const svg = document.getElementById('git-dag-svg');
-  const branchPath = document.getElementById('git-feature-path');
-  const packet = document.getElementById('git-live-packet');
-  if (!svg) return;
+  function validateField(input) {
+    const errEl = document.getElementById(errMap.get(input.id) || '');
+    const ok = input.checkValidity();
+    if (ok) {
+      input.removeAttribute('aria-invalid');
+      if (errEl) errEl.textContent = '';
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+      if (errEl) {
+        if (input.validity.valueMissing) errEl.textContent = 'This field is required.';
+        else if (input.validity.typeMismatch) errEl.textContent = 'Enter a valid email address.';
+        else if (input.validity.tooShort) errEl.textContent = `Enter at least ${input.minLength} characters.`;
+        else errEl.textContent = input.validationMessage;
+      }
+    }
+    return ok;
+  }
 
-  let hasDrawn = false;
+  if (contactForm) {
+    const inputs = Array.from(contactForm.querySelectorAll('input, textarea'));
+    const touched = new WeakSet();
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !hasDrawn) {
-        hasDrawn = true;
-        svg.classList.add('drawn');
-        playTone(950, 'sine', 0.06, 0.03);
-
-        // Continuous traveling commit packet along feature branch
-        if (branchPath && packet) {
-          try {
-            const pathLen = branchPath.getTotalLength();
-            let progress = 0;
-
-            function animatePacket() {
-              progress = (progress + 0.0035) % 1;
-              const pt = branchPath.getPointAtLength(progress * pathLen);
-              packet.setAttribute('cx', pt.x.toFixed(2));
-              packet.setAttribute('cy', pt.y.toFixed(2));
-              requestAnimationFrame(animatePacket);
-            }
-
-            setTimeout(() => {
-              packet.style.opacity = '1';
-              animatePacket();
-            }, 800);
-          } catch (e) {
-            // SVG path fallback
-          }
+    inputs.forEach((input) => {
+      input.addEventListener('blur', () => {
+        if (input.value.trim() || touched.has(input)) {
+          touched.add(input);
+          validateField(input);
         }
-      }
-    });
-  }, { threshold: 0.25 });
-
-  observer.observe(svg);
-}
-
-/* ==========================================================================
-   18. NUMERICAL ODOMETER METRIC COUNTERS
-   ========================================================================== */
-function initMetricCounters() {
-  const counters = document.querySelectorAll('.counter-value');
-  if (counters.length === 0) return;
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        obs.unobserve(el);
-
-        const rawTarget = el.getAttribute('data-target') || '0';
-        const targetVal = parseFloat(rawTarget);
-        const prefix = el.getAttribute('data-prefix') || '';
-        const suffix = el.getAttribute('data-suffix') || '';
-        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-        const duration = 1400; // ms
-        const startTime = performance.now();
-        const isNegative = targetVal < 0;
-        const absTarget = Math.abs(targetVal);
-
-        el.classList.add('counting');
-
-        function updateCounter(now) {
-          const progress = Math.min((now - startTime) / duration, 1);
-          // Ease out exponential curve
-          const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-          const current = (absTarget * ease).toFixed(decimals);
-          el.textContent = `${prefix}${isNegative ? '-' : ''}${current}${suffix}`;
-
-          if (progress < 1) {
-            requestAnimationFrame(updateCounter);
-          } else {
-            el.textContent = `${prefix}${isNegative ? '-' : ''}${absTarget.toFixed(decimals)}${suffix}`;
-            el.classList.remove('counting');
-          }
+      });
+      input.addEventListener('input', () => {
+        touched.add(input);
+        if (input.getAttribute('aria-invalid') === 'true' && input.checkValidity()) {
+          validateField(input);
         }
-
-        requestAnimationFrame(updateCounter);
-      }
+      });
     });
-  }, { threshold: 0.25 });
 
-  counters.forEach((c) => observer.observe(c));
-}
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstBad = null;
+      for (const input of inputs) {
+        touched.add(input);
+        if (!validateField(input) && !firstBad) firstBad = input;
+      }
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const body = `Hi Tirth,\n\n${message}\n\n—\n${name} (${email})`;
+      const href = `mailto:tirthpatel622@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (formStatus) formStatus.textContent = 'Opening your email client...';
+      showToast('Opening pre-filled email draft.');
+      window.location.href = href;
+    });
+  }
+})();

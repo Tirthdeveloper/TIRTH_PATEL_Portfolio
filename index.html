@@ -1,1411 +1,987 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07080a" />
-  <meta name="color-scheme" content="dark" />
-  <title>Tirth Patel — Data Analyst & Machine Learning Engineer</title>
-  <meta name="description" content="Tirth Patel is a Data Analyst & Machine Learning Engineer specializing in Python, SQL, Exploratory Data Analysis, Supervised Machine Learning, Power BI, and Disaster Monitoring AI Systems." />
-  <meta name="keywords" content="Tirth Patel, Data Analyst, Machine Learning Engineer, Python, SQL, MySQL, Pandas, NumPy, Scikit-learn, XGBoost, Power BI, FastAPI, Landslide Monitoring, Computer Vision, EDA" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#111110" />
+  <title>Tirth Patel — AI/ML &amp; Data Science Portfolio</title>
+  <meta name="description" content="Tirth Patel is an AI/ML &amp; Data Science engineer specializing in Python, SQL, Exploratory Data Analysis, Supervised Machine Learning, YOLOv8, FastAPI, and Power BI." />
+  <meta name="keywords" content="Tirth Patel, AI/ML, Data Science, Data Analyst, Python, SQL, MySQL, Pandas, Scikit-learn, XGBoost, YOLOv8, FastAPI, Power BI" />
   <meta name="author" content="Tirth Patel" />
 
-  <!-- Open Graph / Meta -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tirth Patel — Data Analyst & Machine Learning Engineer" />
-  <meta property="og:description" content="Predictive machine learning pipelines, spatial disaster monitoring AI, SQL database architecture, and interactive Power BI dashboards." />
-  <meta property="og:url" content="https://tirthdeveloper.github.io/TIRTH_PATEL_Portfolio/" />
-
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Custom Cursor Glow -->
-  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="custom-cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Background Ambience & Grid -->
-  <div class="bg-fx-layer pointer-events-none" aria-hidden="true">
-    <div class="bg-fx-blob bg-fx-blob-a"></div>
-    <div class="bg-fx-blob bg-fx-blob-b"></div>
-    <div class="bg-fx-blob bg-fx-blob-c"></div>
-    <div class="bg-grid-mesh"></div>
-    <!-- SVG Grain / Film Turbulence Overlay -->
-    <div class="grain-overlay">
-      <svg class="w-full h-full">
-        <filter id="grain-filter">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#grain-filter)" />
-      </svg>
-    </div>
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress"></div>
   </div>
 
-  <!-- Global HUD: Top Scroll Progress Bar -->
-  <div class="scroll-progress-container" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scroll-progress"></div>
-  </div>
+  <!-- Minimal Matte Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#workbench" class="nav-link">Workbench</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#story" class="nav-link">My story</a></li>
+          <li><a href="#certifications" class="nav-link">Credentials</a></li>
+          <li><button type="button" id="nav-resume-btn" class="nav-link nav-btn">Resume</button></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
 
-  <!-- HUD: Fixed Top Bar -->
-  <header class="hud-top-bar">
-    <div class="hud-brand">
-      <span class="hud-indicator-dot"></span>
-      <span class="hud-brand-text">TP — SYSTEMS</span>
-    </div>
-    <div class="hud-location">
-      <span class="hud-location-text">GANDHINAGAR, GUJARAT, INDIA</span>
-    </div>
-    <div class="hud-audio-toggle">
-      <button id="audio-toggle-btn" class="hud-btn-ghost" title="Toggle audio feedback" aria-label="Toggle SFX">
-        <svg id="audio-icon-muted" class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-          <line x1="23" y1="9" x2="17" y2="15"/>
-          <line x1="17" y1="9" x2="23" y2="15"/>
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg id="audio-icon-unmuted" class="hud-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <span class="hud-sfx-label">SFX</span>
       </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+          <li><a href="#workbench" class="mobile-nav-link">Workbench</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
+          <li><a href="#story" class="mobile-nav-link">My story</a></li>
+          <li><a href="#certifications" class="mobile-nav-link">Credentials</a></li>
+          <li><button type="button" id="mobile-resume-btn" class="mobile-nav-link mobile-nav-btn">Resume</button></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <!-- HUD: Fixed Bottom Coordinate & Status Dock -->
-  <aside class="hud-bottom-bar" aria-label="System HUD">
-    <div class="hud-coords">
-      <span id="hud-section-number" class="hud-coords-num">01</span>
-      <span class="hud-coords-divider">/</span>
-      <span class="hud-coords-total">08</span>
-      <span id="hud-section-label" class="hud-coords-label">HERO</span>
-    </div>
-
-    <div class="hud-status-group">
-      <div class="hud-status-pill">
-        <span class="pulse-beacon">
-          <span class="pulse-ring"></span>
-          <span class="pulse-core"></span>
-        </span>
-        <span class="status-label">OPEN TO OPPORTUNITIES</span>
-      </div>
-
-      <button id="open-resume-btn" class="hud-btn-pill" aria-label="Open Resume Summary">
-        <span>RESUME</span>
-        <svg class="btn-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M7 17L17 7M17 7H7M17 7V17"/>
+  <!-- Hanging Lightbulb & Pull-Cord Theme Toggle -->
+  <div id="hanging-lamp" class="hanging-lamp" aria-label="Theme switch">
+    <div id="lamp-wire-bulb" class="lamp-wire lamp-wire-bulb" aria-hidden="true">
+      <span class="lamp-cord"></span>
+      <span class="lamp-bulb" id="lamp-bulb">
+        <svg viewBox="0 0 32 48" fill="none" aria-hidden="true">
+          <rect x="11" y="0" width="10" height="8" rx="2" fill="#4a4742"/>
+          <path d="M8 14C8 9.5 11.5 7 16 7C20.5 7 24 9.5 24 14C24 18.2 21 21 20 24H12C11 21 8 18.2 8 14Z" class="bulb-glass" stroke="rgba(255,255,255,0.35)" stroke-width="1.4"/>
+          <path d="M13 15C13 13 14.5 12 16 14C17.5 12 19 13 19 15" class="bulb-filament" stroke-width="1.3" stroke-linecap="round"/>
         </svg>
-      </button>
+      </span>
     </div>
-  </aside>
-
-  <!-- Mobile Floating Action Bar -->
-  <nav class="mobile-action-bar" aria-label="Quick Actions">
-    <a href="#contact" class="mobile-btn-primary">ESTABLISH CONNECTION</a>
-    <button id="mobile-resume-btn" class="mobile-btn-secondary">RESUME</button>
-  </nav>
-
-  <!-- Main Content Structure -->
-  <main class="page-content" id="main-content">
-
-    <!-- 01 // HERO SECTION -->
-    <section id="hero" class="section-container hero-section" data-section-index="01" data-section-name="HERO">
-      <!-- Interactive Constellation Canvas -->
-      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="hero-content">
-        <div class="system-badge-tag animate-fade-in">
-          <span class="terminal-blink-dot"></span>
-          <span>DATA ANALYST — MACHINE LEARNING — PYTHON & SQL</span>
-        </div>
-
-        <h1 class="hero-name-heading animate-fade-in delay-1 decrypt-text" id="hero-title" data-value="Tirth Patel">
-          Tirth Patel
-        </h1>
-
-        <p class="hero-subtitle animate-fade-in delay-2">
-          Data Analyst & Machine Learning Engineer specializing in predictive AI risk systems, exploratory data analysis, interactive Power BI dashboards, and complex SQL database architectures.
-        </p>
-
-        <div class="hero-cta-cluster animate-fade-in delay-3">
-          <a href="#contact" class="btn-primary-glow" id="hero-cta-contact">
-            <span>GET IN TOUCH</span>
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="#projects" class="btn-outline-cyber" id="hero-cta-projects">
-            <span>EXPLORE PROJECTS</span>
-          </a>
-          <a href="#terminal" class="btn-ghost-cyber" id="hero-cta-terminal">
-            <span>LAUNCH CLI (~$)</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Scroll Down Cue -->
-      <div class="hero-scroll-cue" aria-hidden="true">
-        <span class="scroll-cue-text">SCROLL</span>
-        <div class="scroll-cue-track">
-          <div class="scroll-cue-runner"></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 02 // WHO I AM (KINETIC TEXT CYCLER) -->
-    <section id="who-i-am" class="section-container kinetic-section" data-section-index="02" data-section-name="WHO I AM">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">02</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="WHO I AM">WHO I AM</span>
-      </div>
-
-      <div class="kinetic-wrapper reveal-item">
-        <div class="kinetic-cycler" id="kinetic-cycler">
-          <p class="kinetic-item active" data-index="0">I ANALYZE RAW DATA.</p>
-          <p class="kinetic-item" data-index="1">I TRAIN PREDICTIVE ML MODELS.</p>
-          <p class="kinetic-item" data-index="2">I ARCHITECT SQL DATABASES.</p>
-          <p class="kinetic-item" data-index="3">I DESIGN POWER BI DASHBOARDS.</p>
-          <p class="kinetic-item" data-index="4">I BUILD AI EARLY WARNING SYSTEMS.</p>
-        </div>
-
-        <div class="kinetic-nav">
-          <button class="kinetic-nav-prev" id="kinetic-prev" aria-label="Previous statement">←</button>
-          <div class="kinetic-progress-indicators" id="kinetic-dots">
-            <span class="kinetic-dot active" data-target="0"></span>
-            <span class="kinetic-dot" data-target="1"></span>
-            <span class="kinetic-dot" data-target="2"></span>
-            <span class="kinetic-dot" data-target="3"></span>
-            <span class="kinetic-dot" data-target="4"></span>
-          </div>
-          <button class="kinetic-nav-next" id="kinetic-next" aria-label="Next statement">→</button>
-        </div>
-
-        <p class="kinetic-caption">
-          Specializing in exploratory data analysis (EDA), statistical modeling, Scikit-learn & XGBoost pipelines, and interactive BI dashboards.
-        </p>
-      </div>
-    </section>
-
-
-    <!-- 03 // CAREER TIMELINE -->
-    <section id="timeline" class="section-container timeline-section" data-section-index="03" data-section-name="TIMELINE">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">03</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="CAREER TIMELINE">CAREER TIMELINE</span>
-      </div>
-
-      <div class="timeline-container">
-        <!-- Interactive Horizontal / Responsive Timeline -->
-        <div class="timeline-track-wrap">
-          <div class="timeline-axis-line">
-            <div class="timeline-axis-progress" id="timeline-progress"></div>
-          </div>
-
-          <div class="timeline-cards-row" id="timeline-cards">
-            <!-- 1. Narayan Vidhyalay -->
-            <div class="timeline-milestone top-branch card-spotlight reveal-item stagger-1" data-year="2024">
-              <div class="milestone-content">
-                <span class="milestone-year">2024</span>
-                <h3 class="milestone-title">Higher Secondary — Science</h3>
-                <p class="milestone-org">Narayan Vidhyalay</p>
-                <p class="milestone-desc">Higher Secondary Certificate in Science Stream with strong mathematical & scientific foundation.</p>
-              </div>
-              <div class="milestone-node"></div>
-            </div>
-
-            <!-- 2. Gandhinagar Institute of Technology -->
-            <div class="timeline-milestone bottom-branch card-spotlight reveal-item stagger-2" data-year="2024">
-              <div class="milestone-node"></div>
-              <div class="milestone-content">
-                <span class="milestone-year">2024 — 2028</span>
-                <h3 class="milestone-title">B.Tech Computer Science</h3>
-                <p class="milestone-org">Gandhinagar Institute Of Technology</p>
-                <p class="milestone-desc">Focusing on Data Structures, Python, SQL Databases, Machine Learning, and Analytical Systems.</p>
-              </div>
-            </div>
-
-            <!-- 3. IIT Delhi Rendezvous & Acmegrade -->
-            <div class="timeline-milestone top-branch card-spotlight reveal-item stagger-3" data-year="2025">
-              <div class="milestone-content">
-                <span class="milestone-year">2025</span>
-                <h3 class="milestone-title">Data Science Certification</h3>
-                <p class="milestone-org">Acmegrade & IIT Delhi Rendezvous</p>
-                <p class="milestone-desc">Completed intensive training in Data Science methodologies, exploratory analysis, and data modeling.</p>
-              </div>
-              <div class="milestone-node"></div>
-            </div>
-
-            <!-- 4. Red & White Skill Education -->
-            <div class="timeline-milestone bottom-branch card-spotlight reveal-item stagger-4" data-year="2025">
-              <div class="milestone-node"></div>
-              <div class="milestone-content">
-                <span class="milestone-year">2025 — 2026</span>
-                <h3 class="milestone-title">Data Science & AI/ML Training</h3>
-                <p class="milestone-org">Red & White Skill Education</p>
-                <p class="milestone-desc">Engineered 20+ hands-on projects in Python, SQL, statistical modeling, Scikit-learn, and Power BI dashboards.</p>
-              </div>
-            </div>
-
-            <!-- 5. Open Source Projects -->
-            <div class="timeline-milestone top-branch card-spotlight reveal-item stagger-5" data-year="2026">
-              <div class="milestone-content">
-                <span class="milestone-year">2026</span>
-                <h3 class="milestone-title">Analytical Systems & Dashboards</h3>
-                <p class="milestone-org">Public Repositories</p>
-                <p class="milestone-desc">Authored AQI trend analyzers, Indian macroeconomic pipelines, and multi-relational SQL hospital schemas.</p>
-              </div>
-              <div class="milestone-node"></div>
-            </div>
-
-            <!-- 6. Now -->
-            <div class="timeline-milestone bottom-branch active-milestone card-spotlight reveal-item stagger-6" data-year="NOW">
-              <div class="milestone-node current-node"></div>
-              <div class="milestone-content">
-                <span class="milestone-year current-pill">CURRENT</span>
-                <h3 class="milestone-title">Open to Opportunities</h3>
-                <p class="milestone-org">Ahmedabad / Remote / Hybrid</p>
-                <p class="milestone-desc">Available for Data Analyst, Python/SQL Backend, and Machine Learning engineering roles.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 04 // TECH STACK (SUBSYSTEMS BOOT) -->
-    <section id="tech-stack" class="section-container tech-section" data-section-index="04" data-section-name="TECH STACK">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">04</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="TECH STACK">TECH STACK</span>
-      </div>
-
-      <div class="tech-stack-wrap">
-        <p class="section-intro-text reveal-item stagger-1">
-          The verified engineering & analytical stack applied across hands-on data science, machine learning models, and production projects.
-        </p>
-
-        <div class="subsystems-tree">
-          <div class="subsystems-vertical-spine"></div>
-
-          <!-- Subsystem 1: Programming & Backend -->
-          <div class="subsystem-row card-spotlight reveal-item stagger-1" data-subsystem="languages">
-            <div class="subsystem-led">
-              <span class="led-dot online"></span>
-            </div>
-            <div class="subsystem-info">
-              <div class="subsystem-header">
-                <span class="subsystem-category">PROGRAMMING & BACKEND</span>
-                <span class="subsystem-state">ONLINE</span>
-              </div>
-              <div class="badges-flex">
-                <span class="tech-badge" data-tech="python">Python</span>
-                <span class="tech-badge" data-tech="sql">SQL</span>
-                <span class="tech-badge" data-tech="fastapi">FastAPI</span>
-                <span class="tech-badge" data-tech="javascript">JavaScript</span>
-                <span class="tech-badge" data-tech="html">HTML5</span>
-                <span class="tech-badge" data-tech="css">CSS3</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subsystem 2: Data Science & Analytics -->
-          <div class="subsystem-row card-spotlight reveal-item stagger-2" data-subsystem="datascience">
-            <div class="subsystem-led">
-              <span class="led-dot online"></span>
-            </div>
-            <div class="subsystem-info">
-              <div class="subsystem-header">
-                <span class="subsystem-category">DATA SCIENCE & ANALYTICS</span>
-                <span class="subsystem-state">ONLINE</span>
-              </div>
-              <div class="badges-flex">
-                <span class="tech-badge" data-tech="pandas">Pandas</span>
-                <span class="tech-badge" data-tech="numpy">NumPy</span>
-                <span class="tech-badge" data-tech="eda">Exploratory Data Analysis (EDA)</span>
-                <span class="tech-badge" data-tech="stats">Statistical Analysis</span>
-                <span class="tech-badge" data-tech="features">Feature Engineering</span>
-                <span class="tech-badge" data-tech="cleaning">Data Cleaning & Wrangling</span>
-                <span class="tech-badge" data-tech="excel">Advanced Excel (Pivot / VLOOKUP)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subsystem 3: Machine Learning & AI -->
-          <div class="subsystem-row card-spotlight reveal-item stagger-3" data-subsystem="ml">
-            <div class="subsystem-led">
-              <span class="led-dot online"></span>
-            </div>
-            <div class="subsystem-info">
-              <div class="subsystem-header">
-                <span class="subsystem-category">MACHINE LEARNING & AI</span>
-                <span class="subsystem-state">ONLINE</span>
-              </div>
-              <div class="badges-flex">
-                <span class="tech-badge" data-tech="scikit">Scikit-learn</span>
-                <span class="tech-badge" data-tech="xgboost">XGBoost</span>
-                <span class="tech-badge" data-tech="supervised">Supervised Learning</span>
-                <span class="tech-badge" data-tech="regression">Regression & Classification</span>
-                <span class="tech-badge" data-tech="yolo">Computer Vision (YOLO)</span>
-                <span class="tech-badge" data-tech="eval">Model Evaluation & Metrics</span>
-                <span class="tech-badge" data-tech="groq">Groq GenAI API</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subsystem 4: Visualization, BI & GIS -->
-          <div class="subsystem-row card-spotlight reveal-item stagger-4" data-subsystem="bi">
-            <div class="subsystem-led">
-              <span class="led-dot online"></span>
-            </div>
-            <div class="subsystem-info">
-              <div class="subsystem-header">
-                <span class="subsystem-category">VISUALIZATION, BI & TOOLS</span>
-                <span class="subsystem-state">ONLINE</span>
-              </div>
-              <div class="badges-flex">
-                <span class="tech-badge" data-tech="powerbi">Power BI</span>
-                <span class="tech-badge" data-tech="matplotlib">Matplotlib</span>
-                <span class="tech-badge" data-tech="seaborn">Seaborn</span>
-                <span class="tech-badge" data-tech="folium">Folium & Leaflet.js</span>
-                <span class="tech-badge" data-tech="mysql">MySQL</span>
-                <span class="tech-badge" data-tech="jupyter">Jupyter Notebook</span>
-                <span class="tech-badge" data-tech="colab">Google Colab</span>
-                <span class="tech-badge" data-tech="git">Git & GitHub</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Terminal Status Output Bar -->
-        <div class="subsystem-terminal-status reveal-item stagger-5">
-          <div class="terminal-prompt-line">
-            <span class="term-user">tirth@tp-analytics</span><span class="term-sep">:~$ </span>
-            <span class="term-cmd">stack --verified</span>
-          </div>
-          <div class="terminal-status-result">
-            <span class="check-icon">✓</span>
-            <span class="status-count">4 / 4 Subsystems Operational [Python · ML/AI · SQL · Power BI]</span>
-            <span class="status-pulse-block"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 05 // PROJECTS & CASE STUDIES -->
-    <section id="projects" class="section-container projects-section" data-section-index="05" data-section-name="PROJECTS">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">05</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="PROJECT CASE STUDIES">PROJECT CASE STUDIES</span>
-      </div>
-
-      <div class="projects-list">
-
-        <!-- Project 1: NER Landslide Early Warning System (SIH 2026) -->
-        <article class="project-case-card card-spotlight reveal-item" data-accent="blue">
-          <div class="project-glow-layer"></div>
-          <div class="project-grid-inner">
-            <!-- Left Column: Specs -->
-            <div class="project-spec-col">
-              <div class="case-meta">
-                <span class="case-num">01 — FEATURED DISASTER AI ARCHITECTURE</span>
-                <span class="case-badge">SIH 2026 [PS 26001]</span>
-              </div>
-
-              <h3 class="project-title">NER Landslide Early Warning System</h3>
-              <p class="project-tagline">
-                AI-based early warning & landslide risk monitoring system across the North Eastern Region of India (Smart India Hackathon 2026)
-              </p>
-
-              <div class="project-block">
-                <h4 class="block-label">PROBLEM STATEMENT</h4>
-                <p class="block-text">
-                  The North Eastern Region (NER) of India is critically vulnerable to rainfall-triggered landslides and slope instability due to fragile terrain and intense monsoons. Existing disaster monitoring was reactive, fragmented, and heavily reliant on slow manual reporting, causing transit blockages, isolated communities, and delayed emergency response.
-                </p>
-              </div>
-
-              <div class="project-block">
-                <h4 class="block-label">ARCHITECTURAL SOLUTION</h4>
-                <p class="block-text">
-                  Engineered an AI-driven early-warning pipeline integrating NASA Global Landslide Catalogs, Geological Survey of India (GSI) geospatial inventories, and live OpenWeather precipitation forecasts. Powered by XGBoost and Scikit-learn for slope risk classification and YOLO computer vision for debris/crack detection. Features interactive Leaflet/Folium GIS risk heatmaps, Groq GenAI risk explanations, and automated Twilio SMS &amp; SMTP emergency dispatch.
-                </p>
-              </div>
-
-              <div class="project-links-row">
-                <a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                  <svg class="link-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GITHUB REPO</span>
-                </a>
-                <a href="#contact" class="btn-project-link secondary">
-                  <span>DISCUSS ARCHITECTURE</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Column: Pipeline, Challenges & Metrics -->
-            <div class="project-telemetry-col">
-              <div class="challenge-group">
-                <h4 class="block-label">ENGINEERING CHALLENGES</h4>
-                <ul class="challenge-list">
-                  <li>
-                    <span class="bullet-accent"></span>
-                    <span>Integrating disparate multi-source data streams (satellite, GSI catalogs, rainfall forecasts) into normalized risk feature vectors.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent"></span>
-                    <span>Developing low-latency edge inference for computer vision (YOLO) detecting visual indicators such as road blockages and surface fissures.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent"></span>
-                    <span>Implementing a resilient alert queue to ensure automated Twilio SMS notifications dispatch during regional network cut-offs.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pipeline-block">
-                <h4 class="block-label">DATA PIPELINE FLOW</h4>
-                <div class="pipeline-flow-diagram">
-                  <span class="pipe-node">NASA &amp; GSI Data</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">OpenWeather API</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Feature Engineering</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">XGBoost &amp; YOLO</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Leaflet GIS Map</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Twilio Alert</span>
-                </div>
-              </div>
-
-              <div class="stack-tags-wrap">
-                <h4 class="block-label">CORE STACK</h4>
-                <div class="badges-flex">
-                  <span class="tech-badge" data-tech="python">Python</span>
-                  <span class="tech-badge" data-tech="fastapi">FastAPI</span>
-                  <span class="tech-badge" data-tech="xgboost">XGBoost</span>
-                  <span class="tech-badge" data-tech="scikit">Scikit-learn</span>
-                  <span class="tech-badge" data-tech="yolo">YOLO Vision</span>
-                  <span class="tech-badge" data-tech="folium">Folium / Leaflet</span>
-                  <span class="tech-badge">Twilio API</span>
-                </div>
-              </div>
-
-              <!-- Metrics Telemetry Grid -->
-              <div class="metrics-grid">
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="8" data-suffix=" NER">0</span>
-                  <span class="metric-key">STATES MONITORED</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="94.6" data-decimals="1" data-suffix="%">0</span>
-                  <span class="metric-key">MODEL ACCURACY</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="3" data-prefix="&lt;" data-suffix="s">0</span>
-                  <span class="metric-key">ALERT DISPATCH</span>
-                </div>
-              </div>
-
-              <div class="project-links-row" style="margin-top: 1.5rem;">
-                <a href="https://github.com/Tirthdeveloper/NER-Landslide-Early-Warning-System" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                  <svg class="link-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GITHUB REPO (SIH 2026)</span>
-                </a>
-                <a href="#contact" class="btn-project-link secondary">
-                  <span>DISCUSS ARCHITECTURE</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2: AQI Trend Analysis -->
-        <article class="project-case-card card-spotlight reveal-item" data-accent="amber">
-          <div class="project-glow-layer"></div>
-          <div class="project-grid-inner">
-            <div class="project-spec-col">
-              <div class="case-meta">
-                <span class="case-num warn">02 — ENVIRONMENTAL DATA SCIENCE</span>
-                <span class="case-badge warn">EXPLORATORY DATA ANALYSIS</span>
-              </div>
-
-              <h3 class="project-title">AQI Analysis &amp; Pollutant Correlation</h3>
-              <p class="project-tagline">
-                Statistical analysis and pollution trend identification across 9,000+ air quality records
-              </p>
-
-              <div class="project-block">
-                <h4 class="block-label">PROBLEM STATEMENT</h4>
-                <p class="block-text">
-                  Urban environmental monitoring agencies faced challenges isolating underlying causes of critical air quality degradation across seasonal weather shifts. Raw dataset records contained uncalibrated sensor drift, missing values, and high-variance pollutant spikes.
-                </p>
-              </div>
-
-              <div class="project-block">
-                <h4 class="block-label">ARCHITECTURAL SOLUTION</h4>
-                <p class="block-text">
-                  Engineered a Python and Pandas analytical pipeline processing 9,000+ air quality records. Conducted comprehensive data cleaning, outlier treatment, and statistical correlation analysis across key pollutants (PM2.5, PM10, NO2, CO). Built interactive Matplotlib and Seaborn visualization suites to surface actionable environmental trends and support policy decision-making.
-                </p>
-              </div>
-
-              <div class="project-links-row">
-                <a href="https://github.com/Tirthdeveloper/AQI_Analysis" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                  <svg class="link-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GITHUB REPO</span>
-                </a>
-                <a href="#contact" class="btn-project-link secondary">
-                  <span>DISCUSS ANALYSIS</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-telemetry-col">
-              <div class="challenge-group">
-                <h4 class="block-label">ENGINEERING CHALLENGES</h4>
-                <ul class="challenge-list">
-                  <li>
-                    <span class="bullet-accent warn"></span>
-                    <span>Handling multivariate missing values and sensor noise across 9,000+ environmental time-series records without statistical distortion.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent warn"></span>
-                    <span>Constructing Pearson and Spearman correlation matrices to decouple seasonal weather factors from vehicular and industrial emissions.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent warn"></span>
-                    <span>Developing high-contrast multi-panel visualizations communicating complex meteorological hazard patterns for non-technical stakeholders.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pipeline-block">
-                <h4 class="block-label">ANALYTICS PIPELINE</h4>
-                <div class="pipeline-flow-diagram">
-                  <span class="pipe-node">9,000+ Raw Records</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Pandas Cleaning</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Outlier Removal</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Correlation Matrices</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Seaborn Visuals</span>
-                </div>
-              </div>
-
-              <div class="stack-tags-wrap">
-                <h4 class="block-label">CORE STACK</h4>
-                <div class="badges-flex">
-                  <span class="tech-badge" data-tech="python">Python</span>
-                  <span class="tech-badge" data-tech="pandas">Pandas</span>
-                  <span class="tech-badge" data-tech="numpy">NumPy</span>
-                  <span class="tech-badge" data-tech="eda">EDA</span>
-                  <span class="tech-badge" data-tech="matplotlib">Matplotlib</span>
-                  <span class="tech-badge" data-tech="seaborn">Seaborn</span>
-                </div>
-              </div>
-
-              <div class="metrics-grid">
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="9000" data-suffix="+">0</span>
-                  <span class="metric-key">RECORDS ANALYZED</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="12" data-suffix=" Metrics">0</span>
-                  <span class="metric-key">POLLUTANTS TRACKED</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="100" data-suffix="%">0</span>
-                  <span class="metric-key">DATA INTEGRITY</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: Hospital Clinical & Operational SQL Management -->
-        <article class="project-case-card card-spotlight reveal-item" data-accent="green">
-          <div class="project-glow-layer"></div>
-          <div class="project-grid-inner">
-            <div class="project-spec-col">
-              <div class="case-meta">
-                <span class="case-num good">03 — RELATIONAL DATABASE ARCHITECTURE</span>
-                <span class="case-badge good">SQL / MYSQL</span>
-              </div>
-
-              <h3 class="project-title">Hospital Management SQL Architecture</h3>
-              <p class="project-tagline">
-                Relational database schema, multi-table joins, subqueries, and operational healthcare telemetry in MySQL
-              </p>
-
-              <div class="project-block">
-                <h4 class="block-label">PROBLEM STATEMENT</h4>
-                <p class="block-text">
-                  Healthcare facilities struggled with disconnected records between patient admissions, doctor allocations, diagnosis histories, and billing telemetry, resulting in data redundancy, slow query latency, and appointment scheduling friction.
-                </p>
-              </div>
-
-              <div class="project-block">
-                <h4 class="block-label">ARCHITECTURAL SOLUTION</h4>
-                <p class="block-text">
-                  Engineered a normalized 3NF relational database schema in MySQL linking 5+ transactional clinical tables. Formulated advanced multi-table INNER/LEFT joins, correlated subqueries, window functions, and indexing strategies to deliver instantaneous administrative reporting and patient lifecycle tracking.
-                </p>
-              </div>
-
-              <div class="project-links-row">
-                <a href="https://github.com/Tirthdeveloper/SQL_FINAL_EXAM" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                  <svg class="link-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GITHUB REPO</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="project-telemetry-col">
-              <div class="challenge-group">
-                <h4 class="block-label">ENGINEERING CHALLENGES</h4>
-                <ul class="challenge-list">
-                  <li>
-                    <span class="bullet-accent good"></span>
-                    <span>Designing third-normal-form (3NF) relational integrity across patients, appointments, doctors, prescriptions, and billing tables.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent good"></span>
-                    <span>Optimizing multi-table join execution paths with strategic indexing for sub-40ms operational query latency.</span>
-                  </li>
-                  <li>
-                    <span class="bullet-accent good"></span>
-                    <span>Formulating aggregate analytical queries to track doctor load factors and bed utilization rates for hospital administration.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pipeline-block">
-                <h4 class="block-label">DATA PIPELINE FLOW</h4>
-                <div class="pipeline-flow-diagram">
-                  <span class="pipe-node">Clinical Entities</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">3NF Normalization</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">MySQL Schema</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">Joins &amp; Subqueries</span>
-                  <span class="pipe-arrow">→</span>
-                  <span class="pipe-node">KPI Views</span>
-                </div>
-              </div>
-
-              <div class="stack-tags-wrap">
-                <h4 class="block-label">CORE STACK</h4>
-                <div class="badges-flex">
-                  <span class="tech-badge" data-tech="sql">SQL</span>
-                  <span class="tech-badge" data-tech="mysql">MySQL</span>
-                  <span class="tech-badge">Relational Databases</span>
-                  <span class="tech-badge">Multi-table Joins</span>
-                  <span class="tech-badge">Query Optimization</span>
-                </div>
-              </div>
-
-              <div class="metrics-grid">
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="5" data-suffix="+ Tables">0</span>
-                  <span class="metric-key">LINKED TABLES</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="40" data-prefix="&lt;" data-suffix="ms">0</span>
-                  <span class="metric-key">QUERY EXECUTION</span>
-                </div>
-                <div class="metric-card">
-                  <span class="metric-value counter-value" data-target="100" data-suffix="%">0</span>
-                  <span class="metric-key">RELATIONAL INTEGRITY</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- 06 // OPEN SOURCE & REPOSITORY GRAPH -->
-    <section id="open-source" class="section-container oss-section" data-section-index="06" data-section-name="OPEN SOURCE">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">06</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="OPEN SOURCE ECOSYSTEM">OPEN SOURCE ECOSYSTEM</span>
-      </div>
-
-      <div class="oss-layout">
-        <div class="oss-grid-top">
-          <!-- Interactive Git Commit Graph DAG -->
-          <div class="git-dag-card card-spotlight reveal-item">
-            <div class="card-top-bar">
-              <span class="card-top-title">ACTIVE BRANCH: feature/xgboost-early-warning → main</span>
-              <span class="git-head-pill">HEAD [3a84e2]</span>
-            </div>
-
-            <div class="git-dag-svg-wrap">
-              <svg viewBox="0 0 584 140" class="git-dag-svg" id="git-dag-svg" fill="none" preserveAspectRatio="xMidYMid meet">
-                <!-- Base main branch line -->
-                <path d="M40,95 L544,95" stroke="rgba(255,255,255,0.18)" stroke-width="2" class="git-main-path" />
-                <!-- Feature branch curve -->
-                <path d="M112,95 C140,95 156,35 184,35 L328,35 C356,35 372,95 400,95" stroke="#0a84ff" stroke-width="2.5" class="git-branch-path" id="git-feature-path" />
-
-                <!-- Nodes -->
-                <circle cx="40" cy="95" r="5" class="git-node base" data-commit="init: disaster telemetry scaffold" />
-                <circle cx="112" cy="95" r="5" class="git-node base" data-commit="feat: NASA & GSI geospatial ingestion" />
-                <circle cx="184" cy="35" r="6" class="git-node branch" data-commit="feat: XGBoost landslide risk classifier" />
-                <circle cx="256" cy="35" r="6" class="git-node branch" data-commit="test: 8-state NER spatial validation" />
-                <circle cx="328" cy="35" r="6" class="git-node branch" data-commit="fix: precipitation & slope feature weights" />
-                <circle cx="400" cy="95" r="7" class="git-node merge" data-commit="merge: early-warning into main" />
-                <circle cx="472" cy="95" r="5" class="git-node base" data-commit="feat: YOLO debris vision inference" />
-                <circle cx="544" cy="95" r="5" class="git-node base" data-commit="perf: FastAPI vectorized scoring (<3s)" />
-
-                <!-- Live Animated Traveling Commit Packet -->
-                <circle r="4.5" class="git-live-packet" id="git-live-packet" fill="#0a84ff" />
-              </svg>
-            </div>
-
-            <!-- Commit History Stream -->
-            <div class="commit-log-stream">
-              <div class="commit-row"><span class="c-dot base"></span><span class="c-msg">init: disaster telemetry scaffold & NASA catalog ingestion</span></div>
-              <div class="commit-row"><span class="c-dot base"></span><span class="c-msg">feat: OpenWeather precipitation API & elevation feature pipeline</span></div>
-              <div class="commit-row active"><span class="c-dot branch"></span><span class="c-msg">feat: XGBoost landslide risk classifier (94.6% accuracy)</span></div>
-              <div class="commit-row"><span class="c-dot branch"></span><span class="c-msg">test: 8-state NER spatial cross-validation & AUC benchmark</span></div>
-              <div class="commit-row"><span class="c-dot branch"></span><span class="c-msg">fix: slope gradient weight matrix & false-positive damping</span></div>
-              <div class="commit-row"><span class="c-dot merge"></span><span class="c-msg">merge: pull request #14: xgboost-early-warning into main</span></div>
-              <div class="commit-row"><span class="c-dot base"></span><span class="c-msg">perf: FastAPI vectorized scoring & automated Twilio SMS alert</span></div>
-            </div>
-          </div>
-
-          <!-- Featured Public Repositories -->
-          <div class="repos-column">
-            <!-- Repo 1 -->
-            <a href="https://github.com/Tirthdeveloper/AQI_Analysis" target="_blank" rel="noopener noreferrer" class="repo-card card-spotlight reveal-item stagger-1">
-              <div class="repo-card-head">
-                <span class="repo-name">AQI_Analysis</span>
-                <span class="repo-lang python">Python</span>
-              </div>
-              <p class="repo-desc">
-                Analysed 9,000+ air quality records to identify pollution trends, seasonal AQI patterns, and key pollutant correlations with Matplotlib & Seaborn.
-              </p>
-              <div class="repo-meta">
-                <span>★ Python</span>
-                <span>⑂ EDA</span>
-                <span>Pandas</span>
-              </div>
-            </a>
-
-            <!-- Repo 2 -->
-            <a href="https://github.com/Tirthdeveloper/India-economy_analysis_project" target="_blank" rel="noopener noreferrer" class="repo-card card-spotlight reveal-item stagger-2">
-              <div class="repo-card-head">
-                <span class="repo-name">India-economy_analysis_project</span>
-                <span class="repo-lang python">Python</span>
-              </div>
-              <p class="repo-desc">
-                Statistical analysis on 12 years of Indian macroeconomic data (2011–2023) covering GDP growth, inflation, and sector-wise trajectory.
-              </p>
-              <div class="repo-meta">
-                <span>★ Statistics</span>
-                <span>⑂ Data Insights</span>
-                <span>Jupyter</span>
-              </div>
-            </a>
-
-            <!-- Repo 3 -->
-            <a href="https://github.com/Tirthdeveloper/crop_recommendation_powerbi" target="_blank" rel="noopener noreferrer" class="repo-card card-spotlight reveal-item stagger-3">
-              <div class="repo-card-head">
-                <span class="repo-name">crop_recommendation_powerbi</span>
-                <span class="repo-lang cpp">Power BI</span>
-              </div>
-              <p class="repo-desc">
-                Data-driven BI dashboard recommending optimal agricultural crops based on soil and environmental variables.
-              </p>
-              <div class="repo-meta">
-                <span>★ Dashboards</span>
-                <span>⑂ Analytics</span>
-                <span>BI</span>
-              </div>
-            </a>
-
-            <!-- Repo 4 -->
-            <a href="https://github.com/Tirthdeveloper/SQL_FINAL_EXAM" target="_blank" rel="noopener noreferrer" class="repo-card card-spotlight reveal-item stagger-4">
-              <div class="repo-card-head">
-                <span class="repo-name">Hospital-Management-System</span>
-                <span class="repo-lang js">SQL / MySQL</span>
-              </div>
-              <p class="repo-desc">
-                Extracted and aggregated relational clinical and administrative hospital telemetry across 5+ linked tables with advanced SQL joins and queries.
-              </p>
-              <div class="repo-meta">
-                <span>★ MySQL</span>
-                <span>⑂ Relational DB</span>
-                <span>Queries</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Real GitHub Contribution Activity Heat Map -->
-        <div class="contribution-matrix-card card-spotlight reveal-item">
-          <div class="matrix-header">
-            <span class="matrix-title">GITHUB CONTRIBUTION MATRIX</span>
-            <span class="matrix-stats">520+ COMMITS IN PAST YEAR</span>
-          </div>
-
-          <div class="matrix-scroll-wrap" id="matrix-container" tabindex="0" aria-label="Contribution grid">
-            <!-- Dynamically populated 52-week activity grid with tooltips via JS -->
-          </div>
-
-          <div class="matrix-legend">
-            <span class="legend-text">Less</span>
-            <span class="legend-cell lvl-0"></span>
-            <span class="legend-cell lvl-1"></span>
-            <span class="legend-cell lvl-2"></span>
-            <span class="legend-cell lvl-3"></span>
-            <span class="legend-cell lvl-4"></span>
-            <span class="legend-text">More</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 07 // INTERACTIVE OPERATING SYSTEM TERMINAL -->
-    <section id="terminal" class="section-container terminal-section" data-section-index="07" data-section-name="TERMINAL">
-      <div class="section-header-tag reveal-item">
-        <span class="tag-accent">07</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="OPERATING SYSTEM">OPERATING SYSTEM</span>
-      </div>
-
-      <div class="terminal-wrapper">
-        <div class="terminal-window card-spotlight reveal-item">
-          <!-- Terminal Title Bar -->
-          <div class="term-window-bar">
-            <div class="term-window-dots">
-              <span class="dot close"></span>
-              <span class="dot minimize"></span>
-              <span class="dot maximize"></span>
-            </div>
-            <div class="term-window-title">
-              <span class="term-icon">⚡</span>
-              <span>guest@tp-systems: ~ (zsh / bash)</span>
-            </div>
-            <div class="term-window-actions">
-              <button id="term-clear-btn" class="term-mini-btn" title="Clear console">clear</button>
-            </div>
-          </div>
-
-          <!-- Terminal Screen / Log Canvas -->
-          <div class="terminal-body" id="terminal-body">
-            <div class="term-welcome-msg">
-              <pre class="ascii-art">
-  _____ ____      ______             _                      
- |_   _|  _ \    / _____)           | |                     
-   | | | |_) )  ( (____  _   _  ___ | |_ _____ ____   ___   
-   | | |  __/    \____ \| | | |/___)|  _) ___ |    \ /___)  
-  _| |_| |       _____) ) |_| |___ || |_| ____| | | |___ |  
- |_____|_|      (______/ \__  (___/  \__)_____|_|_|_(___/   
-                         (____/                             
-              </pre>
-              <p class="term-intro">
-                TP-Systems OS v2.8.4 [Kernel: Linux 6.8.0-x86_64-generic]<br>
-                Welcome to Tirth Patel's interactive console session.<br>
-                Type <span class="term-highlight">'help'</span> to view recognized commands or click the shortcut buttons below.
-              </p>
-            </div>
-
-            <!-- Command Log History is appended here -->
-            <div id="terminal-output" class="terminal-output"></div>
-
-            <!-- Active Prompt Input -->
-            <form id="terminal-form" class="terminal-input-row" autocomplete="off">
-              <span class="term-prompt-user">guest@tp-systems</span>
-              <span class="term-prompt-symbol">:~$</span>
-              <input
-                type="text"
-                id="terminal-input"
-                class="terminal-input"
-                spellcheck="false"
-                autocomplete="off"
-                autocapitalize="none"
-                aria-label="Terminal command line input"
-                placeholder="type command..."
-              />
-            </form>
-          </div>
-        </div>
-
-        <!-- Quick Command Helper Pills -->
-        <div class="term-quick-cmds">
-          <span class="quick-label">Try commands:</span>
-          <button class="quick-cmd-btn" data-cmd="help">help</button>
-          <button class="quick-cmd-btn" data-cmd="about">about</button>
-          <button class="quick-cmd-btn" data-cmd="projects">projects</button>
-          <button class="quick-cmd-btn" data-cmd="skills">skills</button>
-          <button class="quick-cmd-btn" data-cmd="timeline">timeline</button>
-          <button class="quick-cmd-btn" data-cmd="contact">contact</button>
-          <button class="quick-cmd-btn" data-cmd="matrix">matrix</button>
-          <button class="quick-cmd-btn" data-cmd="clear">clear</button>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 08 // SECURE CHANNEL CONTACT -->
-    <section id="contact" class="section-container contact-section" data-section-index="08" data-section-name="CONTACT">
-      <div class="section-header-tag justify-center reveal-item">
-        <span class="tag-accent">08</span>
-        <span class="tag-divider"></span>
-        <span class="tag-title decrypt-text" data-value="SECURE CONNECTION CHANNEL">SECURE CONNECTION CHANNEL</span>
-      </div>
-
-      <div class="contact-terminal-card card-spotlight reveal-item">
-        <!-- Window Bar -->
-        <div class="contact-window-bar">
-          <div class="term-window-dots">
-            <span class="dot close"></span>
-            <span class="dot minimize"></span>
-            <span class="dot maximize"></span>
-          </div>
-          <span class="channel-status-title">secure-channel // TLS 1.3 encrypted</span>
-        </div>
-
-        <div class="contact-card-inner">
-          <div class="contact-heading-group">
-            <h2 class="contact-title">Establish Connection</h2>
-            <p class="contact-sub">
-              Open a verified channel to discuss backend systems, cloud architecture, or engineering roles worth building.
-            </p>
-          </div>
-
-          <!-- Initial State: Big Action Button -->
-          <div class="connection-trigger-wrap" id="connection-trigger-wrap">
-            <button id="establish-connection-btn" class="btn-handshake-trigger" aria-label="Establish direct socket connection">
-              <span class="btn-beacon"></span>
-              <span class="btn-text">ESTABLISH CONNECTION</span>
+    <button type="button" id="pull-cord-btn" class="lamp-pull-btn" aria-pressed="false" aria-label="Pull cord to switch theme">
+      <span class="pull-string" aria-hidden="true"></span>
+      <span class="pull-handle" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <main id="main-content">
+
+    <!-- 01 // HERO -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-left">
+          <p class="hero-availability hero-anim" style="--d: 0;">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span>Open to AI/ML &amp; Data Science Roles</span>
+          </p>
+
+          <h1 class="hero-heading hero-anim" style="--d: 1;">
+            <span class="hero-hi">Hi, I'm Tirth.</span>
+            <span class="hero-iam">I am an</span>
+          </h1>
+
+          <!-- Signature Tilted Spiral Notebook Badge -->
+          <div class="notebook-wrap hero-anim" style="--d: 2;">
+            <button type="button" id="notebook-cycle-btn" class="spiral-notebook" aria-label="Switch focused role track">
+              <span class="spiral-rings" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </span>
+              <span class="notebook-title" id="notebook-role-text">AI / ML &amp; Data Engineer</span>
+              <span class="notebook-stamp">FOCUSED TRACK</span>
             </button>
           </div>
 
-          <!-- Handshake In-Progress & Connected Visualizer -->
-          <div class="handshake-simulation-wrap hidden" id="handshake-simulation-wrap">
-            <!-- Wire & Packet Animation -->
-            <div class="wire-diagram">
-              <span class="wire-node client">YOU</span>
-              <div class="wire-line">
-                <div class="packet-runner" id="packet-runner"></div>
+          <!-- Primary CTA Pills -->
+          <div class="hero-cta-row hero-anim" style="--d: 3;">
+            <button type="button" id="hero-resume-btn" class="pill-btn pill-ivory">
+              <span>Resume</span>
+              <span class="pill-circle" aria-hidden="true">→</span>
+            </button>
+            <a href="#contact" class="pill-btn pill-outline">Contact</a>
+          </div>
+
+          <!-- Top Work Pills -->
+          <div class="top-work-row hero-anim" style="--d: 4;">
+            <span class="top-work-label">TOP WORK:</span>
+            <button type="button" class="work-chip" data-project-open="ner-landslide">NER Landslide AI</button>
+            <button type="button" class="work-chip" data-project-open="aqi-analysis">AQI &amp; Economy EDA</button>
+            <button type="button" class="work-chip" data-project-open="sales-dashboard">Power BI &amp; SQL</button>
+          </div>
+        </div>
+
+        <!-- Right Portrait Area -->
+        <div class="hero-right hero-anim" style="--d: 2;">
+          <div id="portrait-stage" class="portrait-stage">
+            <img
+              src="assets/tirth-patel.jpg"
+              alt="Portrait of Tirth Patel, AI/ML and Data Science engineer"
+              width="1200"
+              height="1599"
+              fetchpriority="high"
+              decoding="async"
+              class="hero-portrait-img"
+            />
+            <img
+              src="assets/tirth-patel.jpg"
+              alt=""
+              aria-hidden="true"
+              width="1200"
+              height="1599"
+              decoding="async"
+              class="hero-portrait-color"
+            />
+            <button type="button" id="ability-card-btn" class="ability-pill">
+              My ability card
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Status Bar -->
+      <div class="container">
+        <div class="hero-bottom-bar">
+          <span>OPEN TO INTERNSHIPS &amp; DATA/ML ROLES</span>
+          <span>AHMEDABAD · GANDHINAGAR, INDIA</span>
+          <a href="#workbench" class="scroll-explore-link">Scroll to explore ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // SYSTEMS WORKBENCH (LIVE TELEMETRY) -->
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-top-row reveal">
+          <div>
+            <p class="eyebrow-mono">
+              <span class="eyebrow-square" aria-hidden="true"></span>
+              <span>END-TO-END STACK · LIVE TELEMETRY</span>
+            </p>
+            <h2 class="section-heading">Systems Workbench</h2>
+            <div class="heading-rule" aria-hidden="true"></div>
+          </div>
+
+          <button type="button" id="run-trace-btn" class="pill-btn pill-outline btn-trace">
+            <span aria-hidden="true">▶</span>
+            <span>Run Pipeline Trace</span>
+          </button>
+        </div>
+
+        <!-- 4 Stage Tabs -->
+        <div class="stage-flow reveal" role="tablist" aria-label="Systems workbench stages">
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="bi">
+            <span class="stage-code">[01 BI]</span>
+            <span class="stage-name">POWER BI &amp; EXCEL</span>
+          </button>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="sql">
+            <span class="stage-code">[02 SQL]</span>
+            <span class="stage-name">MYSQL &amp; 5-TABLE EDA</span>
+          </button>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+
+          <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage="ml">
+            <span class="stage-code">[03 ML] <em class="stage-open-tag">OPEN ↗</em></span>
+            <span class="stage-name">LANDSLIDE RISK AI</span>
+          </button>
+          <span class="stage-arrow" aria-hidden="true">→</span>
+
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="genai">
+            <span class="stage-code">[04 CV &amp; AI]</span>
+            <span class="stage-name">YOLOV8 + GROQ</span>
+          </button>
+        </div>
+
+        <!-- 2-Column Workbench Frame -->
+        <div class="workbench-panel reveal" id="workbench-panel">
+          <!-- Left Spec Column -->
+          <div class="wb-left">
+            <p class="wb-eyebrow">ARCHITECTURE PIPELINE</p>
+            <h3 class="wb-title" id="wb-title">Machine Learning &amp; Early Warning</h3>
+            <p class="wb-subtitle" id="wb-subtitle">NER LANDSLIDE FASTAPI · 8 NORTH EASTERN STATES</p>
+
+            <ol class="wb-steps" id="wb-steps">
+              <li><span class="step-num">01</span><span>Rainfall, Soil Moisture &amp; Terrain Features</span></li>
+              <li><span class="step-num">02</span><span>XGBoost &amp; Scikit-learn Risk Classification</span></li>
+              <li><span class="step-num">03</span><span>YOLOv8 Field Image Hazard Detection</span></li>
+              <li><span class="step-num">04</span><span>FastAPI · Leaflet GIS · Twilio SMS/Email</span></li>
+            </ol>
+
+            <div class="wb-metrics" id="wb-metrics">
+              <div class="wb-metric-cell is-accent">
+                <span class="wb-metric-val">94.6%</span>
+                <span class="wb-metric-key">MODEL ACCURACY</span>
               </div>
-              <span class="wire-node server">TP-SERVER</span>
+              <div class="wb-metric-cell">
+                <span class="wb-metric-val">8 NER</span>
+                <span class="wb-metric-key">STATES MONITORED</span>
+              </div>
+              <div class="wb-metric-cell">
+                <span class="wb-metric-val">&lt;3s</span>
+                <span class="wb-metric-key">ALERT DISPATCH</span>
+              </div>
             </div>
 
-            <!-- Terminal Verification Logs -->
-            <div class="handshake-logs" id="handshake-logs">
-              <!-- Logs populated dynamically with checkmarks -->
+            <button type="button" id="wb-room-btn" class="pill-btn pill-outline-gold">
+              <span>Open Interactive Room →</span>
+            </button>
+          </div>
+
+          <!-- Right Live Telemetry Simulator -->
+          <div class="wb-right">
+            <div class="telemetry-head">
+              <span class="tel-title" id="tel-title">LANDSLIDE RISK SCORING // XGBOOST + YOLOV8</span>
+              <span class="tel-meta" id="tel-meta">8 STATES · LEAFLET GIS</span>
             </div>
 
-            <!-- Direct Channel Reveal (Socials & Transmission Form) -->
-            <div class="revealed-channels-wrap hidden" id="revealed-channels-wrap">
-              <div class="channels-grid">
-                <!-- Email -->
-                <a href="mailto:tirthpatel622@gmail.com" class="channel-link-card" id="email-channel-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">PRIMARY EMAIL</span>
-                    <span class="channel-val">tirthpatel622@gmail.com</span>
-                  </div>
-                  <button class="copy-val-btn" data-copy="tirthpatel622@gmail.com" title="Copy email address" aria-label="Copy email">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  </button>
-                </a>
+            <div class="scenario-tabs" id="scenario-tabs" role="group" aria-label="Telemetry scenarios">
+              <button type="button" class="scenario-btn is-active" data-scenario="0">LOW · 18%</button>
+              <button type="button" class="scenario-btn" data-scenario="1">HIGH · 76%</button>
+              <button type="button" class="scenario-btn" data-scenario="2">CRITICAL · 94%</button>
+            </div>
 
-                <!-- GitHub -->
-                <a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer" class="channel-link-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">GITHUB</span>
-                    <span class="channel-val">github.com/Tirthdeveloper</span>
-                  </div>
-                  <span class="channel-arrow">↗</span>
-                </a>
+            <div class="tel-status-line">
+              <span id="tel-status-input">42mm rain · Guwahati slope · clear image</span>
+              <span class="tel-status-verdict" id="tel-status-verdict">→ MONITOR (18%)</span>
+            </div>
 
-                <!-- LinkedIn -->
-                <a href="http://www.linkedin.com/in/patel-tirth-421b9a34a" target="_blank" rel="noopener noreferrer" class="channel-link-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">LINKEDIN</span>
-                    <span class="channel-val">linkedin.com/in/patel-tirth-421b9a34a</span>
-                  </div>
-                  <span class="channel-arrow">↗</span>
-                </a>
-
-                <!-- Twitter / X -->
-                <a href="https://x.com/PatelTirth12822" target="_blank" rel="noopener noreferrer" class="channel-link-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">TWITTER / X</span>
-                    <span class="channel-val">@PatelTirth12822</span>
-                  </div>
-                  <span class="channel-arrow">↗</span>
-                </a>
-
-                <!-- Phone / Direct Contact -->
-                <a href="tel:+919638636364" class="channel-link-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">PHONE / WHATSAPP</span>
-                    <span class="channel-val">+91 96386 36364</span>
-                  </div>
-                  <span class="channel-arrow">↗</span>
-                </a>
-
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/tirth_patel_2407?stkn=MzNubXlhcGc5eDUy" target="_blank" rel="noopener noreferrer" class="channel-link-card">
-                  <div class="channel-icon-wrap">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                  </div>
-                  <div class="channel-text-info">
-                    <span class="channel-type">INSTAGRAM</span>
-                    <span class="channel-val">@tirth_patel_2407</span>
-                  </div>
-                  <span class="channel-arrow">↗</span>
-                </a>
+            <div class="tel-bars" id="tel-bars">
+              <div class="tel-bar-row">
+                <span class="tel-bar-label">Rainfall (42mm)</span>
+                <div class="tel-bar-track"><div class="tel-bar-fill" style="--w: 24%;"></div></div>
+                <span class="tel-bar-pct">24%</span>
               </div>
+              <div class="tel-bar-row">
+                <span class="tel-bar-label">Soil Moisture</span>
+                <div class="tel-bar-track"><div class="tel-bar-fill" style="--w: 31%;"></div></div>
+                <span class="tel-bar-pct">31%</span>
+              </div>
+              <div class="tel-bar-row">
+                <span class="tel-bar-label">Terrain Slope</span>
+                <div class="tel-bar-track"><div class="tel-bar-fill" style="--w: 38%;"></div></div>
+                <span class="tel-bar-pct">38%</span>
+              </div>
+              <div class="tel-bar-row">
+                <span class="tel-bar-label">Stability Score</span>
+                <div class="tel-bar-track"><div class="tel-bar-fill" style="--w: 88%;"></div></div>
+                <span class="tel-bar-pct">88%</span>
+              </div>
+            </div>
 
-              <!-- Quick Transmission Form -->
-              <div class="direct-transmission-box">
-                <div class="transmission-header">
-                  <span class="tx-title">DIRECT PACKET TRANSMISSION</span>
-                  <span class="tx-tag">STATUS: READY</span>
+            <div class="tel-mini-grid">
+              <div class="tel-mini-card">
+                <span class="tel-mini-label">FEATURE WEIGHTS</span>
+                <div class="mini-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span class="lit"></span><span class="lit"></span><span class="lit"></span><span class="lit"></span><span></span><span></span><span></span>
                 </div>
-
-                <form id="transmission-form" class="transmission-form">
-                  <div class="form-row-dual">
-                    <div class="form-group">
-                      <label for="tx-sender-name">IDENTIFIER / NAME</label>
-                      <input type="text" id="tx-sender-name" required placeholder="e.g. Alex Rivera" />
-                    </div>
-                    <div class="form-group">
-                      <label for="tx-sender-email">RETURN ADDRESS (EMAIL)</label>
-                      <input type="email" id="tx-sender-email" required placeholder="alex@company.com" />
-                    </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="tx-subject">PACKET TOPIC</label>
-                    <input type="text" id="tx-subject" required placeholder="e.g. Backend Role / Distributed Systems Project" />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="tx-message">PAYLOAD MESSAGE</label>
-                    <textarea id="tx-message" rows="4" required placeholder="Detail your project requirements, engineering role, or collaboration idea..."></textarea>
-                  </div>
-
-                  <div class="form-submit-row">
-                    <button type="submit" id="tx-send-btn" class="btn-transmit">
-                      <span>TRANSMIT PACKET</span>
-                      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                    </button>
-                    <span id="tx-feedback-msg" class="tx-feedback-text"></span>
-                  </div>
-                </form>
               </div>
-
+              <div class="tel-mini-card">
+                <span class="tel-mini-label">PIPELINE HEALTH</span>
+                <div class="mini-lines" aria-hidden="true">
+                  <span class="line-gold"></span>
+                  <span class="line-muted"></span>
+                </div>
+              </div>
+              <div class="tel-mini-card">
+                <span class="tel-mini-label">CONFIDENCE CURVE</span>
+                <svg viewBox="0 0 80 26" class="mini-spark" aria-hidden="true">
+                  <polyline points="2,22 22,18 42,10 62,6 78,4" fill="none" stroke="#e5be67" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer reveal-item">
-      <div class="footer-inner">
-        <div class="footer-top-row">
-          <div class="footer-brand-bio">
-            <h3 class="footer-name">Tirth Patel</h3>
-            <p class="footer-role">Backend Engineer | Distributed Systems | Open Source Contributor</p>
-            <p class="footer-loc">Ahmedabad / Gandhinagar, Gujarat, India</p>
+    <!-- 03 // MY STORY (SCROLL TIMELINE) -->
+    <section id="story" class="section">
+      <div class="container story-grid">
+        <!-- Left Sticky Year Panel -->
+        <aside class="story-sticky">
+          <div class="story-radar" aria-hidden="true"></div>
+          <p class="eyebrow-mono">MY STORY</p>
+          <div class="story-year" id="story-year">2026</div>
+          <p class="story-range" id="story-range">Jul 2025 — Sep 2026</p>
+          <div class="story-counter">
+            <span aria-hidden="true">◷</span>
+            <span id="story-index">01 / 04</span>
+            <span class="story-line" aria-hidden="true"><span class="story-line-fill" id="story-line-fill"></span></span>
           </div>
+        </aside>
 
-          <div class="footer-social-pills">
-            <a href="mailto:tirthpatel622@gmail.com" class="footer-pill">Email</a>
-            <a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer" class="footer-pill">GitHub</a>
-            <a href="http://www.linkedin.com/in/patel-tirth-421b9a34a" target="_blank" rel="noopener noreferrer" class="footer-pill">LinkedIn</a>
-            <a href="https://x.com/PatelTirth12822" target="_blank" rel="noopener noreferrer" class="footer-pill">Twitter / X</a>
-            <a href="tel:+919638636364" class="footer-pill">+91 96386 36364</a>
-            <a href="https://www.instagram.com/tirth_patel_2407?stkn=MzNubXlhcGc5eDUy" target="_blank" rel="noopener noreferrer" class="footer-pill">Instagram</a>
-          </div>
-        </div>
+        <!-- Right Milestones Spine -->
+        <div class="story-timeline">
+          <article class="story-item is-active" data-year="2026" data-range="Jul 2025 — Sep 2026" data-idx="01 / 04" data-pct="25%">
+            <span class="story-node" aria-hidden="true"></span>
+            <p class="story-date">JUL 2025 — SEP 2026</p>
+            <h3 class="story-title">Advanced Training in Data Science &amp; AI/ML</h3>
+            <p class="story-org">Red &amp; White Skill Education, Ahmedabad · 20+ Projects</p>
+            <ul class="story-bullets">
+              <li>Engineered 20+ hands-on projects across Python, SQL, EDA, Statistical Analysis, Power BI dashboards, and Supervised ML.</li>
+              <li>Built NER AI Landslide Early Warning System combining XGBoost, YOLOv8, Groq LLM alerts, FastAPI, and Leaflet GIS.</li>
+            </ul>
+          </article>
 
-        <nav class="footer-nav" aria-label="Footer Sitemap">
-          <a href="#hero">HOME</a>
-          <a href="#who-i-am">ABOUT</a>
-          <a href="#timeline">TIMELINE</a>
-          <a href="#tech-stack">TECH STACK</a>
-          <a href="#projects">PROJECTS</a>
-          <a href="#open-source">OPEN SOURCE</a>
-          <a href="#terminal">TERMINAL</a>
-          <a href="#contact">CONTACT</a>
-        </nav>
+          <article class="story-item" data-year="2026" data-range="2025 — 2026" data-idx="02 / 04" data-pct="50%">
+            <span class="story-node" aria-hidden="true"></span>
+            <p class="story-date">2025 — 2026</p>
+            <h3 class="story-title">Analytics, SQL &amp; BI Portfolio Shipped</h3>
+            <p class="story-org">GitHub Open Source · 8 End-to-End Repositories</p>
+            <ul class="story-bullets">
+              <li>Analysed 250,000+ diabetes patient records in Excel, 9,000+ AQI records, and 12 years of Indian macroeconomic data (2011–2023).</li>
+              <li>Built Power BI dashboards (Sales KPIs &amp; Crop Recommendation) and a 5+ table MySQL Hospital Management database.</li>
+            </ul>
+          </article>
 
-        <div class="footer-bottom-row">
-          <span class="footer-copy">© 2026 Tirth Patel. All rights reserved.</span>
-          <div class="footer-links-cluster">
-            <button id="footer-resume-btn" class="footer-ghost-btn">RESUME</button>
-            <a href="#hero" class="footer-top-link">BACK TO TOP ↑</a>
-          </div>
+          <article class="story-item" data-year="2025" data-range="Sep 2025 — Oct 2025" data-idx="03 / 04" data-pct="75%">
+            <span class="story-node" aria-hidden="true"></span>
+            <p class="story-date">SEP 2025 — OCT 2025</p>
+            <h3 class="story-title">Data Science Training Completion</h3>
+            <p class="story-org">Acmegrade &amp; IIT Delhi Rendezvous</p>
+            <ul class="story-bullets">
+              <li>Completed intensive training covering exploratory data analysis, data wrangling, and supervised ML modeling workflows.</li>
+            </ul>
+          </article>
+
+          <article class="story-item" data-year="2024" data-range="2024 — 2028" data-idx="04 / 04" data-pct="100%">
+            <span class="story-node" aria-hidden="true"></span>
+            <p class="story-date">2024 — 2028 (EXPECTED)</p>
+            <h3 class="story-title">B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="story-org">Gandhinagar Institute Of Technology · HSC Science: Narayan Vidhyalay (2024)</p>
+            <ul class="story-bullets">
+              <li>Pursuing B.Tech CSE in Gandhinagar, Gujarat with specialization in AI/ML, Data Science, Python, and Relational SQL Systems.</li>
+            </ul>
+          </article>
         </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- 04 // FEATURED PROJECTS GRID -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-top-row reveal">
+          <div>
+            <p class="eyebrow-mono">
+              <span class="eyebrow-square" aria-hidden="true"></span>
+              <span>PORTFOLIO BUILDS · 08 PROJECTS</span>
+            </p>
+            <h2 class="section-heading">Projects, Pipelines &amp; Dashboards</h2>
+          </div>
+
+          <p class="section-side-note">
+            Every project links directly to its GitHub repository with an interactive case-study room.
+          </p>
+        </div>
+
+        <div class="filter-pills reveal" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-pill is-active" data-project-filter="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="filter-pill" data-project-filter="ai" aria-pressed="false">AI &amp; ML (1)</button>
+          <button type="button" class="filter-pill" data-project-filter="eda" aria-pressed="false">Python EDA (3)</button>
+          <button type="button" class="filter-pill" data-project-filter="bi" aria-pressed="false">Power BI &amp; Excel (3)</button>
+          <button type="button" class="filter-pill" data-project-filter="sql" aria-pressed="false">SQL Systems (1)</button>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="ref-card reveal" data-project-cat="ai">
+            <div class="ref-card-meta"><span>SIH 2026 · FASTAPI</span><span>01</span></div>
+            <h3 class="ref-card-title">NER AI Landslide Early Warning System</h3>
+            <p class="ref-card-desc">ML landslide risk across 8 NE Indian states with Leaflet GIS, YOLOv8 detection, Groq LLM &amp; Twilio alerts.</p>
+            <ul class="ref-tags"><li>Python</li><li>XGBoost</li><li>YOLOv8</li><li>FastAPI</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="ner-landslide">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/NER-Landslide-Early-Warning-System" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="NER AI Landslide Early Warning System on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="eda">
+            <div class="ref-card-meta"><span>ENVIRONMENTAL EDA</span><span>02</span></div>
+            <h3 class="ref-card-title">AQI Analysis &amp; Pollutant Correlation</h3>
+            <p class="ref-card-desc">Analysed 9,000+ air quality records (2004–2005) to surface seasonal AQI patterns and pollutant correlations.</p>
+            <ul class="ref-tags"><li>Python</li><li>Pandas</li><li>Seaborn</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="aqi-analysis">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/AQI_Analysis" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="AQI Analysis on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="eda">
+            <div class="ref-card-meta"><span>MACROECONOMICS</span><span>03</span></div>
+            <h3 class="ref-card-title">India Economy Analysis (2011–2023)</h3>
+            <p class="ref-card-desc">12-year statistical EDA covering GDP growth, inflation, and sector-wise trends for KPI decision-making.</p>
+            <ul class="ref-tags"><li>Python</li><li>EDA</li><li>Statistics</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="india-economy">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/India-economy_analysis_project" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="India Economy Analysis on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="bi">
+            <div class="ref-card-meta"><span>HEALTHCARE BI</span><span>04</span></div>
+            <h3 class="ref-card-title">Diabetes Trend Analysis</h3>
+            <p class="ref-card-desc">Cleaned 250,000+ patient records to identify diabetes risk patterns with Excel Pivot Table dashboards.</p>
+            <ul class="ref-tags"><li>Excel</li><li>Pivot Tables</li><li>Dashboards</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="diabetes-trend">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/diabetes_trend_analysis_excel" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="Diabetes Trend Analysis on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="bi">
+            <div class="ref-card-meta"><span>POWER BI</span><span>05</span></div>
+            <h3 class="ref-card-title">Sales Analysis Dashboard</h3>
+            <p class="ref-card-desc">End-to-end Power BI dashboard tracking 10+ KPIs across product categories, regions, and time periods.</p>
+            <ul class="ref-tags"><li>Power BI</li><li>KPI Tracking</li><li>BI</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="sales-dashboard">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/sales-project" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="Sales Analysis Dashboard on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="bi">
+            <div class="ref-card-meta"><span>AGRICULTURAL BI</span><span>06</span></div>
+            <h3 class="ref-card-title">Crop Recommendation Dashboard</h3>
+            <p class="ref-card-desc">Data-driven Power BI dashboard recommending optimal crops from environmental and soil metrics.</p>
+            <ul class="ref-tags"><li>Power BI</li><li>Agri Data</li><li>Modeling</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="crop-recommendation">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/crop_recommendation_powerbi" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="Crop Recommendation Dashboard on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="sql">
+            <div class="ref-card-meta"><span>MYSQL · 3NF</span><span>07</span></div>
+            <h3 class="ref-card-title">Hospital Management System</h3>
+            <p class="ref-card-desc">Extracted and aggregated relational hospital data across 5+ linked tables using SQL joins and subqueries.</p>
+            <ul class="ref-tags"><li>SQL</li><li>MySQL</li><li>Joins</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="hospital-sql">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/SQL_FINAL_EXAM" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="Hospital Management System on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal" data-project-cat="eda">
+            <div class="ref-card-meta"><span>JUPYTER EDA</span><span>08</span></div>
+            <h3 class="ref-card-title">World Happiness Analysis</h3>
+            <p class="ref-card-desc">Exploratory analysis on how GDP, social support, life expectancy, freedom, and corruption drive scores.</p>
+            <ul class="ref-tags"><li>Python</li><li>Jupyter</li><li>EDA</li></ul>
+            <div class="ref-card-actions">
+              <button type="button" class="ref-btn" data-project-open="world-happiness">Inspect Case ↗</button>
+              <a href="https://github.com/Tirthdeveloper/World-Happiness-Analysis" target="_blank" rel="noopener noreferrer" class="ref-icon-link" aria-label="World Happiness Analysis on GitHub">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // CREDENTIALS, TRAINING & SKILLS -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-top-row reveal">
+          <div>
+            <p class="eyebrow-mono">
+              <span class="eyebrow-square" aria-hidden="true"></span>
+              <span>CREDENTIALS &amp; TRAINING · VERIFIED</span>
+            </p>
+            <h2 class="section-heading">Education, Training &amp; Core Stack</h2>
+          </div>
+
+          <p class="section-side-note">
+            Verified academic degrees, intensive AI/ML training, and production data science stack.
+          </p>
+        </div>
+
+        <div class="filter-pills reveal" role="group" aria-label="Filter credentials and skills">
+          <button type="button" class="filter-pill is-active" data-cred-filter="all" aria-pressed="true">All (6)</button>
+          <button type="button" class="filter-pill" data-cred-filter="training" aria-pressed="false">Education &amp; Certs (4)</button>
+          <button type="button" class="filter-pill" data-cred-filter="stack" aria-pressed="false">Technical Stack (2)</button>
+        </div>
+
+        <div class="cards-grid-4">
+          <article class="ref-card reveal" data-cred-cat="training">
+            <div class="ref-card-meta"><span>RED &amp; WHITE SKILL EDU</span><span>2025–2026</span></div>
+            <h3 class="ref-card-title">Advanced Training in Data Science &amp; AI/ML</h3>
+            <p class="ref-card-desc">20+ hands-on projects spanning Python, SQL, EDA, Statistical Analysis, Power BI, and Supervised ML.</p>
+            <ul class="ref-tags"><li>Python</li><li>SQL</li><li>Power BI</li><li>ML</li></ul>
+            <button type="button" class="ref-btn" data-cred-open="rw-training">View Credential ↗</button>
+          </article>
+
+          <article class="ref-card reveal" data-cred-cat="training">
+            <div class="ref-card-meta"><span>ACMEGRADE &amp; IIT DELHI</span><span>OCT 2025</span></div>
+            <h3 class="ref-card-title">Data Science Training Completion</h3>
+            <p class="ref-card-desc">Certificate of Training Completion with IIT Delhi Rendezvous covering EDA, modeling, and evaluation.</p>
+            <ul class="ref-tags"><li>Data Science</li><li>EDA</li><li>Modeling</li></ul>
+            <button type="button" class="ref-btn" data-cred-open="iitd-cert">View Credential ↗</button>
+          </article>
+
+          <article class="ref-card reveal" data-cred-cat="training">
+            <div class="ref-card-meta"><span>GIT GANDHINAGAR</span><span>2024–2028</span></div>
+            <h3 class="ref-card-title">B.Tech Computer Science &amp; Engineering</h3>
+            <p class="ref-card-desc">Gandhinagar Institute Of Technology — focusing on AI/ML, Python, SQL databases, and analytical systems.</p>
+            <ul class="ref-tags"><li>B.Tech CSE</li><li>Gandhinagar</li></ul>
+            <button type="button" class="ref-btn" data-cred-open="btech-edu">View Details ↗</button>
+          </article>
+
+          <article class="ref-card reveal" data-cred-cat="training">
+            <div class="ref-card-meta"><span>NARAYAN VIDHYALAY</span><span>2024</span></div>
+            <h3 class="ref-card-title">Higher Secondary Certificate — Science</h3>
+            <p class="ref-card-desc">Science stream with strong mathematical, quantitative, and analytical problem-solving foundation.</p>
+            <ul class="ref-tags"><li>HSC Science</li><li>Mathematics</li></ul>
+            <button type="button" class="ref-btn" data-cred-open="hsc-edu">View Details ↗</button>
+          </article>
+
+          <article class="ref-card reveal" data-cred-cat="stack">
+            <div class="ref-card-meta"><span>AI · ML · CV</span><span>STACK</span></div>
+            <h3 class="ref-card-title">ML, Computer Vision &amp; GenAI</h3>
+            <p class="ref-card-desc">Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq LLM APIs, LangChain, Rasterio, FastAPI, Docker, Vercel.</p>
+            <ul class="ref-tags"><li>Scikit-learn</li><li>XGBoost</li><li>YOLOv8</li><li>Groq</li></ul>
+            <button type="button" class="ref-btn" id="open-ability-from-stack">Open Ability Card ↗</button>
+          </article>
+
+          <article class="ref-card reveal" data-cred-cat="stack">
+            <div class="ref-card-meta"><span>DATA · SQL · BI</span><span>STACK</span></div>
+            <h3 class="ref-card-title">Analytics, SQL &amp; Visualization</h3>
+            <p class="ref-card-desc">Pandas, NumPy, EDA, Excel Pivot Tables, Power BI KPI Dashboards, Matplotlib, Seaborn, Leaflet, MySQL.</p>
+            <ul class="ref-tags"><li>Pandas</li><li>Power BI</li><li>MySQL</li><li>Excel</li></ul>
+            <button type="button" class="ref-btn" id="open-ability-from-bi">Open Ability Card ↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 // HIRING CTA -->
+    <section id="contact" class="section hiring-section">
+      <div class="container">
+        <p class="hero-availability reveal">
+          <span class="avail-dot" aria-hidden="true"></span>
+          <span>OPEN TO AI/ML &amp; DATA SCIENCE ROLES · IMMEDIATE INTERN / JUNIOR JOINER</span>
+        </p>
+
+        <h2 class="hiring-headline reveal">
+          Hiring for your Data &amp; ML team?
+          <span class="hiring-muted">Let's connect for an interview.</span>
+        </h2>
+
+        <p class="hiring-sub reveal">
+          From Power BI KPI dashboards and normalized MySQL analytics to Scikit-learn, XGBoost &amp; YOLOv8 AI systems — ready to contribute to your team from day one.
+        </p>
+
+        <div class="hero-cta-row reveal">
+          <button type="button" id="cta-resume-btn" class="pill-btn pill-ivory">
+            <span>Resume</span>
+            <span class="pill-circle" aria-hidden="true">→</span>
+          </button>
+          <button type="button" id="cta-contact-btn" class="pill-btn pill-outline">Contact</button>
+          <button type="button" id="cta-ai-btn" class="pill-btn pill-outline">Ask Tirth-AI</button>
+        </div>
+      </div>
+    </section>
 
   </main>
 
-  <!-- RESUME MODAL VIEWER -->
-  <div id="resume-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <span class="modal-badge">DOCUMENT // TIRTH_PATEL_RESUME_AIML.PDF</span>
-          <h2 id="resume-modal-title" class="modal-title">Tirth Patel — AI/ML &amp; Data Science Resume</h2>
-        </div>
-        <button id="close-resume-modal" class="modal-close-btn" aria-label="Close modal">✕</button>
+  <!-- Giant Watermark Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <p class="footer-col-title">PROJECTS &amp; ROOMS</p>
+        <ul class="footer-links-2col">
+          <li><button type="button" class="footer-link-btn" data-project-open="ner-landslide">NER Landslide AI</button></li>
+          <li><button type="button" class="footer-link-btn" data-project-open="aqi-analysis">AQI &amp; Economy EDA</button></li>
+          <li><button type="button" class="footer-link-btn" data-project-open="sales-dashboard">Power BI &amp; Excel</button></li>
+          <li><button type="button" class="footer-link-btn" data-project-open="hospital-sql">SQL &amp; MySQL Systems</button></li>
+        </ul>
       </div>
 
-      <div class="modal-body">
-        <div class="resume-sheet">
-          <div class="cv-header">
-            <h1 class="cv-name">TIRTH PATEL</h1>
-            <p class="cv-subtitle">AI/ML &amp; DATA SCIENCE</p>
-            <div class="cv-contact-line">
-              <a href="mailto:tirthpatel622@gmail.com">tirthpatel622@gmail.com</a> · 
-              <span>+91 96386 36364</span> · 
-              <span>Ahmedabad, Gujarat</span> · 
-              <a href="http://www.linkedin.com/in/patel-tirth-421b9a34a" target="_blank" rel="noopener noreferrer">LinkedIn</a> · 
-              <a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-
-          <div class="cv-section">
-            <h3 class="cv-section-title">SUMMARY</h3>
-            <p class="cv-p">
-              B.Tech Computer Engineering student specializing in AI/ML, data science, Python, SQL, and data analysis. Experienced in data cleaning, EDA, statistical analysis, and supervised learning with Scikit-learn. Built Power BI dashboards for KPI tracking. Eager to contribute to AI/ML and Data Science teams by turning raw data into actionable insights.
-            </p>
-          </div>
-
-          <div class="cv-section">
-            <h3 class="cv-section-title">TECHNICAL SKILLS</h3>
-            <p class="cv-p">
-              <strong>Data Analysis:</strong> Data Cleaning, Data Wrangling, EDA, Statistical Analysis, Pandas, NumPy, Excel (Pivot Tables, VLOOKUP, Charts)<br>
-              <strong>Machine Learning:</strong> Supervised Learning, Regression, Classification, Scikit-learn, Model Evaluation, Feature Engineering, XGBoost<br>
-              <strong>AI &amp; Computer Vision:</strong> YOLOv8, OpenCV, Generative AI, LLM APIs (Groq), LangChain, Geospatial Data (Rasterio)<br>
-              <strong>Visualization:</strong> Matplotlib, Seaborn, Power BI, KPI Dashboards, Business Intelligence, Leaflet (GIS Maps)<br>
-              <strong>Programming &amp; Databases:</strong> Python, SQL, MySQL, Relational Databases, SQL Joins, Subqueries, Aggregations<br>
-              <strong>Deployment &amp; Tools:</strong> FastAPI, REST APIs, Docker, Vercel, Hugging Face, Git/GitHub, Jupyter Notebook, Google Colab, VS Code
-            </p>
-          </div>
-
-          <div class="cv-section">
-            <h3 class="cv-section-title">PROJECT EXPERIENCE</h3>
-            
-            <!-- Project 1 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>NER AI Landslide Early Warning System</strong>
-                  <span class="cv-tech-stack"> — Python | FastAPI | Machine Learning | YOLOv8 | GenAI</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/NER-Landslide-Early-Warning-System" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Built an AI early-warning platform predicting landslide risk across 8 North Eastern Indian states from rainfall, soil moisture, terrain, and land-cover features using ML; served via FastAPI with an interactive Leaflet GIS map.</li>
-                <li>Integrated YOLOv8 hazard detection on field images, live weather data, Groq LLM multilingual alerts, and automated Email/SMS (Twilio) alerts for HIGH/CRITICAL risk; deployed on Vercel with models on Hugging Face.</li>
-              </ul>
-            </div>
-
-            <!-- Project 2 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>AQI Analysis</strong>
-                  <span class="cv-tech-stack"> — Python | Pandas | Matplotlib | Seaborn</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/AQI_Analysis" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Analysed 9,000+ air quality records (2004–2005) to identify pollution trends, seasonal AQI patterns, and key pollutant correlations; built interactive Matplotlib/Seaborn visualizations for environmental monitoring.</li>
-              </ul>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>India Economy Analysis</strong>
-                  <span class="cv-tech-stack"> — Python | EDA | Statistical Analysis</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/India-economy_analysis_project" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Performed EDA and statistical analysis on 12 years of economic data (2011–2023) covering GDP growth, inflation, and sector-wise trends; developed KPI dashboards for business and policy decision-making.</li>
-              </ul>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>Diabetes Trend Analysis</strong>
-                  <span class="cv-tech-stack"> — Excel | Pivot Tables | Dashboards</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/diabetes_trend_analysis_excel" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Cleaned and analysed a healthcare dataset of 250,000+ patient records to identify diabetes risk patterns; built Pivot Table dashboards and charts for stakeholder health-insight reporting.</li>
-              </ul>
-            </div>
-
-            <!-- Project 5 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>Sales Analysis Dashboard</strong>
-                  <span class="cv-tech-stack"> — Power BI | KPI Tracking | BI</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/sales-project" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Built an end-to-end interactive Power BI dashboard tracking 10+ KPIs across product categories, regions, and time periods, applying data cleaning and wrangling for stakeholder decision-making.</li>
-              </ul>
-            </div>
-
-            <!-- Project 6 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>Crop Recommendation Dashboard</strong>
-                  <span class="cv-tech-stack"> — Power BI | Agricultural Data</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/crop_recommendation_powerbi" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Developed a data-driven BI dashboard recommending optimal crops based on environmental and soil factors, visualizing key variables to support data-driven farming decisions.</li>
-              </ul>
-            </div>
-
-            <!-- Project 7 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>Hospital Management System</strong>
-                  <span class="cv-tech-stack"> — SQL | MySQL | Relational Databases</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/SQL_FINAL_EXAM" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Extracted, aggregated, and analysed relational hospital data across 5+ linked tables using advanced SQL joins, subqueries, and aggregations to solve operational business problems.</li>
-              </ul>
-            </div>
-
-            <!-- Project 8 -->
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <div>
-                  <strong>World Happiness Analysis</strong>
-                  <span class="cv-tech-stack"> — Python | Jupyter | EDA | Data Visualization</span>
-                </div>
-                <a href="https://github.com/Tirthdeveloper/World-Happiness-Analysis" target="_blank" rel="noopener noreferrer" class="cv-git-link">GitHub ↗</a>
-              </div>
-              <ul class="cv-bullets">
-                <li>Performed EDA on the World Happiness Report to analyse how GDP, social support, life expectancy, freedom, and corruption drive happiness scores.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cv-section">
-            <h3 class="cv-section-title">EDUCATION</h3>
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>B.Tech in Computer Science &amp; Engineering</strong>
-                <span class="cv-item-date">2024 — 2028 (Expected)</span>
-              </div>
-              <div class="cv-inst">Gandhinagar Institute Of Technology, Gandhinagar, Gujarat</div>
-            </div>
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>Higher Secondary Certificate — Science</strong>
-                <span class="cv-item-date">2024</span>
-              </div>
-              <div class="cv-inst">Narayan Vidhyalay</div>
-            </div>
-          </div>
-
-          <div class="cv-section">
-            <h3 class="cv-section-title">CERTIFICATIONS &amp; ACHIEVEMENTS</h3>
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>Advanced Training in Data Science &amp; AI/ML</strong>
-                <span class="cv-item-date">Jul 2025 — Sep 2026</span>
-              </div>
-              <div class="cv-inst">Red &amp; White Skill Education, Ahmedabad</div>
-              <ul class="cv-bullets">
-                <li>20+ hands-on projects: Python, SQL, EDA, Statistical Analysis, Power BI, Supervised ML</li>
-              </ul>
-            </div>
-            <div class="cv-item">
-              <div class="cv-item-header">
-                <strong>Certificate of Training Completion — Data Science</strong>
-                <span class="cv-item-date">Sep 2025 — Oct 2025</span>
-              </div>
-              <div class="cv-inst">Acmegrade &amp; IIT Delhi Rendezvous</div>
-            </div>
-          </div>
-        </div>
+      <div class="footer-col">
+        <p class="footer-col-title">NAVIGATE</p>
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#workbench">Workbench</a></li>
+          <li><a href="#story">My story</a></li>
+          <li><a href="#certifications">Credentials</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-resume-btn">Resume</button></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </div>
 
-      <div class="modal-footer">
-        <a href="Tirth_Patel_Resume_AIML.pdf" download="Tirth_Patel_Resume_AIML.pdf" class="btn-primary-glow" id="download-pdf-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>DOWNLOAD PDF</span>
-        </a>
-        <a href="Tirth_Patel_Resume_AIML.docx" download="Tirth_Patel_Resume_AIML.docx" class="btn-outline-cyber" id="download-docx-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          <span>DOWNLOAD DOCX</span>
-        </a>
-        <button id="download-cv-btn" class="footer-ghost-btn" title="Print or save as PDF">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          <span>PRINT</span>
-        </button>
+      <div class="footer-col">
+        <p class="footer-col-title">CONNECT</p>
+        <ul class="footer-links">
+          <li>Ahmedabad, IN · IST</li>
+          <li><a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer">GitHub · Tirthdeveloper</a></li>
+          <li><a href="http://www.linkedin.com/in/patel-tirth-421b9a34a" target="_blank" rel="noopener noreferrer">LinkedIn · Tirth Patel</a></li>
+          <li><a href="mailto:tirthpatel622@gmail.com">tirthpatel622@gmail.com</a></li>
+          <li><a href="tel:+919638636364">+91 96386 36364</a></li>
+        </ul>
       </div>
     </div>
+
+    <div class="footer-watermark" aria-hidden="true">Tirth Patel</div>
+
+    <div class="container footer-bottom-line">
+      <span>© 2026 Tirth Patel · Ahmedabad, IN</span>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right Concierge & Back-to-Top -->
+  <div class="floating-controls" aria-label="Concierge and scroll controls">
+    <button type="button" id="concierge-fab" class="concierge-pill">
+      <span class="concierge-dot" aria-hidden="true"></span>
+      <span>Tirth-AI · Concierge</span>
+    </button>
+    <a href="#hero" class="top-circle-btn" aria-label="Back to top">↑</a>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <!-- DIALOG 1: Project Deep-Dive Pop-Up -->
+  <dialog id="project-dialog" closedby="any" aria-labelledby="project-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span id="project-dialog-eyebrow" class="dialog-eyebrow">CASE STUDY</span>
+          <h2 id="project-dialog-title" class="dialog-title">Project Details</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close project modal">✕</button>
+        </form>
+      </header>
+      <div class="dialog-body modal-stack">
+        <p id="project-dialog-summary" class="modal-summary"></p>
+        <div id="project-dialog-metrics" class="wb-metrics"></div>
+        <div class="modal-block">
+          <h3 class="modal-heading">Pipeline Flow</h3>
+          <div id="project-dialog-pipeline" class="pipeline-strip"></div>
+        </div>
+        <div class="modal-block">
+          <h3 class="modal-heading">Key Highlights</h3>
+          <ul id="project-dialog-highlights" class="modal-list"></ul>
+        </div>
+        <div class="modal-block">
+          <h3 class="modal-heading">Stack</h3>
+          <ul id="project-dialog-tags" class="ref-tags"></ul>
+        </div>
+      </div>
+      <footer class="dialog-footer">
+        <a id="project-dialog-github" href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer" class="pill-btn pill-ivory btn-sm">Open GitHub ↗</a>
+        <form method="dialog"><button type="submit" value="close" class="pill-btn pill-outline btn-sm">Close</button></form>
+      </footer>
+    </div>
+  </dialog>
 
-  <!-- Scripts -->
+  <!-- DIALOG 2: Developer I-Card (Ability Card Pop-Up) -->
+  <dialog id="ability-dialog" closedby="any" aria-labelledby="ability-dialog-title">
+    <div class="dialog-shell icard-modal-shell">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow">VERIFIED ENGINEER PASS // ID: TP-2026-AIML</span>
+          <h2 id="ability-dialog-title" class="dialog-title">Tirth Patel — Developer I-Card</h2>
+        </div>
+        <div class="icard-header-actions">
+          <button type="button" id="icard-flip-btn" class="pill-btn pill-outline btn-sm" aria-pressed="false">Flip to Back ↻</button>
+          <form method="dialog">
+            <button type="submit" value="close" class="dialog-close-btn" aria-label="Close ability I-card">✕</button>
+          </form>
+        </div>
+      </header>
+
+      <div class="dialog-body icard-dialog-body">
+        <div class="icard-lanyard-wrap">
+          <div class="icard-strap" aria-hidden="true"><span>TIRTH · AI/ML</span></div>
+          <div class="icard-clip" aria-hidden="true"></div>
+        </div>
+
+        <div id="icard-stage" class="icard-stage">
+          <div id="icard-card" class="icard-card">
+            <!-- FRONT FACE -->
+            <div id="icard-front" class="icard-face icard-front">
+              <div class="icard-holo" aria-hidden="true"></div>
+              <div class="icard-slot" aria-hidden="true"></div>
+
+              <div class="icard-top-bar">
+                <div class="icard-org">
+                  <span class="icard-badge-mark" aria-hidden="true">TP</span>
+                  <div>
+                    <span class="icard-org-title">TIRTH PATEL</span>
+                    <span class="icard-org-sub">AI/ML &amp; DATA SCIENCE</span>
+                  </div>
+                </div>
+                <span class="icard-status">
+                  <span class="avail-dot" aria-hidden="true"></span>
+                  <span>OPEN TO ROLES</span>
+                </span>
+              </div>
+
+              <div class="icard-body-grid">
+                <div class="icard-photo-col">
+                  <div class="icard-photo-frame">
+                    <img
+                      src="assets/tirth-patel.jpg"
+                      alt="I-Card portrait of Tirth Patel"
+                      width="1200"
+                      height="1599"
+                      decoding="async"
+                    />
+                  </div>
+                  <span class="icard-id-code">ID // TP-2026-AIML</span>
+                </div>
+
+                <div class="icard-info-col">
+                  <div class="icard-field">
+                    <span class="icard-k">ROLE TRACK</span>
+                    <span class="icard-v">AI / ML &amp; Data Science Engineer</span>
+                  </div>
+                  <div class="icard-field">
+                    <span class="icard-k">INSTITUTE</span>
+                    <span class="icard-v">Gandhinagar Institute Of Technology (2024–2028)</span>
+                  </div>
+                  <div class="icard-field">
+                    <span class="icard-k">LOCATION</span>
+                    <span class="icard-v">Ahmedabad / Gandhinagar, Gujarat</span>
+                  </div>
+                  <div class="icard-field">
+                    <span class="icard-k">VERIFIED METRICS</span>
+                    <span class="icard-v icard-gold">8+ Projects · 20+ Builds · 94.6% Model Acc · 250K+ Rows</span>
+                  </div>
+
+                  <ul class="ref-tags">
+                    <li>Python</li>
+                    <li>SQL / MySQL</li>
+                    <li>Scikit-learn</li>
+                    <li>XGBoost</li>
+                    <li>YOLOv8</li>
+                    <li>Power BI</li>
+                    <li>FastAPI</li>
+                    <li>Groq GenAI</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="icard-bottom-bar">
+                <div class="icard-barcode" aria-hidden="true"></div>
+                <span class="icard-sign">tirthpatel622@gmail.com</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div id="icard-back" class="icard-face icard-back" aria-hidden="true">
+              <div class="icard-magstripe" aria-hidden="true"></div>
+              <div class="icard-back-head">
+                <span class="modal-heading">VERIFIED TECHNICAL CAPABILITIES (6 DOMAINS)</span>
+                <span class="icard-id-code">GITHUB.COM/TIRTHDEVELOPER</span>
+              </div>
+
+              <div class="ability-grid">
+                <div class="ability-box">
+                  <h3 class="modal-heading">Data Analysis</h3>
+                  <p>Data Cleaning, Data Wrangling, EDA, Statistical Analysis, Pandas, NumPy, Excel (Pivot Tables, VLOOKUP, Charts)</p>
+                </div>
+                <div class="ability-box">
+                  <h3 class="modal-heading">Machine Learning</h3>
+                  <p>Supervised Learning, Regression, Classification, Scikit-learn, Model Evaluation, Feature Engineering, XGBoost</p>
+                </div>
+                <div class="ability-box">
+                  <h3 class="modal-heading">AI &amp; Computer Vision</h3>
+                  <p>YOLOv8, OpenCV, Generative AI, LLM APIs (Groq), LangChain, Geospatial Data (Rasterio)</p>
+                </div>
+                <div class="ability-box">
+                  <h3 class="modal-heading">Visualization &amp; BI</h3>
+                  <p>Matplotlib, Seaborn, Power BI, KPI Dashboards, Business Intelligence, Leaflet (GIS Maps)</p>
+                </div>
+                <div class="ability-box">
+                  <h3 class="modal-heading">Programming &amp; Databases</h3>
+                  <p>Python, SQL, MySQL, Relational Databases, SQL Joins, Subqueries, Aggregations</p>
+                </div>
+                <div class="ability-box">
+                  <h3 class="modal-heading">Deployment &amp; Tools</h3>
+                  <p>FastAPI, REST APIs, Docker, Vercel, Hugging Face, Git/GitHub, Jupyter Notebook, Google Colab, VS Code</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="button" id="ability-to-resume-btn" class="pill-btn pill-ivory btn-sm">Open Full Resume →</button>
+        <a href="Tirth_Patel_Resume_AIML.pdf" download="Tirth_Patel_Resume_AIML.pdf" class="pill-btn pill-outline btn-sm">Download CV</a>
+        <form method="dialog"><button type="submit" value="close" class="pill-btn pill-outline btn-sm">Close</button></form>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: Tirth-AI Concierge Pop-Up -->
+  <dialog id="concierge-dialog" closedby="any" aria-labelledby="concierge-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow">INTERACTIVE ASSISTANT</span>
+          <h2 id="concierge-dialog-title" class="dialog-title">Tirth-AI · Portfolio Concierge</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close Tirth-AI concierge">✕</button>
+        </form>
+      </header>
+      <div class="dialog-body modal-stack">
+        <div id="concierge-chat" class="concierge-chat" aria-live="polite">
+          <div class="chat-msg bot">
+            Hi! I'm <strong>Tirth-AI</strong>. Ask me about Tirth Patel's AI/ML projects, Power BI &amp; SQL systems, education, or how to reach him for interviews.
+          </div>
+        </div>
+        <div class="concierge-prompts">
+          <button type="button" class="prompt-chip" data-ask="top-project">NER Landslide AI details?</button>
+          <button type="button" class="prompt-chip" data-ask="skills">Full tech stack?</button>
+          <button type="button" class="prompt-chip" data-ask="bi-sql">Power BI &amp; SQL work?</button>
+          <button type="button" class="prompt-chip" data-ask="contact">Contact &amp; location?</button>
+        </div>
+      </div>
+      <footer class="dialog-footer">
+        <button type="button" id="concierge-contact-btn" class="pill-btn pill-ivory btn-sm">Open Contact Modal →</button>
+        <form method="dialog"><button type="submit" value="close" class="pill-btn pill-outline btn-sm">Close</button></form>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 4: Contact & Direct Message Pop-Up -->
+  <dialog id="contact-dialog" closedby="any" aria-labelledby="contact-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow">DIRECT CHANNELS</span>
+          <h2 id="contact-dialog-title" class="dialog-title">Connect with Tirth Patel</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close contact modal">✕</button>
+        </form>
+      </header>
+      <div class="dialog-body modal-stack">
+        <div class="contact-quick-row">
+          <div class="contact-pill-box">
+            <span class="contact-k">EMAIL</span>
+            <a href="mailto:tirthpatel622@gmail.com" class="contact-v">tirthpatel622@gmail.com</a>
+            <button type="button" class="copy-mini-btn" data-copy="tirthpatel622@gmail.com">Copy</button>
+          </div>
+          <div class="contact-pill-box">
+            <span class="contact-k">PHONE</span>
+            <a href="tel:+919638636364" class="contact-v">+91 96386 36364</a>
+            <button type="button" class="copy-mini-btn" data-copy="+91 96386 36364">Copy</button>
+          </div>
+        </div>
+
+        <form id="contact-form" class="modal-form" novalidate>
+          <div class="form-2col">
+            <div class="form-field">
+              <label for="contact-name">Your Name *</label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" required minlength="2" aria-describedby="name-error" />
+              <span id="name-error" class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email Address *</label>
+              <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-describedby="email-error" />
+              <span id="email-error" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contact-subject">Subject *</label>
+            <input type="text" id="contact-subject" name="subject" required minlength="3" aria-describedby="subject-error" />
+            <span id="subject-error" class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" name="message" rows="3" required minlength="10" aria-describedby="message-error"></textarea>
+            <span id="message-error" class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="form-submit-line">
+            <button type="submit" class="pill-btn pill-ivory btn-sm">Send via Email App →</button>
+            <span id="form-status" class="form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 5: Resume Viewer Pop-Up -->
+  <dialog id="resume-dialog" closedby="any" aria-labelledby="resume-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-eyebrow">TIRTH_PATEL_RESUME_AIML.PDF</span>
+          <h2 id="resume-dialog-title" class="dialog-title">Tirth Patel — AI/ML &amp; Data Science</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close resume viewer">✕</button>
+        </form>
+      </header>
+      <div class="dialog-body modal-stack">
+        <div class="cv-top">
+          <h3 class="cv-name">TIRTH PATEL</h3>
+          <p class="cv-role">AI/ML &amp; Data Science</p>
+          <p class="cv-links">
+            <a href="mailto:tirthpatel622@gmail.com">tirthpatel622@gmail.com</a> · +91 96386 36364 · Ahmedabad, Gujarat ·
+            <a href="http://www.linkedin.com/in/patel-tirth-421b9a34a" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://github.com/Tirthdeveloper" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </p>
+        </div>
+        <div class="modal-block">
+          <h4 class="modal-heading">SUMMARY</h4>
+          <p>B.Tech Computer Engineering student specializing in AI/ML, data science, Python, SQL, and data analysis. Experienced in data cleaning, EDA, statistical analysis, and supervised learning with Scikit-learn. Built Power BI dashboards for KPI tracking.</p>
+        </div>
+        <div class="modal-block">
+          <h4 class="modal-heading">PROJECT EXPERIENCE</h4>
+          <ul class="modal-list">
+            <li><strong>NER AI Landslide Early Warning System</strong> — Python | FastAPI | ML | YOLOv8 | GenAI (8 NE states, Leaflet GIS, Groq &amp; Twilio alerts, Vercel + Hugging Face)</li>
+            <li><strong>AQI Analysis</strong> — Python | Pandas | Matplotlib | Seaborn (9,000+ air quality records)</li>
+            <li><strong>India Economy Analysis</strong> — Python | EDA | Statistical Analysis (12 years GDP &amp; inflation 2011–2023)</li>
+            <li><strong>Diabetes Trend Analysis</strong> — Excel | Pivot Tables | Dashboards (250,000+ patient records)</li>
+            <li><strong>Sales Analysis Dashboard</strong> — Power BI | KPI Tracking (10+ KPIs)</li>
+            <li><strong>Crop Recommendation Dashboard</strong> — Power BI | Agricultural Data</li>
+            <li><strong>Hospital Management System</strong> — SQL | MySQL | Relational Databases (5+ linked tables)</li>
+            <li><strong>World Happiness Analysis</strong> — Python | Jupyter | EDA</li>
+          </ul>
+        </div>
+        <div class="modal-block">
+          <h4 class="modal-heading">EDUCATION &amp; CERTIFICATIONS</h4>
+          <p><strong>B.Tech in Computer Science &amp; Engineering</strong> (2024 – 2028) — Gandhinagar Institute Of Technology</p>
+          <p><strong>Higher Secondary Certificate – Science</strong> (2024) — Narayan Vidhyalay</p>
+          <p><strong>Advanced Training in Data Science &amp; AI/ML</strong> — Red &amp; White Skill Education (Jul 2025 – Sep 2026)</p>
+          <p><strong>Certificate of Training Completion – Data Science</strong> — Acmegrade &amp; IIT Delhi Rendezvous (Sep – Oct 2025)</p>
+        </div>
+      </div>
+      <footer class="dialog-footer">
+        <a href="Tirth_Patel_Resume_AIML.pdf" download="Tirth_Patel_Resume_AIML.pdf" class="pill-btn pill-ivory btn-sm">Download PDF</a>
+        <a href="Tirth_Patel_Resume_AIML.docx" download="Tirth_Patel_Resume_AIML.docx" class="pill-btn pill-outline btn-sm">Download DOCX</a>
+        <button type="button" id="print-resume-btn" class="pill-btn pill-outline btn-sm">Print</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Toast Live Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
   <script src="main.js"></script>
 </body>
 </html>
