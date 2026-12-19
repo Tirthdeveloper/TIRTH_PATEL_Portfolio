@@ -964,9 +964,18 @@
     resumeDialog?.showModal();
   });
 
-  /* Concierge & Contact triggers */
-  ['concierge-fab', 'cta-ai-btn'].forEach((id) => {
+  /* About Tirth, Skills & Contact triggers */
+  ['concierge-fab', 'cta-about-btn'].forEach((id) => {
     document.getElementById(id)?.addEventListener('click', () => conciergeDialog?.showModal());
+  });
+  document.getElementById('cta-skills-btn')?.addEventListener('click', () => {
+    abilityDialog?.showModal();
+    setIcardFlip(true);
+  });
+  document.getElementById('concierge-skills-btn')?.addEventListener('click', async () => {
+    await closeTopLayer(conciergeDialog);
+    abilityDialog?.showModal();
+    setIcardFlip(true);
   });
   document.getElementById('cta-contact-btn')?.addEventListener('click', () => contactDialog?.showModal());
   document.getElementById('concierge-contact-btn')?.addEventListener('click', async () => {
@@ -1259,25 +1268,29 @@
   });
 
   /* --------------------------------------------------------------------------
-     10. Tirth-AI Concierge Quick Answers
+     10. About Tirth, Skills & Contact Quick Guide
   -------------------------------------------------------------------------- */
   const conciergeChat = document.getElementById('concierge-chat');
   const AI_ANSWERS = {
+    about: {
+      q: 'About Tirth Patel',
+      a: 'Tirth Patel is a B.Tech Computer Science & Engineering student (2024–2028) at Gandhinagar Institute Of Technology specializing in AI/ML, Data Science, Python, SQL, and Power BI. He completed Data Science & AI/ML training at Red & White Skill Education (20+ projects) and Acmegrade & IIT Delhi Rendezvous.'
+    },
     'top-project': {
-      q: 'Tell me about NER Landslide AI.',
+      q: 'NER Landslide AI Project',
       a: 'Tirth built the NER AI Landslide Early Warning System predicting landslide risk across 8 North Eastern Indian states using rainfall, soil moisture, terrain, and land-cover features. It runs on FastAPI with an interactive Leaflet GIS map, YOLOv8 hazard detection, Groq LLM multilingual alerts, and Twilio Email/SMS dispatch (deployed on Vercel & Hugging Face).'
     },
     skills: {
-      q: 'What is Tirth’s full tech stack?',
-      a: 'Python, SQL (MySQL), Pandas, NumPy, Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq LLM APIs, LangChain, Rasterio, Power BI, Matplotlib, Seaborn, Leaflet GIS, FastAPI, Docker, Vercel, Hugging Face, and Git/GitHub.'
+      q: 'Tirth Skills & Tech Stack',
+      a: 'Python, SQL (MySQL), Pandas, NumPy, EDA, Excel (Pivot Tables, VLOOKUP), Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq LLM APIs, LangChain, Rasterio, Power BI, Matplotlib, Seaborn, Leaflet GIS, FastAPI, Docker, Vercel, Hugging Face, and Git/GitHub.'
     },
     'bi-sql': {
-      q: 'Show Power BI, Excel & SQL work.',
-      a: 'He built a 10+ KPI Sales Analysis Power BI dashboard, a Crop Recommendation Power BI dashboard, a 250,000+ record Diabetes Trend Excel Pivot dashboard, and a 5+ table MySQL Hospital Management System using advanced joins and subqueries.'
+      q: 'Power BI, Excel & SQL Work',
+      a: 'Built a 10+ KPI Sales Analysis Power BI dashboard, a Crop Recommendation Power BI dashboard, a 250,000+ record Diabetes Trend Excel Pivot dashboard, and a 5+ table MySQL Hospital Management System using advanced joins and subqueries.'
     },
     contact: {
-      q: 'How can I contact Tirth?',
-      a: 'Email: tirthpatel622@gmail.com | Phone: +91 96386 36364 | Location: Ahmedabad / Gandhinagar, Gujarat. Click "Open Contact Modal" below to send a message right away.'
+      q: 'Contact to Tirth',
+      a: 'Email: tirthpatel622@gmail.com | Phone: +91 96386 36364 | Location: Ahmedabad / Gandhinagar, Gujarat. Click "Contact to Tirth →" below to send a message right away.'
     }
   };
 

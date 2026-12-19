@@ -597,8 +597,9 @@
             <span>Resume</span>
             <span class="pill-circle" aria-hidden="true">→</span>
           </button>
-          <button type="button" id="cta-contact-btn" class="pill-btn pill-outline">Contact</button>
-          <button type="button" id="cta-ai-btn" class="pill-btn pill-outline">Ask Tirth-AI</button>
+          <button type="button" id="cta-about-btn" class="pill-btn pill-outline">About Tirth</button>
+          <button type="button" id="cta-skills-btn" class="pill-btn pill-outline">Tirth Skills</button>
+          <button type="button" id="cta-contact-btn" class="pill-btn pill-outline">Contact to Tirth</button>
         </div>
       </div>
     </section>
@@ -649,11 +650,11 @@
     </div>
   </footer>
 
-  <!-- Floating Bottom-Right Concierge & Back-to-Top -->
-  <div class="floating-controls" aria-label="Concierge and scroll controls">
+  <!-- Floating Bottom-Right Quick Info & Back-to-Top -->
+  <div class="floating-controls" aria-label="Quick profile and scroll controls">
     <button type="button" id="concierge-fab" class="concierge-pill">
       <span class="concierge-dot" aria-hidden="true"></span>
-      <span>Tirth-AI · Concierge</span>
+      <span>About Tirth · Skills</span>
     </button>
     <a href="#hero" class="top-circle-btn" aria-label="Back to top">↑</a>
   </div>
@@ -834,33 +835,35 @@
     </div>
   </dialog>
 
-  <!-- DIALOG 3: Tirth-AI Concierge Pop-Up -->
+  <!-- DIALOG 3: About Tirth, Skills & Contact Pop-Up -->
   <dialog id="concierge-dialog" closedby="any" aria-labelledby="concierge-dialog-title">
     <div class="dialog-shell">
       <header class="dialog-header">
         <div>
-          <span class="dialog-eyebrow">INTERACTIVE ASSISTANT</span>
-          <h2 id="concierge-dialog-title" class="dialog-title">Tirth-AI · Portfolio Concierge</h2>
+          <span class="dialog-eyebrow">PROFILE GUIDE // TIRTH PATEL</span>
+          <h2 id="concierge-dialog-title" class="dialog-title">About Tirth · Skills &amp; Contact</h2>
         </div>
         <form method="dialog">
-          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close Tirth-AI concierge">✕</button>
+          <button type="submit" value="close" class="dialog-close-btn" aria-label="Close About Tirth dialog">✕</button>
         </form>
       </header>
       <div class="dialog-body modal-stack">
         <div id="concierge-chat" class="concierge-chat" aria-live="polite">
           <div class="chat-msg bot">
-            Hi! I'm <strong>Tirth-AI</strong>. Ask me about Tirth Patel's AI/ML projects, Power BI &amp; SQL systems, education, or how to reach him for interviews.
+            Explore quick highlights on <strong>About Tirth</strong>, <strong>Tirth Skills</strong>, featured AI/ML &amp; BI projects, or jump straight to <strong>Contact to Tirth</strong>.
           </div>
         </div>
         <div class="concierge-prompts">
-          <button type="button" class="prompt-chip" data-ask="top-project">NER Landslide AI details?</button>
-          <button type="button" class="prompt-chip" data-ask="skills">Full tech stack?</button>
-          <button type="button" class="prompt-chip" data-ask="bi-sql">Power BI &amp; SQL work?</button>
-          <button type="button" class="prompt-chip" data-ask="contact">Contact &amp; location?</button>
+          <button type="button" class="prompt-chip" data-ask="about">About Tirth</button>
+          <button type="button" class="prompt-chip" data-ask="skills">Tirth Skills</button>
+          <button type="button" class="prompt-chip" data-ask="top-project">NER Landslide AI</button>
+          <button type="button" class="prompt-chip" data-ask="bi-sql">Power BI &amp; SQL</button>
+          <button type="button" class="prompt-chip" data-ask="contact">Contact to Tirth</button>
         </div>
       </div>
       <footer class="dialog-footer">
-        <button type="button" id="concierge-contact-btn" class="pill-btn pill-ivory btn-sm">Open Contact Modal →</button>
+        <button type="button" id="concierge-skills-btn" class="pill-btn pill-outline btn-sm">Tirth Skills (I-Card) →</button>
+        <button type="button" id="concierge-contact-btn" class="pill-btn pill-ivory btn-sm">Contact to Tirth →</button>
         <form method="dialog"><button type="submit" value="close" class="pill-btn pill-outline btn-sm">Close</button></form>
       </footer>
     </div>
