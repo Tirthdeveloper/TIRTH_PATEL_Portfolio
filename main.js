@@ -1289,8 +1289,8 @@
       a: 'Built a 10+ KPI Sales Analysis Power BI dashboard, a Crop Recommendation Power BI dashboard, a 250,000+ record Diabetes Trend Excel Pivot dashboard, and a 5+ table MySQL Hospital Management System using advanced joins and subqueries.'
     },
     contact: {
-      q: 'Contact to Tirth',
-      a: 'Email: tirthpatel622@gmail.com | Phone: +91 96386 36364 | Location: Ahmedabad / Gandhinagar, Gujarat. Click "Contact to Tirth →" below to send a message right away.'
+      q: 'Email & Phone Details',
+      a: 'Email: tirthpatel622@gmail.com | Phone: +91 96386 36364 | Location: Ahmedabad / Gandhinagar, Gujarat. Click "Open Contact Form →" below to send a message right away.'
     }
   };
 
