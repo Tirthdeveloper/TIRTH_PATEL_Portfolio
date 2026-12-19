@@ -729,7 +729,7 @@
       rgba(0, 0, 0, 0.72) 45%,
       transparent 78%
     );
-    transition: opacity 0.35s ease;
+    transition: opacity 0.55s ease;
   }
 
   .portrait-stage.is-coloring .hero-portrait-color {
@@ -1275,7 +1275,7 @@
   .story-item {
     position: relative;
     opacity: 0.5;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.55s ease;
   }
 
   .story-item.is-active {

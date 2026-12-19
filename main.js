@@ -242,6 +242,7 @@
     let currY = 50;
     let activeColor = false;
     let colorRaf = null;
+    let colorHoldTimer = null;
 
     const tickColorMask = () => {
       currX += (targetX - currX) * 0.22;
@@ -266,23 +267,45 @@
       targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
     };
 
-    portraitStage.addEventListener('pointerenter', (e) => {
+    const activateColor = (e, autoFadeAfter2s) => {
+      window.clearTimeout(colorHoldTimer);
       updateTargetFromEvent(e);
       currX = targetX;
       currY = targetY;
       activeColor = true;
       portraitStage.classList.add('is-coloring');
       if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
+      if (autoFadeAfter2s) {
+        colorHoldTimer = window.setTimeout(() => {
+          activeColor = false;
+          portraitStage.classList.remove('is-coloring');
+        }, 2000);
+      }
+    };
+
+    portraitStage.addEventListener('pointerenter', (e) => {
+      activateColor(e, e.pointerType !== 'mouse');
+    });
+
+    portraitStage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') {
+        activateColor(e, true);
+      }
     });
 
     portraitStage.addEventListener('pointermove', (e) => {
+      window.clearTimeout(colorHoldTimer);
       updateTargetFromEvent(e);
+      portraitStage.classList.add('is-coloring');
       if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
     });
 
     portraitStage.addEventListener('pointerleave', () => {
       activeColor = false;
-      portraitStage.classList.remove('is-coloring');
+      window.clearTimeout(colorHoldTimer);
+      colorHoldTimer = window.setTimeout(() => {
+        portraitStage.classList.remove('is-coloring');
+      }, 2000);
     });
   }
 
