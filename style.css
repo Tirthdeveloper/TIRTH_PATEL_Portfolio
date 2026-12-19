@@ -699,41 +699,21 @@
     mask-image: linear-gradient(to top, transparent 0%, #000 22%);
   }
 
-  .hero-portrait-img,
-  .hero-portrait-color {
+  .hero-portrait-img {
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
     object-position: center 16%;
-  }
-
-  .hero-portrait-img {
     filter: grayscale(100%) contrast(1.06) brightness(0.92);
   }
 
-  .hero-portrait-color {
+  .hero-portrait-canvas {
     position: absolute;
     inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
     pointer-events: none;
-    opacity: 0;
-    filter: saturate(1.25) contrast(1.06) brightness(1.02);
-    -webkit-mask-image: radial-gradient(
-      circle var(--spread-r, 145px) at var(--px, 50%) var(--py, 50%),
-      #000 0%,
-      rgba(0, 0, 0, 0.72) 45%,
-      transparent 78%
-    );
-    mask-image: radial-gradient(
-      circle var(--spread-r, 145px) at var(--px, 50%) var(--py, 50%),
-      #000 0%,
-      rgba(0, 0, 0, 0.72) 45%,
-      transparent 78%
-    );
-    transition: opacity 0.55s ease;
-  }
-
-  .portrait-stage.is-coloring .hero-portrait-color {
-    opacity: 1;
+    filter: saturate(1.26) contrast(1.06) brightness(1.02);
   }
 
   .ability-pill {

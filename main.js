@@ -232,97 +232,167 @@
   });
 
   /* --------------------------------------------------------------------------
-     2b. Portrait Cursor-Spread Color Reveal (keeps base photo dark/monochrome)
+     2b. Portrait Cursor Paint-Trail Color Reveal (each spot stays colored 2s)
   -------------------------------------------------------------------------- */
   const portraitStage = document.getElementById('portrait-stage');
-  if (portraitStage && !prefersReducedMotion) {
-    let targetX = 50;
-    let targetY = 44;
-    let currX = 50;
-    let currY = 44;
-    let targetR = 185;
-    let currR = 185;
-    let activeColor = false;
-    let colorRaf = null;
-    let colorHoldTimer = null;
+  const portraitImg = document.getElementById('hero-portrait-img');
+  const portraitCanvas = document.getElementById('portrait-color-canvas');
 
-    const tickColorMask = () => {
-      currX += (targetX - currX) * 0.18;
-      currY += (targetY - currY) * 0.18;
-      currR += (targetR - currR) * 0.12;
-      portraitStage.style.setProperty('--px', `${currX.toFixed(2)}%`);
-      portraitStage.style.setProperty('--py', `${currY.toFixed(2)}%`);
-      portraitStage.style.setProperty('--spread-r', `${currR.toFixed(0)}px`);
+  if (portraitStage && portraitImg && portraitCanvas && !prefersReducedMotion) {
+    const ctx = portraitCanvas.getContext('2d');
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
 
-      const settled =
-        Math.abs(targetX - currX) < 0.15 &&
-        Math.abs(targetY - currY) < 0.15 &&
-        Math.abs(targetR - currR) < 0.5;
+    if (ctx && maskCtx) {
+      const TRAIL_DURATION_MS = 2000;
+      const HOLD_MS = 1200;
+      const stamps = [];
+      let trailRaf = null;
+      let lastPt = null;
+      let cssW = 0;
+      let cssH = 0;
 
-      if (!activeColor && settled) {
-        colorRaf = null;
-        return;
-      }
-      colorRaf = requestAnimationFrame(tickColorMask);
-    };
+      const sizeCanvases = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cssW = portraitStage.clientWidth;
+        cssH = portraitStage.clientHeight;
+        if (!cssW || !cssH) return;
+        const w = Math.round(cssW * dpr);
+        const h = Math.round(cssH * dpr);
+        if (portraitCanvas.width !== w || portraitCanvas.height !== h) {
+          portraitCanvas.width = w;
+          portraitCanvas.height = h;
+          maskCanvas.width = w;
+          maskCanvas.height = h;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+      };
 
-    const updateTargetFromEvent = (e) => {
-      const rect = portraitStage.getBoundingClientRect();
-      targetX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-      targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    };
+      sizeCanvases();
+      window.addEventListener('resize', sizeCanvases, { passive: true });
 
-    const holdColorFor2Seconds = () => {
-      window.clearTimeout(colorHoldTimer);
-      // Keep the color glow centered over the portrait during the 2s after-leave linger
-      targetX = Math.max(24, Math.min(76, targetX));
-      targetY = Math.max(22, Math.min(72, targetY));
-      targetR = 320;
-      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
+      const addStamp = (x, y, r) => {
+        const now = performance.now();
+        stamps.push({ x, y, r, bornAt: now });
+        if (stamps.length > 260) stamps.shift();
+      };
 
-      colorHoldTimer = window.setTimeout(() => {
-        activeColor = false;
-        portraitStage.classList.remove('is-coloring');
-      }, 2000);
-    };
+      const addTrailTo = (x, y, r) => {
+        if (!lastPt) {
+          addStamp(x, y, r);
+          lastPt = { x, y };
+          return;
+        }
+        const dx = x - lastPt.x;
+        const dy = y - lastPt.y;
+        const dist = Math.hypot(dx, dy);
+        const step = 14;
+        if (dist > step) {
+          const steps = Math.min(24, Math.floor(dist / step));
+          for (let i = 1; i <= steps; i += 1) {
+            const t = i / steps;
+            addStamp(lastPt.x + dx * t, lastPt.y + dy * t, r);
+          }
+        } else {
+          addStamp(x, y, r);
+        }
+        lastPt = { x, y };
+      };
 
-    const activateColor = (e, autoFadeAfter2s) => {
-      window.clearTimeout(colorHoldTimer);
-      updateTargetFromEvent(e);
-      currX = targetX;
-      currY = targetY;
-      targetR = autoFadeAfter2s ? 320 : 185;
-      currR = targetR;
-      activeColor = true;
-      portraitStage.classList.add('is-coloring');
-      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
-      if (autoFadeAfter2s) {
-        holdColorFor2Seconds();
-      }
-    };
+      const drawTrail = (now) => {
+        if (!cssW || !cssH) sizeCanvases();
 
-    portraitStage.addEventListener('pointerenter', (e) => {
-      activateColor(e, e.pointerType !== 'mouse');
-    });
+        while (stamps.length && now - stamps[0].bornAt >= TRAIL_DURATION_MS) {
+          stamps.shift();
+        }
 
-    portraitStage.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse') {
-        activateColor(e, true);
-      }
-    });
+        ctx.clearRect(0, 0, cssW, cssH);
 
-    portraitStage.addEventListener('pointermove', (e) => {
-      window.clearTimeout(colorHoldTimer);
-      updateTargetFromEvent(e);
-      targetR = 195;
-      activeColor = true;
-      portraitStage.classList.add('is-coloring');
-      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
-    });
+        if (!stamps.length || !portraitImg.complete || !portraitImg.naturalWidth) {
+          trailRaf = stamps.length ? requestAnimationFrame(drawTrail) : null;
+          return;
+        }
 
-    portraitStage.addEventListener('pointerleave', () => {
-      holdColorFor2Seconds();
-    });
+        maskCtx.clearRect(0, 0, cssW, cssH);
+
+        for (let i = 0; i < stamps.length; i += 1) {
+          const s = stamps[i];
+          const age = now - s.bornAt;
+          let alpha = 1;
+          if (age > HOLD_MS) {
+            const fadeT = (age - HOLD_MS) / (TRAIL_DURATION_MS - HOLD_MS);
+            alpha = Math.max(0, 1 - fadeT * fadeT);
+          }
+          if (alpha <= 0.01) continue;
+
+          const grad = maskCtx.createRadialGradient(s.x, s.y, s.r * 0.12, s.x, s.y, s.r);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(255, 255, 255, ${(alpha * 0.72).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          maskCtx.fillStyle = grad;
+          maskCtx.beginPath();
+          maskCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          maskCtx.fill();
+        }
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(maskCanvas, 0, 0, cssW, cssH);
+        ctx.globalCompositeOperation = 'source-in';
+
+        const imgW = portraitImg.naturalWidth;
+        const imgH = portraitImg.naturalHeight;
+        const scale = Math.max(cssW / imgW, cssH / imgH);
+        const drawW = imgW * scale;
+        const drawH = imgH * scale;
+        const dx = (cssW - drawW) * 0.5;
+        const dy = (cssH - drawH) * 0.16;
+
+        ctx.drawImage(portraitImg, dx, dy, drawW, drawH);
+        ctx.restore();
+
+        trailRaf = requestAnimationFrame(drawTrail);
+      };
+
+      const startTrailLoop = () => {
+        if (!trailRaf) {
+          trailRaf = requestAnimationFrame(drawTrail);
+        }
+      };
+
+      const getLocalXY = (e) => {
+        const rect = portraitStage.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      };
+
+      portraitStage.addEventListener('pointerenter', (e) => {
+        const pt = getLocalXY(e);
+        lastPt = pt;
+        addStamp(pt.x, pt.y, e.pointerType === 'mouse' ? 88 : 125);
+        startTrailLoop();
+      });
+
+      portraitStage.addEventListener('pointerdown', (e) => {
+        const pt = getLocalXY(e);
+        lastPt = pt;
+        addStamp(pt.x, pt.y, e.pointerType === 'mouse' ? 95 : 135);
+        startTrailLoop();
+      });
+
+      portraitStage.addEventListener('pointermove', (e) => {
+        const pt = getLocalXY(e);
+        addTrailTo(pt.x, pt.y, e.pointerType === 'mouse' ? 85 : 120);
+        startTrailLoop();
+      });
+
+      portraitStage.addEventListener('pointerleave', () => {
+        lastPt = null;
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
