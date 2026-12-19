@@ -237,28 +237,33 @@
   const portraitStage = document.getElementById('portrait-stage');
   if (portraitStage && !prefersReducedMotion) {
     let targetX = 50;
-    let targetY = 50;
+    let targetY = 44;
     let currX = 50;
-    let currY = 50;
+    let currY = 44;
+    let targetR = 185;
+    let currR = 185;
     let activeColor = false;
     let colorRaf = null;
     let colorHoldTimer = null;
 
     const tickColorMask = () => {
-      currX += (targetX - currX) * 0.22;
-      currY += (targetY - currY) * 0.22;
+      currX += (targetX - currX) * 0.18;
+      currY += (targetY - currY) * 0.18;
+      currR += (targetR - currR) * 0.12;
       portraitStage.style.setProperty('--px', `${currX.toFixed(2)}%`);
       portraitStage.style.setProperty('--py', `${currY.toFixed(2)}%`);
+      portraitStage.style.setProperty('--spread-r', `${currR.toFixed(0)}px`);
 
-      if (!activeColor && Math.abs(targetX - currX) < 0.1 && Math.abs(targetY - currY) < 0.1) {
+      const settled =
+        Math.abs(targetX - currX) < 0.15 &&
+        Math.abs(targetY - currY) < 0.15 &&
+        Math.abs(targetR - currR) < 0.5;
+
+      if (!activeColor && settled) {
         colorRaf = null;
         return;
       }
-      if (activeColor || Math.abs(targetX - currX) >= 0.1 || Math.abs(targetY - currY) >= 0.1) {
-        colorRaf = requestAnimationFrame(tickColorMask);
-      } else {
-        colorRaf = null;
-      }
+      colorRaf = requestAnimationFrame(tickColorMask);
     };
 
     const updateTargetFromEvent = (e) => {
@@ -267,19 +272,32 @@
       targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
     };
 
+    const holdColorFor2Seconds = () => {
+      window.clearTimeout(colorHoldTimer);
+      // Keep the color glow centered over the portrait during the 2s after-leave linger
+      targetX = Math.max(24, Math.min(76, targetX));
+      targetY = Math.max(22, Math.min(72, targetY));
+      targetR = 320;
+      if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
+
+      colorHoldTimer = window.setTimeout(() => {
+        activeColor = false;
+        portraitStage.classList.remove('is-coloring');
+      }, 2000);
+    };
+
     const activateColor = (e, autoFadeAfter2s) => {
       window.clearTimeout(colorHoldTimer);
       updateTargetFromEvent(e);
       currX = targetX;
       currY = targetY;
+      targetR = autoFadeAfter2s ? 320 : 185;
+      currR = targetR;
       activeColor = true;
       portraitStage.classList.add('is-coloring');
       if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
       if (autoFadeAfter2s) {
-        colorHoldTimer = window.setTimeout(() => {
-          activeColor = false;
-          portraitStage.classList.remove('is-coloring');
-        }, 2000);
+        holdColorFor2Seconds();
       }
     };
 
@@ -296,16 +314,14 @@
     portraitStage.addEventListener('pointermove', (e) => {
       window.clearTimeout(colorHoldTimer);
       updateTargetFromEvent(e);
+      targetR = 195;
+      activeColor = true;
       portraitStage.classList.add('is-coloring');
       if (!colorRaf) colorRaf = requestAnimationFrame(tickColorMask);
     });
 
     portraitStage.addEventListener('pointerleave', () => {
-      activeColor = false;
-      window.clearTimeout(colorHoldTimer);
-      colorHoldTimer = window.setTimeout(() => {
-        portraitStage.classList.remove('is-coloring');
-      }, 2000);
+      holdColorFor2Seconds();
     });
   }
 
