@@ -760,10 +760,12 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. Scroll Reveal & Category Filters
+     7. Scroll Reveal Fallback & Category Filters
   -------------------------------------------------------------------------- */
+  const supportsViewTimeline = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
-  if (prefersReducedMotion) {
+
+  if (prefersReducedMotion || supportsViewTimeline) {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   } else if (revealItems.length) {
     document.querySelectorAll('.cards-grid-4').forEach((grid) => {
@@ -773,14 +775,12 @@
     });
 
     const revealObs = new IntersectionObserver(
-      (entries, obs) => {
+      (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
     revealItems.forEach((el) => revealObs.observe(el));
   }
@@ -806,6 +806,11 @@
             item.classList.remove('filter-pop');
             void item.offsetWidth;
             item.classList.add('filter-pop');
+            item.addEventListener(
+              'animationend',
+              () => item.classList.remove('filter-pop'),
+              { once: true }
+            );
           }
         });
       });

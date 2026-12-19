@@ -2402,17 +2402,169 @@
       }
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px) scale(0.95);
-      transition: opacity 0.52s cubic-bezier(0.22, 1.18, 0.36, 1),
-                  transform 0.52s cubic-bezier(0.34, 1.36, 0.64, 1);
-      transition-delay: var(--reveal-delay, 0ms);
+    /* Native Scroll-Driven Entry & Exit Animations */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes scroll-rise {
+        entry 0% {
+          opacity: 0;
+          translate: 0 36px;
+          scale: 0.95;
+        }
+        entry 55%,
+        exit 0% {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+        }
+      }
+
+      @keyframes scroll-card-left {
+        entry 0% {
+          opacity: 0;
+          translate: -18px 42px;
+          scale: 0.92;
+          rotate: -1.2deg;
+        }
+        entry 55%,
+        exit 35% {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+          rotate: 0deg;
+        }
+        exit 100% {
+          opacity: 0.38;
+          translate: 0 -16px;
+          scale: 0.96;
+        }
+      }
+
+      @keyframes scroll-card-right {
+        entry 0% {
+          opacity: 0;
+          translate: 18px 42px;
+          scale: 0.92;
+          rotate: 1.2deg;
+        }
+        entry 55%,
+        exit 35% {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+          rotate: 0deg;
+        }
+        exit 100% {
+          opacity: 0.38;
+          translate: 0 -16px;
+          scale: 0.96;
+        }
+      }
+
+      @keyframes scroll-rule-grow {
+        entry 5% {
+          transform: scaleX(0.18);
+          opacity: 0.3;
+        }
+        entry 60%,
+        exit 0% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes scroll-radar-spin {
+        from {
+          rotate: 0deg;
+          scale: 0.92;
+        }
+        to {
+          rotate: 160deg;
+          scale: 1.06;
+        }
+      }
+
+      @keyframes scroll-story-slide {
+        entry 0% {
+          translate: 28px 0;
+        }
+        entry 55%,
+        exit 0% {
+          translate: 0 0;
+        }
+      }
+
+      @keyframes scroll-watermark-rise {
+        entry 0% {
+          opacity: 0;
+          translate: 0 56px;
+          scale: 0.92;
+        }
+        entry 85%,
+        exit 0% {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+        }
+      }
+
+      .section-top-row.reveal,
+      .stage-flow.reveal,
+      .workbench-panel.reveal,
+      .filter-pills.reveal,
+      .hero-availability.reveal,
+      .hiring-headline.reveal,
+      .hiring-sub.reveal,
+      .hero-cta-row.reveal {
+        animation: scroll-rise auto linear both;
+        animation-timeline: view();
+      }
+
+      .heading-rule {
+        transform-origin: left center;
+        animation: scroll-rule-grow auto linear both;
+        animation-timeline: view();
+      }
+
+      .cards-grid-4 .ref-card:nth-child(odd) {
+        animation: scroll-card-left auto linear both;
+        animation-timeline: view();
+      }
+
+      .cards-grid-4 .ref-card:nth-child(even) {
+        animation: scroll-card-right auto linear both;
+        animation-timeline: view();
+      }
+
+      .story-radar {
+        animation: scroll-radar-spin auto linear both;
+        animation-timeline: view();
+      }
+
+      .story-item {
+        animation: scroll-story-slide auto linear both;
+        animation-timeline: view();
+      }
+
+      .footer-watermark {
+        animation: scroll-watermark-rise auto linear both;
+        animation-timeline: view();
+      }
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: none;
+    /* Fallback Scroll Reveal for browsers without animation-timeline: view() */
+    @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.95);
+        transition: opacity 0.55s cubic-bezier(0.22, 1.18, 0.36, 1),
+                    transform 0.55s cubic-bezier(0.34, 1.36, 0.64, 1);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .filter-pop {
