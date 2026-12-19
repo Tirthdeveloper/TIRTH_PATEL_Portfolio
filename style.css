@@ -695,8 +695,8 @@
     inline-size: min(100%, 390px);
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 28%, #000 84%, transparent 100%);
-    mask-image: linear-gradient(to top, transparent 2%, #000 28%, #000 84%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 22%);
   }
 
   .hero-portrait-img,
