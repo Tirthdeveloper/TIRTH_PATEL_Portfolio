@@ -451,10 +451,10 @@
   const notebookBtn = document.getElementById('notebook-cycle-btn');
   const notebookText = document.getElementById('notebook-role-text');
   const notebookRoles = [
-    'AI / ML & Data Engineer',
-    'Python & XGBoost Builder',
-    'Computer Vision (YOLOv8)',
-    'Power BI & SQL Analyst'
+    'AI/ML & Deep Learning Engineer',
+    'GenAI & Agentic RAG Builder',
+    'Transformers, CNN & RNN Engineer',
+    'XGBoost, FastAPI & Analytics'
   ];
   let roleIdx = 0;
 
@@ -474,221 +474,221 @@
      5. Systems Workbench (Interactive 4-Stage Pipeline + Telemetry Simulator)
   -------------------------------------------------------------------------- */
   const STAGES = {
-    bi: {
-      title: 'Power BI & Excel Analytics',
-      subtitle: 'SALES KPIS · CROP BI · 250K+ DIABETES RECORDS',
-      projectKey: 'sales-dashboard',
-      steps: [
-        'Data Cleaning & Wrangling (250K+ Healthcare & Sales Rows)',
-        'Excel Pivot Tables, VLOOKUP & Stakeholder Charts',
-        'Power BI Interactive Dashboards (10+ Business KPIs)',
-        'Agricultural Crop Recommendation Environmental BI'
-      ],
-      metrics: [
-        { val: '250K+', key: 'PATIENT RECORDS', accent: true },
-        { val: '10+ KPIs', key: 'SALES TRACKED', accent: false },
-        { val: '3 Suites', key: 'BI DASHBOARDS', accent: false }
-      ],
-      telTitle: 'BI TELEMETRY // POWER BI + EXCEL',
-      telMeta: 'RETAIL · HEALTH · AGRI',
-      scenarios: [
-        {
-          label: 'SALES · 10+ KPIS',
-          input: 'Regional revenue · Category margin · YoY growth',
-          verdict: '→ TRACKED (98%)',
-          bars: [
-            { name: 'KPI Coverage', pct: 95 },
-            { name: 'Data Cleanliness', pct: 98 },
-            { name: 'Regional Slice', pct: 88 },
-            { name: 'Refresh Ready', pct: 94 }
-          ]
-        },
-        {
-          label: 'DIABETES · 250K+',
-          input: '250,000+ patient records · Excel Pivot & Slicers',
-          verdict: '→ RISK PROFILED',
-          bars: [
-            { name: 'Row Integrity', pct: 97 },
-            { name: 'Pivot Accuracy', pct: 96 },
-            { name: 'Risk Segments', pct: 89 },
-            { name: 'Report Clarity', pct: 92 }
-          ]
-        },
-        {
-          label: 'CROP BI · SOIL',
-          input: 'N-P-K soil levels · Rainfall · pH recommendations',
-          verdict: '→ OPTIMAL CROP',
-          bars: [
-            { name: 'Soil Factors', pct: 91 },
-            { name: 'Climate Match', pct: 87 },
-            { name: 'Crop Fit Score', pct: 93 },
-            { name: 'Decision Yield', pct: 90 }
-          ]
-        }
-      ]
-    },
-    sql: {
-      title: 'Relational SQL & Python EDA',
-      subtitle: 'HOSPITAL MYSQL SCHEMA · AQI 9K+ · INDIA ECONOMY 12-YR',
-      projectKey: 'hospital-sql',
-      steps: [
-        'Relational MySQL Schema Across 5+ Linked Clinical Tables',
-        'Advanced Multi-Table SQL Joins, Subqueries & Aggregations',
-        '9,000+ AQI Sensor Records Cleaned & Correlated (Python)',
-        '12-Year India Economy EDA (2011–2023 GDP & Inflation)'
-      ],
-      metrics: [
-        { val: '5+ Tables', key: 'MYSQL SCHEMA', accent: true },
-        { val: '9,000+', key: 'AQI RECORDS', accent: false },
-        { val: '12 Years', key: 'MACRO DATA', accent: false }
-      ],
-      telTitle: 'DATA & SQL ENGINE // MYSQL + PANDAS',
-      telMeta: '3NF JOINS · STATISTICAL EDA',
-      scenarios: [
-        {
-          label: 'HOSPITAL · SQL',
-          input: 'Patients · Doctors · Visits · Billing (5+ tables)',
-          verdict: '→ 3NF VERIFIED',
-          bars: [
-            { name: 'Join Coverage', pct: 96 },
-            { name: 'Subquery Depth', pct: 91 },
-            { name: 'Normalization', pct: 100 },
-            { name: 'Query Speed', pct: 94 }
-          ]
-        },
-        {
-          label: 'AQI · 9K+ ROWS',
-          input: '2004–2005 pollutants · PM2.5, PM10, NO2, CO',
-          verdict: '→ SEASONAL TREND',
-          bars: [
-            { name: 'Cleaning Rate', pct: 97 },
-            { name: 'Outlier Guard', pct: 89 },
-            { name: 'Correlation R', pct: 86 },
-            { name: 'Visual Clarity', pct: 93 }
-          ]
-        },
-        {
-          label: 'INDIA · 2011–23',
-          input: '12-year GDP growth, inflation & sector variance',
-          verdict: '→ MACRO KPI READY',
-          bars: [
-            { name: '12-Yr Coverage', pct: 100 },
-            { name: 'Sector Split', pct: 90 },
-            { name: 'Inflation Fit', pct: 85 },
-            { name: 'Policy Insights', pct: 92 }
-          ]
-        }
-      ]
-    },
     ml: {
-      title: 'Machine Learning & Early Warning',
-      subtitle: 'NER LANDSLIDE FASTAPI · 8 NORTH EASTERN STATES',
+      title: 'Classical ML & Stacking Pipelines',
+      subtitle: 'CALIFORNIA HOUSING · 23 FEATURES · STACKING R² 0.8613',
+      projectKey: 'california-ml',
+      steps: [
+        'CaliforniaFeatureEngineer: Haversine Distances & K-Means Spatial Clusters',
+        'Fold-Safe Outlier Clipping Across 20,640 Housing Records',
+        '7-Model RandomizedSearchCV Benchmark (HistGB, RF, ExtraTrees, RidgeCV)',
+        'Permutation Importance, PDP Explanations & Live Streamlit Predictor'
+      ],
+      metrics: [
+        { val: '0.8613', key: 'STACKING R²', accent: true },
+        { val: '0.4252', key: 'TEST RMSE', accent: false },
+        { val: '23', key: 'ENGINEERED FEATS', accent: false }
+      ],
+      telTitle: 'TABULAR ML PIPELINE // SCIKIT-LEARN',
+      telMeta: '20,640 ROWS · 7 MODELS BENCHMARKED',
+      scenarios: [
+        {
+          label: 'COASTAL BAY · $4.12',
+          input: 'San Francisco Haversine 12km · MedianInc 8.32 · K-Means C-04',
+          verdict: '→ PRED: $412,400',
+          bars: [
+            { name: 'Spatial Cluster', pct: 94 },
+            { name: 'Income Weight', pct: 91 },
+            { name: 'Fold-Safe Clip', pct: 98 },
+            { name: 'Stacking Fit', pct: 96 }
+          ]
+        },
+        {
+          label: 'INLAND VALLEY · $1.68',
+          input: 'Central Valley · 6.1 avg rooms · 0.21 bedroom ratio',
+          verdict: '→ PRED: $168,200',
+          bars: [
+            { name: 'Structural Ratio', pct: 86 },
+            { name: 'Geo Proximity', pct: 78 },
+            { name: 'HGB Contribution', pct: 90 },
+            { name: 'MAE Confidence', pct: 92 }
+          ]
+        },
+        {
+          label: '7-MODEL · STACK',
+          input: 'HGB + RandomForest + ExtraTrees -> RidgeCV Meta-Learner',
+          verdict: '→ R² 0.8613 · MAE 0.28',
+          bars: [
+            { name: 'HistGB Regressor', pct: 95 },
+            { name: 'Random Forest', pct: 91 },
+            { name: 'Extra Trees', pct: 89 },
+            { name: 'RidgeCV Stack', pct: 97 }
+          ]
+        }
+      ]
+    },
+    rag: {
+      title: 'Agentic Hybrid RAG & CRAG',
+      subtitle: 'VERITASRAG · BM25 + 3072D CHROMADB · LANGGRAPH CRAG',
+      projectKey: 'veritas-rag',
+      steps: [
+        'SHA-256 Deduplicated Section-Aware PDF/Markdown/TXT Ingestion',
+        'Hybrid Retrieval: Okapi BM25 + 3072-d Gemini Vectors via RRF Fusion',
+        'LangGraph CRAG: Multi-Query Expansion, Grading & Reformulation Retries',
+        'Self-RAG Faithfulness Auditing, FastAPI + SQLite & Ablation Suite'
+      ],
+      metrics: [
+        { val: '3072-d', key: 'GEMINI EMBEDDINGS', accent: true },
+        { val: 'RRF', key: 'BM25 + VECTOR', accent: false },
+        { val: 'CRAG', key: 'FAITHFULNESS AUDIT', accent: false }
+      ],
+      telTitle: 'RAG TELEMETRY // VERITASRAG ENGINE',
+      telMeta: 'RECALL@K · MRR · P95 LATENCY',
+      scenarios: [
+        {
+          label: 'HYBRID · RRF',
+          input: 'Query: "Compare CRAG fallback and BM25 lexical fusion weights"',
+          verdict: '→ GROUNDED (96%)',
+          bars: [
+            { name: 'Okapi BM25 Hit', pct: 91 },
+            { name: '3072d Cosine Sim', pct: 94 },
+            { name: 'RRF Rank Fusion', pct: 97 },
+            { name: 'Self-RAG Audit', pct: 96 }
+          ]
+        },
+        {
+          label: 'CRAG · RETRY',
+          input: 'Low initial doc grade → LangGraph query reformulation loop',
+          verdict: '→ RECOVERED (+24%)',
+          bars: [
+            { name: 'Multi-Query Exp', pct: 89 },
+            { name: 'Relevance Grade', pct: 92 },
+            { name: 'Hallucination Guard', pct: 98 },
+            { name: 'P95 Latency Budget', pct: 90 }
+          ]
+        },
+        {
+          label: 'ABLATION · EVAL',
+          input: 'FastAPI SQLite trace log · Recall@K + MRR benchmark suite',
+          verdict: '→ BENCHMARK PASS',
+          bars: [
+            { name: 'Recall@5 Score', pct: 94 },
+            { name: 'MRR Precision', pct: 91 },
+            { name: 'SHA-256 Dedup', pct: 100 },
+            { name: 'Citation Strictness', pct: 97 }
+          ]
+        }
+      ]
+    },
+    dl: {
+      title: 'Deep Learning, NLP & Vision',
+      subtitle: 'TRANSFORMER NUMPY · IMDB GRU 89.70% · CIFAR-10 MOBILENETV2',
+      projectKey: 'transformer-nlp',
+      steps: [
+        'Self-Attention, Causal Masking & LayerNorm in Pure NumPy (2.52e-8 diff)',
+        'DistilBERT Zero-Shot (87.0% Acc) & GPT-2 KV-Cache (1.73x Speedup)',
+        '50,000 IMDB Reviews Benchmarked Across 5 RNNs (GRU 89.70%, 0.9603 AUC)',
+        '60,000 CIFAR-10 Images: Custom CNN (80.12%) & MobileNetV2 (87.24%)'
+      ],
+      metrics: [
+        { val: '89.70%', key: 'IMDB GRU ACC', accent: true },
+        { val: '87.24%', key: 'CIFAR MOBILENETV2', accent: false },
+        { val: '1.73x', key: 'GPT-2 KV-CACHE', accent: false }
+      ],
+      telTitle: 'NEURAL BENCHMARK // PYTORCH + TF/KERAS',
+      telMeta: 'TRANSFORMERS · RNN · CNN',
+      scenarios: [
+        {
+          label: 'NUMPY · ATTN',
+          input: 'Scaled Dot-Product Attention vs DistilBERT Layer-0 Head-0',
+          verdict: '→ Δ 2.52e-8 VERIFIED',
+          bars: [
+            { name: 'Attention Parity', pct: 99 },
+            { name: 'Zero-Shot DistilBERT', pct: 87 },
+            { name: 'Zero-Shot F1', pct: 86 },
+            { name: 'KV-Cache Speedup', pct: 93 }
+          ]
+        },
+        {
+          label: 'IMDB · 50K RNN',
+          input: 'MAXLEN=450 leakage-free split · GRU vs LSTM vs Bi-RNN',
+          verdict: '→ GRU 89.70% ACC',
+          bars: [
+            { name: 'GRU Test Acc', pct: 90 },
+            { name: 'GRU ROC-AUC', pct: 96 },
+            { name: 'LSTM Test Acc', pct: 89 },
+            { name: 'BPTT Grad Health', pct: 94 }
+          ]
+        },
+        {
+          label: 'CIFAR-10 · CNN',
+          input: '60,000 images · LeNet-5 → 3-Block CNN → MobileNetV2 (1e-5 LR)',
+          verdict: '→ MOBILENETV2 87.24%',
+          bars: [
+            { name: 'LeNet-5 Baseline', pct: 52 },
+            { name: '3-Block Scratch CNN', pct: 76 },
+            { name: 'Augmented CNN', pct: 80 },
+            { name: 'MobileNetV2 Fine-Tune', pct: 87 }
+          ]
+        }
+      ]
+    },
+    risk: {
+      title: 'Disaster Risk AI & Early Warning',
+      subtitle: 'NER LANDSLIDE FASTAPI · XGBOOST + YOLOV8 + GROQ + TWILIO',
       projectKey: 'ner-landslide',
       steps: [
-        'Rainfall, Soil Moisture & Terrain Feature Engineering',
-        'Supervised Classification (Scikit-learn & XGBoost)',
-        'Interactive Leaflet GIS Risk Map Across 8 NE States',
-        'Deployed on Vercel with Models Hosted on Hugging Face'
+        'Rainfall, Soil Moisture, Terrain & Land-Cover Risk Feature Pipeline',
+        'XGBoost Classifier + YOLOv8 Real-Time Field Hazard Detection',
+        'Interactive Leaflet GIS Dashboard Across 8 North Eastern States',
+        'Live Weather Fusion, Groq LLM Multilingual & Twilio Email/SMS Alerts'
       ],
       metrics: [
-        { val: '94.6%', key: 'MODEL ACCURACY', accent: true },
-        { val: '8 NER', key: 'STATES MONITORED', accent: false },
-        { val: '<3s', key: 'ALERT DISPATCH', accent: false }
+        { val: '8 NER', key: 'STATES MONITORED', accent: true },
+        { val: 'YOLOv8', key: 'HAZARD VISION', accent: false },
+        { val: '<3s', key: 'TWILIO DISPATCH', accent: false }
       ],
-      telTitle: 'LANDSLIDE RISK SCORING // XGBOOST + ML',
-      telMeta: '8 STATES · LEAFLET GIS',
+      telTitle: 'EARLY WARNING ENGINE // FASTAPI + GROQ',
+      telMeta: '8 NE STATES · LEAFLET GIS · TWILIO',
       scenarios: [
         {
-          label: 'LOW · 18%',
-          input: '42mm rain · Guwahati slope · stable moisture',
+          label: 'LOW · MONITOR',
+          input: '42mm rain · Guwahati slope · stable soil moisture · clear YOLOv8',
           verdict: '→ MONITOR (18%)',
           bars: [
             { name: 'Rainfall Load', pct: 24 },
             { name: 'Soil Moisture', pct: 31 },
-            { name: 'Slope Gradient', pct: 38 },
-            { name: 'Safety Score', pct: 88 }
+            { name: 'Slope Hazard', pct: 38 },
+            { name: 'System Safety', pct: 90 }
           ]
         },
         {
-          label: 'HIGH · 76%',
-          input: '148mm rain · Meghalaya ridge · saturated soil',
-          verdict: '→ WARN + SMS (76%)',
+          label: 'HIGH · WARN',
+          input: '148mm rain · Meghalaya ridge · saturated soil + road crack bbox',
+          verdict: '→ WARN + GROQ (78%)',
           bars: [
-            { name: 'Rainfall Load', pct: 79 },
-            { name: 'Soil Moisture', pct: 82 },
-            { name: 'Slope Gradient', pct: 74 },
-            { name: 'Alert Readiness', pct: 95 }
+            { name: 'Rainfall Load', pct: 80 },
+            { name: 'YOLO Conf', pct: 86 },
+            { name: 'Groq Multilingual', pct: 95 },
+            { name: 'Email Dispatch', pct: 97 }
           ]
         },
         {
-          label: 'CRITICAL · 94%',
-          input: '220mm cloudburst · Sikkim corridor · debris detected',
-          verdict: '→ EVACUATE (94%)',
+          label: 'CRITICAL · SMS',
+          input: '220mm cloudburst · Sikkim corridor · highway debris detected',
+          verdict: '→ TWILIO EVACUATE (94%)',
           bars: [
             { name: 'Rainfall Load', pct: 96 },
-            { name: 'Soil Moisture', pct: 93 },
-            { name: 'Slope Gradient', pct: 91 },
-            { name: 'Twilio Dispatch', pct: 99 }
-          ]
-        }
-      ]
-    },
-    genai: {
-      title: 'Computer Vision & GenAI Alerts',
-      subtitle: 'YOLOV8 HAZARD VISION · GROQ LLM · TWILIO AUTOMATION',
-      projectKey: 'ner-landslide',
-      steps: [
-        'YOLOv8 + OpenCV Real-Time Field Hazard Detection',
-        'Live Weather Telemetry Fusion via FastAPI REST API',
-        'Groq LLM & LangChain Multilingual Alert Generation',
-        'Automated Email & Twilio SMS Alert Routing'
-      ],
-      metrics: [
-        { val: 'YOLOv8', key: 'VISION MODEL', accent: true },
-        { val: 'Groq', key: 'MULTILINGUAL LLM', accent: false },
-        { val: 'Twilio', key: 'SMS & EMAIL', accent: false }
-      ],
-      telTitle: 'VISION & GENAI PIPELINE // YOLOV8 + GROQ',
-      telMeta: 'OPENCV · FASTAPI · TWILIO',
-      scenarios: [
-        {
-          label: 'CLEAR ROAD',
-          input: 'Field camera frame · no crack/debris bbox',
-          verdict: '→ CLEAR (0.04)',
-          bars: [
-            { name: 'YOLO Conf', pct: 12 },
-            { name: 'Frame FPS', pct: 94 },
-            { name: 'Groq Latency', pct: 96 },
-            { name: 'System Ready', pct: 99 }
-          ]
-        },
-        {
-          label: 'CRACK DETECTED',
-          input: 'YOLOv8 road fissure · moderate hazard advisory',
-          verdict: '→ GROQ BRIEFING',
-          bars: [
-            { name: 'YOLO Conf', pct: 84 },
-            { name: 'Geo Tagging', pct: 92 },
-            { name: 'Groq Summary', pct: 95 },
-            { name: 'Email Alert', pct: 97 }
-          ]
-        },
-        {
-          label: 'DEBRIS BLOCK',
-          input: 'Slope slide on highway · multilingual SMS dispatched',
-          verdict: '→ TWILIO SENT',
-          bars: [
-            { name: 'YOLO Conf', pct: 95 },
-            { name: 'Risk Fusion', pct: 97 },
-            { name: 'Multilingual', pct: 98 },
-            { name: 'SMS Delivery', pct: 100 }
+            { name: 'YOLO Debris Conf', pct: 95 },
+            { name: 'Groq Advisory', pct: 98 },
+            { name: 'Twilio SMS Sent', pct: 100 }
           ]
         }
       ]
     }
   };
 
-  let activeStageKey = 'ml';
+  let activeStageKey = 'rag';
   let activeScenarioIdx = 0;
 
   const stageTabs = Array.from(document.querySelectorAll('.stage-tab'));
@@ -814,7 +814,7 @@
     });
   });
 
-  renderStage('ml');
+  renderStage('rag');
 
   wbRoomBtn?.addEventListener('click', () => {
     const stage = STAGES[activeStageKey];
@@ -825,7 +825,7 @@
   const runTraceBtn = document.getElementById('run-trace-btn');
   let traceTimer = null;
   runTraceBtn?.addEventListener('click', () => {
-    const order = ['bi', 'sql', 'ml', 'genai'];
+    const order = ['ml', 'rag', 'dl', 'risk'];
     let step = 0;
     window.clearInterval(traceTimer);
     renderStage(order[0]);
@@ -1014,9 +1014,31 @@
 
   [projectDialog, abilityDialog, conciergeDialog, contactDialog, resumeDialog].forEach(wireDialog);
 
-  /* Resume triggers */
+  /* Resume triggers & Formatted CV / PDF Preview switch */
+  const resumeModeSheetBtn = document.getElementById('resume-mode-sheet');
+  const resumeModePdfBtn = document.getElementById('resume-mode-pdf');
+  const resumeSheetView = document.getElementById('resume-sheet-view');
+  const resumePdfView = document.getElementById('resume-pdf-view');
+
+  function setResumeMode(mode) {
+    const showPdf = mode === 'pdf';
+    resumeModeSheetBtn?.classList.toggle('is-active', !showPdf);
+    resumeModePdfBtn?.classList.toggle('is-active', showPdf);
+    resumeModeSheetBtn?.setAttribute('aria-pressed', String(!showPdf));
+    resumeModePdfBtn?.setAttribute('aria-pressed', String(showPdf));
+    if (resumeSheetView) resumeSheetView.hidden = showPdf;
+    if (resumePdfView) resumePdfView.hidden = !showPdf;
+  }
+
+  resumeModeSheetBtn?.addEventListener('click', () => setResumeMode('sheet'));
+  resumeModePdfBtn?.addEventListener('click', () => setResumeMode('pdf'));
+  resumeDialog?.addEventListener('close', () => setResumeMode('sheet'));
+
   ['nav-resume-btn', 'mobile-resume-btn', 'hero-resume-btn', 'cta-resume-btn', 'footer-resume-btn'].forEach((id) => {
-    document.getElementById(id)?.addEventListener('click', () => resumeDialog?.showModal());
+    document.getElementById(id)?.addEventListener('click', () => {
+      setResumeMode('sheet');
+      resumeDialog?.showModal();
+    });
   });
   document.getElementById('print-resume-btn')?.addEventListener('click', () => window.print());
 
@@ -1096,157 +1118,170 @@
      9. Project & Credential Case Study Pop-Up Data
   -------------------------------------------------------------------------- */
   const CASES = {
+    'veritas-rag': {
+      eyebrow: '01 / AGENTIC HYBRID RAG · LANGGRAPH CRAG',
+      title: 'VeritasRAG — Agentic Hybrid RAG Assistant',
+      summary:
+        'Modular Hybrid RAG system fusing Okapi BM25 lexical search and 3072-d Gemini vector embeddings in ChromaDB via Reciprocal Rank Fusion (RRF), backed by SHA-256 deduplicated section-aware ingestion, a LangGraph CRAG state machine, Self-RAG faithfulness auditing, and a FastAPI + SQLite telemetry layer.',
+      metrics: [
+        { val: '3072-d', key: 'GEMINI VECTORS', accent: true },
+        { val: 'RRF', key: 'BM25 + CHROMADB', accent: false },
+        { val: 'CRAG', key: 'SELF-RAG AUDIT', accent: false }
+      ],
+      pipeline: ['SHA-256 Dedup', 'BM25 + 3072d RRF', 'LangGraph CRAG', 'Self-RAG Audit', 'FastAPI + SQLite'],
+      highlights: [
+        'Combines Okapi BM25 lexical retrieval and 3072-d Gemini vector search in ChromaDB via Reciprocal Rank Fusion.',
+        'Implements SHA-256 deduplicated section-aware ingestion across PDF, Markdown, and TXT documents.',
+        'Runs a LangGraph CRAG state machine for multi-query expansion, relevance grading, reformulation retries, and Self-RAG faithfulness auditing.',
+        'Built FastAPI + SQLite observability and a comparative ablation suite reporting Recall@K, MRR, and P95 latency.'
+      ],
+      tags: ['Python', 'LangGraph', 'ChromaDB', 'BM25', 'Gemini', 'FastAPI', 'SQLite'],
+      github: 'https://github.com/Tirthdeveloper/VeritasRAG-Agentic-Hybrid-RAG'
+    },
+    'california-ml': {
+      eyebrow: '02 / END-TO-END ML · STACKING ENSEMBLE',
+      title: 'California House Price Prediction',
+      summary:
+        'Production-grade Scikit-learn pipeline across 20,640 housing records creating 23 domain features via CaliforniaFeatureEngineer, benchmarking 7 models with RandomizedSearchCV, stacking HistGradientBoosting, Random Forest, and Extra Trees into RidgeCV (0.8613 R²), and serving explanations in Streamlit.',
+      metrics: [
+        { val: '0.8613', key: 'STACKING R²', accent: true },
+        { val: '0.4252', key: 'TEST RMSE', accent: false },
+        { val: '0.2801', key: 'TEST MAE', accent: false }
+      ],
+      pipeline: ['20,640 Records', '23 Domain Feats', '7-Model SearchCV', 'RidgeCV Stack', 'Streamlit + PDP'],
+      highlights: [
+        'Engineered 23 features via CaliforniaFeatureEngineer: Haversine city distances, K-Means spatial clustering, structural ratios, and fold-safe clipping.',
+        'Benchmarked 7 models using RandomizedSearchCV, achieving 0.8613 Test R² (0.4252 RMSE, 0.2801 MAE) with HGB + RF + ET -> RidgeCV stacking.',
+        'Built Permutation Importance and Partial Dependence Plot diagnostics paired with a live Streamlit prediction app.'
+      ],
+      tags: ['Python', 'Scikit-learn', 'Stacking Ensemble', 'RandomizedSearchCV', 'Streamlit'],
+      github: 'https://github.com/Tirthdeveloper/ML-PROJECT'
+    },
     'ner-landslide': {
-      eyebrow: '01 / FEATURED DISASTER AI · SIH 2026',
+      eyebrow: '03 / DISASTER AI · MULTIMODAL EARLY WARNING',
       title: 'NER AI Landslide Early Warning System',
       summary:
-        'AI early-warning platform predicting landslide risk across 8 North Eastern Indian states from rainfall, soil moisture, terrain, and land-cover features; served via FastAPI with interactive Leaflet GIS, YOLOv8 hazard detection, Groq LLM multilingual alerts, and Twilio SMS/Email automation.',
+        'End-to-end disaster risk platform predicting landslide hazard across 8 North Eastern Indian states from rainfall, soil moisture, terrain, and land-cover features; served via FastAPI + Leaflet GIS with YOLOv8 hazard detection, live weather fusion, Groq LLM multilingual advisories, and Twilio Email/SMS alerts.',
       metrics: [
-        { val: '94.6%', key: 'XGBOOST ACCURACY', accent: true },
-        { val: '8 NER', key: 'STATES COVERED', accent: false },
-        { val: '< 3 sec', key: 'TWILIO DISPATCH', accent: false }
+        { val: '8 NER', key: 'STATES MONITORED', accent: true },
+        { val: 'YOLOv8', key: 'HAZARD VISION', accent: false },
+        { val: 'FastAPI', key: 'LEAFLET + TWILIO', accent: false }
       ],
-      pipeline: ['Rainfall & Terrain', 'Feature Engineering', 'XGBoost + YOLOv8', 'FastAPI + Leaflet', 'Groq & Twilio'],
+      pipeline: ['Rainfall & Terrain', 'XGBoost + YOLOv8', 'FastAPI + Leaflet', 'Groq Multilingual', 'Twilio SMS/Email'],
       highlights: [
-        'Predicts landslide risk across 8 North Eastern Indian states.',
-        'Integrates YOLOv8 hazard detection on field images + live weather data.',
-        'Sends multilingual Groq LLM advisories and automated Email/SMS alerts for HIGH/CRITICAL risk.',
-        'Deployed on Vercel with ML models hosted on Hugging Face.'
+        'Predicts landslide risk across 8 North Eastern Indian states on an interactive Leaflet GIS dashboard.',
+        'Integrates YOLOv8 field hazard detection, live weather telemetry, and XGBoost risk classification.',
+        'Generates multilingual Groq LLM advisories and automated Email/Twilio SMS dispatches (deployed on Vercel & Hugging Face).'
       ],
-      tags: ['Python', 'FastAPI', 'XGBoost', 'YOLOv8', 'Groq GenAI', 'Leaflet', 'Twilio'],
+      tags: ['Python', 'FastAPI', 'XGBoost', 'YOLOv8', 'Groq LLM', 'Leaflet', 'Twilio'],
       github: 'https://github.com/Tirthdeveloper/NER-Landslide-Early-Warning-System'
     },
-    'aqi-analysis': {
-      eyebrow: '02 / ENVIRONMENTAL EDA',
-      title: 'AQI Analysis',
-      summary: 'Analysed 9,000+ air quality records (2004–2005) to uncover seasonal AQI patterns and pollutant correlations.',
+    'transformer-nlp': {
+      eyebrow: '04 / TRANSFORMERS FROM SCRATCH · HUGGING FACE',
+      title: 'Transformer Architecture & Multi-Model NLP Toolkit',
+      summary:
+        'Implemented scaled dot-product attention, causal masking, sinusoidal positional encoding, and LayerNorm from scratch in NumPy (verified against DistilBERT Layer-0 Head-0 at 2.52e-8 max difference), alongside DistilBERT zero-shot evaluation, GPT-2 KV-cache benchmarking, and a unified text_toolkit().',
       metrics: [
-        { val: '9,000+', key: 'RECORDS', accent: true },
-        { val: '2004–05', key: 'TIMEFRAME', accent: false },
-        { val: 'Seaborn', key: 'CORRELATIONS', accent: false }
+        { val: '2.52e-8', key: 'DISTILBERT PARITY', accent: true },
+        { val: '87.0%', key: 'ZERO-SHOT ACC (0.8602 F1)', accent: false },
+        { val: '1.73x', key: 'GPT-2 KV-CACHE', accent: false }
       ],
-      pipeline: ['Sensor CSV', 'Pandas Cleaning', 'Outlier Check', 'Heatmaps', 'Insights'],
+      pipeline: ['NumPy Attention', 'Layer-0 Parity', 'DistilBERT Eval', 'GPT-2 KV-Cache', 'text_toolkit()'],
       highlights: [
-        'Cleaned 9,000+ air quality logs and mapped seasonal pollution shifts.',
-        'Visualized key pollutant correlations with Matplotlib and Seaborn.'
+        'Implemented scaled dot-product attention, causal masking, sinusoidal positional encoding, and LayerNorm in NumPy with 2.52e-8 max diff vs DistilBERT Layer-0 Head-0.',
+        'Evaluated DistilBERT zero-shot sentiment on 200 IMDB reviews achieving 87.0% accuracy (0.8602 F1).',
+        'Measured 1.73x GPT-2 KV-cache inference speedup and shipped a multi-task Hugging Face pipeline text_toolkit().'
       ],
-      tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
+      tags: ['Python', 'NumPy', 'Transformers', 'DistilBERT', 'GPT-2', 'Hugging Face'],
+      github: 'https://github.com/Tirthdeveloper/Deep_Learning_Projects/tree/main/PR-6'
+    },
+    'imdb-rnn': {
+      eyebrow: '05 / SEQUENCE MODELS · DEEP LEARNING',
+      title: 'IMDB Sentiment Classification (LSTM / GRU)',
+      summary:
+        'Leakage-free NLP pipeline across 50,000 IMDB reviews (MAXLEN=450) with vanishing-gradient BPTT analysis, comparing 5 neural architectures where GRU led at 89.70% test accuracy (0.8946 F1, 0.9603 ROC-AUC) over LSTM (88.61%).',
+      metrics: [
+        { val: '89.70%', key: 'GRU TEST ACCURACY', accent: true },
+        { val: '0.9603', key: 'GRU ROC-AUC', accent: false },
+        { val: '50,000', key: 'IMDB REVIEWS', accent: false }
+      ],
+      pipeline: ['50K Reviews', 'MAXLEN=450 Clean', 'BPTT Analysis', '5-Model Benchmark', 'GRU 0.8946 F1'],
+      highlights: [
+        'Built a leakage-free NLP pipeline on 50,000 IMDB reviews (MAXLEN=450) with vanishing-gradient BPTT diagnostics.',
+        'Benchmarked 5 neural architectures; GRU achieved 89.70% test accuracy (0.8946 F1, 0.9603 ROC-AUC), outperforming LSTM (88.61%).'
+      ],
+      tags: ['Python', 'PyTorch', 'TensorFlow', 'GRU', 'LSTM', 'NLP'],
+      github: 'https://github.com/Tirthdeveloper/Deep_Learning_Projects/tree/main/PR-5'
+    },
+    'cifar-cnn': {
+      eyebrow: '06 / COMPUTER VISION · CNN & TRANSFER LEARNING',
+      title: 'CIFAR-10 Image Classification (CNN & MobileNetV2)',
+      summary:
+        'Evaluated progressive CNN architectures across 60,000 CIFAR-10 images from LeNet-5 (52.18%) to a 3-block scratch CNN (76.40% baseline, 80.12% with Keras augmentation), culminating in fine-tuned MobileNetV2 (top 30 layers, 1e-5 LR) reaching 87.24% test accuracy.',
+      metrics: [
+        { val: '87.24%', key: 'MOBILENETV2 ACC', accent: true },
+        { val: '80.12%', key: 'AUGMENTED 3-BLK CNN', accent: false },
+        { val: '60,000', key: 'CIFAR-10 IMAGES', accent: false }
+      ],
+      pipeline: ['60K CIFAR-10', 'LeNet-5 (52.2%)', '3-Block CNN (76.4%)', 'Keras Aug (80.1%)', 'MobileNetV2 (87.2%)'],
+      highlights: [
+        'Evaluated LeNet-5 (52.18%) and a 3-block CNN from scratch (76.40% baseline, boosted to 80.12% via Keras augmentation) across 60,000 images.',
+        'Fine-tuned the top 30 layers of MobileNetV2 at 1e-5 LR to reach 87.24% test accuracy.'
+      ],
+      tags: ['Python', 'TensorFlow/Keras', 'CNN', 'MobileNetV2', 'Computer Vision'],
+      github: 'https://github.com/Tirthdeveloper/Deep_Learning_Projects/tree/main/PR-4'
+    },
+    'eda-analytics': {
+      eyebrow: '07 / PYTHON EDA · ENVIRONMENTAL & MACRO',
+      title: 'AQI & India Economy Exploratory Analytics',
+      summary:
+        'Clean statistical EDA workflows across 9,000+ air quality records (2004–2005 pollutant correlations) and 12 years of India macroeconomic indicators (2011–2023 GDP growth, inflation, and sector dynamics) in Python, Pandas, Matplotlib, and Seaborn.',
+      metrics: [
+        { val: '9,000+', key: 'AQI SENSOR ROWS', accent: true },
+        { val: '12 Years', key: 'INDIA MACRO (2011–23)', accent: false },
+        { val: 'Pandas', key: 'SEABORN + MATPLOTLIB', accent: false }
+      ],
+      pipeline: ['Raw Logs & GDP', 'Outlier & Null Guard', 'Statistical EDA', 'Correlation Heatmaps'],
+      highlights: [
+        'Cleaned 9,000+ AQI records to map seasonal patterns and pollutant correlations (AQI_Analysis).',
+        'Analyzed 12 years of India GDP growth, inflation, and sector trends from 2011–2023 (India-economy_analysis_project).'
+      ],
+      tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'EDA'],
       github: 'https://github.com/Tirthdeveloper/AQI_Analysis'
     },
-    'india-economy': {
-      eyebrow: '03 / MACROECONOMIC EDA',
-      title: 'India Economy Analysis (2011–2023)',
-      summary: 'Statistical analysis on 12 years of Indian economic data covering GDP growth, inflation, and sector-wise trends.',
+    'bi-sql-suite': {
+      eyebrow: '08 / POWER BI, EXCEL & MYSQL ANALYTICS',
+      title: 'BI Dashboards & Relational SQL Analytics',
+      summary:
+        'End-to-end decision-support suite spanning a 250,000+ patient Diabetes Trend Excel Pivot workbook, interactive Power BI dashboards tracking 10+ sales and crop KPIs, and a 5+ linked-table MySQL Hospital Management System built with advanced joins and subqueries.',
       metrics: [
-        { val: '12 Years', key: 'COVERAGE', accent: true },
-        { val: 'GDP & CPI', key: 'METRICS', accent: false },
-        { val: 'KPIs', key: 'POLICY VIEWS', accent: false }
+        { val: '250,000+', key: 'EXCEL DIABETES ROWS', accent: true },
+        { val: '10+ KPIs', key: 'POWER BI SUITE', accent: false },
+        { val: '5+ Tables', key: 'MYSQL HOSPITAL DB', accent: false }
       ],
-      pipeline: ['Macro Data', 'Statistical EDA', 'Sector Trends', 'KPI Reporting'],
+      pipeline: ['250K+ Excel Rows', 'Pivot & Slicers', 'Power BI 10+ KPIs', 'MySQL 3NF Joins'],
       highlights: [
-        'Analyzed 12 years (2011–2023) of GDP, inflation, and sector performance.',
-        'Built clear KPI summaries for business and policy decision-making.'
+        'Cleaned 250,000+ patient records in Excel with Pivot Tables and risk trend charts (diabetes_trend_analysis_excel).',
+        'Delivered Power BI dashboards tracking 10+ KPIs across sales categories and regions (power_bi_final_project) plus crop recommendations.',
+        'Analyzed relational clinical operations across 5+ MySQL tables using joins and subqueries (SQL_FINAL_EXAM).'
       ],
-      tags: ['Python', 'EDA', 'Statistical Analysis'],
-      github: 'https://github.com/Tirthdeveloper/India-economy_analysis_project'
-    },
-    'diabetes-trend': {
-      eyebrow: '04 / HEALTHCARE EXCEL BI',
-      title: 'Diabetes Trend Analysis',
-      summary: 'Cleaned and analysed 250,000+ patient records in Excel to identify diabetes risk patterns with Pivot dashboards.',
-      metrics: [
-        { val: '250,000+', key: 'PATIENTS', accent: true },
-        { val: 'Excel', key: 'PIVOT TABLES', accent: false },
-        { val: 'Slicers', key: 'INTERACTIVE', accent: false }
-      ],
-      pipeline: ['250K+ Rows', 'Data Cleaning', 'Pivot Aggregation', 'Charts & Slicers'],
-      highlights: [
-        'Cleaned 250,000+ healthcare records and identified key risk trends.',
-        'Created Pivot Table dashboards and charts for stakeholder health reporting.'
-      ],
-      tags: ['Excel', 'Pivot Tables', 'Dashboards'],
-      github: 'https://github.com/Tirthdeveloper/diabetes_trend_analysis_excel'
-    },
-    'sales-dashboard': {
-      eyebrow: '05 / POWER BI',
-      title: 'Sales Analysis Dashboard',
-      summary: 'End-to-end interactive Power BI dashboard tracking 10+ KPIs across categories, regions, and time periods.',
-      metrics: [
-        { val: '10+ KPIs', key: 'TRACKED', accent: true },
-        { val: 'Power BI', key: 'INTERACTIVE', accent: false },
-        { val: 'Regions', key: 'DRILLDOWNS', accent: false }
-      ],
-      pipeline: ['Raw Sales', 'Data Wrangling', 'Data Model', 'Power BI KPIs'],
-      highlights: [
-        'Applied data cleaning and wrangling before building 10+ executive KPI visuals.',
-        'Enabled category, regional, and time-period filtering for stakeholders.'
-      ],
-      tags: ['Power BI', 'KPI Tracking', 'BI'],
-      github: 'https://github.com/Tirthdeveloper/sales-project'
-    },
-    'crop-recommendation': {
-      eyebrow: '06 / AGRICULTURAL POWER BI',
-      title: 'Crop Recommendation Dashboard',
-      summary: 'Data-driven Power BI dashboard recommending optimal crops based on environmental and soil variables.',
-      metrics: [
-        { val: 'Soil + Rain', key: 'VARIABLES', accent: true },
-        { val: 'Power BI', key: 'DASHBOARD', accent: false },
-        { val: 'Agri BI', key: 'DECISION SUPPORT', accent: false }
-      ],
-      pipeline: ['Soil & Weather', 'Modeling', 'Visual Profiling', 'Crop Advisory'],
-      highlights: [
-        'Visualized key soil nutrients and climate variables to support data-driven farming decisions.'
-      ],
-      tags: ['Power BI', 'Agricultural Data', 'BI'],
-      github: 'https://github.com/Tirthdeveloper/crop_recommendation_powerbi'
-    },
-    'hospital-sql': {
-      eyebrow: '07 / RELATIONAL MYSQL',
-      title: 'Hospital Management System',
-      summary: 'Extracted, aggregated, and analysed relational hospital data across 5+ linked tables using MySQL.',
-      metrics: [
-        { val: '5+ Tables', key: 'LINKED SCHEMA', accent: true },
-        { val: 'MySQL', key: 'JOINS & SUBQUERIES', accent: false },
-        { val: '3NF', key: 'NORMALIZED', accent: false }
-      ],
-      pipeline: ['5+ Tables', '3NF Schema', 'SQL Joins', 'Aggregations'],
-      highlights: [
-        'Connected patients, doctors, appointments, and clinical records across 5+ linked tables.',
-        'Solved operational queries using SQL joins, subqueries, and aggregations.'
-      ],
-      tags: ['SQL', 'MySQL', 'Relational Databases'],
-      github: 'https://github.com/Tirthdeveloper/SQL_FINAL_EXAM'
-    },
-    'world-happiness': {
-      eyebrow: '08 / PYTHON EDA',
-      title: 'World Happiness Analysis',
-      summary: 'Exploratory analysis on how GDP, social support, life expectancy, freedom, and corruption drive happiness.',
-      metrics: [
-        { val: '6 Drivers', key: 'FACTORS ANALYZED', accent: true },
-        { val: 'Jupyter', key: 'EDA NOTEBOOK', accent: false },
-        { val: 'Visuals', key: 'INSIGHTS', accent: false }
-      ],
-      pipeline: ['Report Data', 'EDA Cleaning', 'Factor Analysis', 'Visual Storytelling'],
-      highlights: [
-        'Measured how economic and social indicators correlate with global happiness scores.'
-      ],
-      tags: ['Python', 'Jupyter', 'EDA', 'Visualization'],
-      github: 'https://github.com/Tirthdeveloper/World-Happiness-Analysis'
+      tags: ['Power BI', 'Excel', 'MySQL', 'SQL', 'KPI Dashboards'],
+      github: 'https://github.com/Tirthdeveloper/power_bi_final_project'
     },
     'rw-training': {
-      eyebrow: 'CREDENTIAL · JUL 2025 – SEP 2026',
+      eyebrow: 'CREDENTIAL · JUL 2025 – DEC 2026',
       title: 'Advanced Training in Data Science & AI/ML',
-      summary: 'Comprehensive hands-on program at Red & White Skill Education, Ahmedabad covering 20+ real-world projects.',
+      summary: 'Comprehensive hands-on program at Red & White Skill Education, Ahmedabad covering 20+ real-world projects across ML, GenAI & Deep Learning.',
       metrics: [
         { val: '20+ Builds', key: 'HANDS-ON PROJECTS', accent: true },
         { val: 'Jul 2025', key: 'START', accent: false },
-        { val: 'Sep 2026', key: 'COMPLETION', accent: false }
+        { val: 'Dec 2026', key: 'COMPLETION', accent: false }
       ],
-      pipeline: ['Python', 'SQL & MySQL', 'EDA & Stats', 'Power BI', 'Supervised ML'],
+      pipeline: ['Python & SQL', 'Supervised ML', 'CNNs & RNNs', 'Transformers & RAG', 'FastAPI & BI'],
       highlights: [
-        'Completed 20+ projects spanning Python, SQL, Exploratory Data Analysis, Statistical Analysis, Power BI, and Supervised ML.'
+        'Completed 20+ projects spanning Python, SQL, Supervised ML, Deep Learning (CNNs, RNNs/GRU, Transformers), Agentic RAG, FastAPI, and Power BI.'
       ],
-      tags: ['Python', 'SQL', 'EDA', 'Power BI', 'Scikit-learn'],
+      tags: ['Python', 'Deep Learning', 'Transformers', 'LangGraph RAG', 'Scikit-learn'],
       github: 'https://github.com/Tirthdeveloper'
     },
     'iitd-cert': {
@@ -1383,19 +1418,19 @@
   const AI_ANSWERS = {
     about: {
       q: 'About Tirth Patel',
-      a: 'Tirth Patel is a B.Tech Computer Science & Engineering student (2024–2028) at Gandhinagar Institute Of Technology specializing in AI/ML, Data Science, Python, SQL, and Power BI. He completed Data Science & AI/ML training at Red & White Skill Education (20+ projects) and Acmegrade & IIT Delhi Rendezvous.'
+      a: 'Tirth Patel is an AI/ML & Deep Learning Engineer (B.Tech CSE 2024–2028 at Gandhinagar Institute Of Technology) specializing in PyTorch, TensorFlow/Keras, Transformers, CNNs/RNNs, LangGraph Agentic RAG, FastAPI, and Scikit-learn, with 20+ completed projects at Red & White Skill Education.'
     },
     'top-project': {
-      q: 'NER Landslide AI Project',
-      a: 'Tirth built the NER AI Landslide Early Warning System predicting landslide risk across 8 North Eastern Indian states using rainfall, soil moisture, terrain, and land-cover features. It runs on FastAPI with an interactive Leaflet GIS map, YOLOv8 hazard detection, Groq LLM multilingual alerts, and Twilio Email/SMS dispatch (deployed on Vercel & Hugging Face).'
+      q: 'Flagship AI Projects',
+      a: 'VeritasRAG combines Okapi BM25 + 3072-d Gemini ChromaDB via RRF and a LangGraph CRAG faithfulness loop. Alongside it, California House Price Prediction hits 0.8613 R² via RidgeCV stacking, and the NER AI Landslide Early Warning System monitors 8 NE states with XGBoost, YOLOv8, Groq LLM, and Twilio.'
     },
     skills: {
       q: 'Tirth Skills & Tech Stack',
-      a: 'Python, SQL (MySQL), Pandas, NumPy, EDA, Excel (Pivot Tables, VLOOKUP), Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq LLM APIs, LangChain, Rasterio, Power BI, Matplotlib, Seaborn, Leaflet GIS, FastAPI, Docker, Vercel, Hugging Face, and Git/GitHub.'
+      a: 'Python, SQL (MySQL), PyTorch, TensorFlow/Keras, Hugging Face, Transformers (DistilBERT/GPT-2, Self-Attention, KV-Cache), CNNs/MobileNetV2, RNNs/LSTM/GRU, LangGraph, LangChain, ChromaDB, BM25, Scikit-learn, XGBoost, YOLOv8, OpenCV, Groq API, FastAPI, Streamlit, Docker, Power BI, and Excel.'
     },
     'bi-sql': {
-      q: 'Power BI, Excel & SQL Work',
-      a: 'Built a 10+ KPI Sales Analysis Power BI dashboard, a Crop Recommendation Power BI dashboard, a 250,000+ record Diabetes Trend Excel Pivot dashboard, and a 5+ table MySQL Hospital Management System using advanced joins and subqueries.'
+      q: 'Deep Learning, EDA & BI Work',
+      a: 'Built Transformers from scratch in NumPy (2.52e-8 parity vs DistilBERT), IMDB GRU sentiment (89.70% Acc, 0.9603 AUC), CIFAR-10 MobileNetV2 (87.24% Acc), 9K+ AQI & 12-yr India Economy EDA, a 250K+ Excel Diabetes suite, Power BI dashboards (10+ KPIs), and a 5+ table MySQL Hospital DB.'
     },
     contact: {
       q: 'Email & Phone Details',

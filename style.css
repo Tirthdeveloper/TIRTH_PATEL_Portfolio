@@ -2340,6 +2340,30 @@
     text-decoration: underline;
   }
 
+  .resume-mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .resume-mode-switch .filter-pill {
+    min-block-size: 34px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .resume-pdf-body {
+    padding: 0.75rem;
+  }
+
+  .resume-pdf-frame {
+    inline-size: 100%;
+    block-size: 62dvh;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: #ffffff;
+  }
+
   /* Toast */
   .toast-region {
     position: fixed;
